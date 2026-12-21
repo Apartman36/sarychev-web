@@ -1,0 +1,49 @@
+---
+title: "win-ssh-gui"
+summary: "27 KB native C# bridge + zero-dependency CLI & MCP server to control any Windows desktop from a Linux AI agent over SSH behind NAT."
+category: "AI Agent Infra / MCP / Computer Use"
+visibility: "public"
+featured: true
+date: "2026"
+repoUrl: "https://github.com/Apartman36/win-ssh-gui"
+stack: ["C#", "Python", "MCP", "OpenSSH", "Windows UI Automation", "NDJSON"]
+capabilities: ["MCP Tools", "Computer Use", "Systems Integration", "Zero-Dependency CLI"]
+metrics: ["27 KB binary, ~8 MB idle RAM, 0.33s RTT ping, 0.98s full-screen capture over SSH."]
+order: 0
+lang: "en"
+canonicalSlug: "win-ssh-gui"
+architecture: ["Linux AI Agent / MCP", "Zero-dep Python CLI", "SSH ControlMaster (-W)", "127.0.0.1:18799 NDJSON", "27 KB Native C# Agent", "Win32 + UI Automation"]
+---
+
+## Context
+
+`win-ssh-gui` enables an AI agent running on a Linux VPS to see and control a remote Windows 11 desktop behind NAT without RDP, VNC, Tailscale, or heavy local Python/Node daemons.
+
+## Problem
+
+OpenSSH on Windows runs in Session 0, which is isolated from the interactive desktop—so remote agents cannot take screenshots, read UI Automation trees, or send mouse/keyboard input. Existing desktop MCP tools assume the agent runs locally on Windows and consume 100–300 MB of RAM.
+
+## Constraints
+
+- Zero third-party dependencies on Windows (compiles with built-in .NET `csc.exe`).
+- Zero open inbound ports on Windows; works behind CGNAT/Wi-Fi via reverse SSH.
+- Strict loopback binding (`127.0.0.1`), per-install constant-time token auth, and `LogonUI` lock-screen detection.
+
+## Approach
+
+A 27 KB native C# listener runs inside the interactive user session (`AtLogOn`) on `127.0.0.1`, exposing a 1-line NDJSON protocol for Win32 input, UIA tree inspection, screenshots, drag, clipboard, and atomic `batch` sequences. The Linux side tunnels directly over `ssh -W` with `ControlMaster` multiplexing and exposes both a CLI and a 12-tool stdlib-only MCP server.
+
+## Implementation highlights
+
+- `PER_MONITOR_AWARE_V2` DPI handling and Unicode `SendInput` (including surrogate-pair emojis).
+- Single-call `batch` execution with automatic timeout scaling.
+- 12-tool zero-dependency MCP server compatible with Claude Code, Cursor, Antigravity, and OpenClaw.
+- Automated Windows `csc.exe` + Python test suite in GitHub Actions CI.
+
+## Result
+
+Cut remote GUI round-trip latency from ~12s (PowerShell + `schtasks` + `scp`) down to **0.33s ping**, **0.98s full-screen JPEG**, and **~8 MB RAM** on Windows.
+
+## What it demonstrates
+
+Low-level Windows/Linux systems engineering, practical security modeling (Session 0, UIPI, SSH multiplexing), and minimalist MCP tool design.
