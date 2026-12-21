@@ -1,0 +1,49 @@
+---
+title: "win-ssh-gui"
+summary: "Нативный C#-агент 27 КБ + CLI и MCP-сервер без зависимостей для управления рабочим столом Windows с Linux AI-агента поверх SSH за NAT."
+category: "AI Agent Infra / MCP / Computer Use"
+visibility: "public"
+featured: true
+date: "2026"
+repoUrl: "https://github.com/Apartman36/win-ssh-gui"
+stack: ["C#", "Python", "MCP", "OpenSSH", "Windows UI Automation", "NDJSON"]
+capabilities: ["MCP-инструменты", "Computer Use", "Системная интеграция", "Zero-Dependency CLI"]
+metrics: ["Бинарник 27 КБ, ~8 МБ RAM в простое, 0.33с ping, 0.98с полный скриншот поверх SSH."]
+order: 0
+lang: "ru"
+canonicalSlug: "win-ssh-gui"
+architecture: ["Linux AI-агент / MCP", "Python CLI без зависимостей", "SSH ControlMaster (-W)", "127.0.0.1:18799 NDJSON", "C#-агент 27 КБ", "Win32 + UI Automation"]
+---
+
+## Контекст
+
+`win-ssh-gui` позволяет AI-агенту на Linux-сервере видеть и управлять удалённым рабочим столом Windows 11 за NAT без RDP, VNC, Tailscale и тяжёлых Python/Node-демонов на ноутбуке.
+
+## Проблема
+
+OpenSSH на Windows работает в изолированной Session 0 и не имеет доступа к графической сессии рабочего стола. Существующие Windows MCP-серверы рассчитаны на локальный запуск на том же ПК и потребляют 100–300 МБ RAM.
+
+## Ограничения
+
+- Ноль сторонних зависимостей на Windows (сборка встроенным .NET `csc.exe`).
+- Ноль открытых портов наружу; работа за NAT через reverse-SSH.
+- Строгий `127.0.0.1`, per-install токен с constant-time сравнением и проверка экрана блокировки `LogonUI`.
+
+## Подход
+
+Нативный C#-листенер (27 КБ) работает в пользовательской сессии на `127.0.0.1` по однострочному NDJSON-протоколу (Win32 `SendInput`, дерево UI Automation, скриншоты, `drag`, буфер обмена и атомарный `batch`). С Linux-стороны CLI ходит через `ssh -W` + `ControlMaster` и поднимает 12-инструментный MCP-сервер на чистом stdlib.
+
+## Ключевые детали реализации
+
+- `PER_MONITOR_AWARE_V2` и Unicode `SendInput` (включая эмодзи).
+- Пакетное выполнение `batch` за один SSH-вызов с автоподстройкой таймаута.
+- MCP-сервер без зависимостей (12 инструментов) для Claude Code, Cursor, Antigravity и OpenClaw.
+- GitHub Actions CI со сборкой через `csc.exe` на `windows-latest` и автотестами Python.
+
+## Результат
+
+Ускорение отклика с ~12 сек (PowerShell + `schtasks` + `scp`) до **0.33 сек на команду**, **0.98 сек на полный скриншот** и **~8 МБ RAM**.
+
+## Что демонстрирует
+
+Системную инженерию на стыке Linux и Windows, практическую модель безопасности (Session 0, UIPI, SSH multiplexing) и минималистичный дизайн MCP-инструментов.
