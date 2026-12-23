@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "../../utils/site";
 import { absoluteUrl, siteConfig } from "../../utils/site";
+import { links } from "../../data/links";
 
 interface Props {
   title: string;
@@ -15,16 +16,31 @@ const canonical = absoluteUrl(path);
 const otherLocale = lang === "en" ? "ru" : "en";
 const otherPath = path.replace(/^\/(en|ru)(\/|$)/, `/${otherLocale}$2`);
 const currentOg = absoluteUrl(siteConfig.ogImages[lang]);
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Antonii Sarychev",
   url: absoluteUrl("/en/"),
-  sameAs: ["https://github.com/Apartman36", "https://x.com/apartmanchik"],
-  email: "mailto:antonsarychev.2345@gmail.com",
-  jobTitle: "AI/LLM Developer and AI Integration Engineer",
-  knowsAbout: ["LLM APIs", "AI agents", "MCP", "RAG", "FastAPI", "Document AI", "Docker"],
+  sameAs: [links.github, links.devto, links.pypi, links.x],
+  email: links.emailHref,
+  jobTitle: "Senior Applied AI & Systems Engineer",
+  knowsAbout: [
+    "Applied AI",
+    "Model Context Protocol (MCP)",
+    "Computer Use",
+    "PyTorch",
+    "CUDA",
+    "vLLM",
+    "Hybrid RAG",
+    "Document AI",
+    "FastAPI",
+    "PostgreSQL",
+    "Kubernetes",
+    "OpenSSF Supply Chain Security",
+  ],
 };
+
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",

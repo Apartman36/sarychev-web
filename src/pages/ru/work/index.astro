@@ -1,80 +1,20 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import SectionHeader from "../../../components/common/SectionHeader.astro";
-import WorkCard from "../../../components/work/WorkCard.astro";
+import WorkIndexView from "../../../components/pages/WorkIndexView.astro";
+import { profileData } from "../../../data/profile";
 
 const locale = "ru";
+const meta = profileData[locale].meta;
 const entries = (await getCollection("work", ({ data }) => data.lang === locale))
   .sort((a, b) => a.data.order - b.data.order);
-const groups = ["Избранное", "AI-агенты", "MCP", "RAG", "IDP / Document AI", "Business MVP", "Аналитика", "Эксперименты", "Учебные / Full-stack"];
 ---
 
 <BaseLayout
-  title="Работы - Антоний Сарычев"
-  description="Кураторский кейсбук по AI-интеграции: AI-агенты, MCP, RAG, document AI, аналитика и business MVP."
+  title={meta.workTitle}
+  description={meta.workDescription}
   lang={locale}
   path="/ru/work/"
 >
-  <section class="section">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Работы"
-        title="Проекты сгруппированы по компетенциям."
-        description="Кураторский набор публичных, закрытых, клиентских, учебных и экспериментальных работ. Главная остаётся компактной; здесь видна система шире."
-      />
-      <div class="capability-legend" aria-label="Группы компетенций">
-        <p>Группы компетенций</p>
-        <div>
-          {groups.map((group) => <span>{group}</span>)}
-        </div>
-      </div>
-      <div class="work-list">
-        {entries.map((entry) => <WorkCard item={entry.data} locale={locale} />)}
-      </div>
-    </div>
-  </section>
+  <WorkIndexView locale={locale} entries={entries} />
 </BaseLayout>
-
-<style>
-  .capability-legend {
-    display: grid;
-    gap: 0.55rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .capability-legend p {
-    margin: 0;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 0.78rem;
-  }
-
-  .capability-legend div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .capability-legend span {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.018);
-    color: var(--muted-2);
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    padding: 0.35rem 0.6rem;
-  }
-
-  .work-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  @media (max-width: 760px) {
-    .work-list {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

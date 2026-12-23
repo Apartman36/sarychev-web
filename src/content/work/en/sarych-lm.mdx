@@ -1,0 +1,64 @@
+---
+title: "SARYCH-LM"
+summary: "From-scratch 29.8M parameter PyTorch decoder-only small language model trained on 327.7M tokens on a single RTX 5060 Ti 16 GB, with RMSNorm, RoPE, SwiGLU, safe checkpoints, and output-only SFT."
+category: "Local LLM / PyTorch / CUDA"
+filterGroup: "local-ml"
+tier: "featured"
+visibility: "public"
+featured: true
+date: "2026"
+repoUrl: "https://github.com/Apartman36/sarych-lm"
+demoUrl: "https://apartman36.github.io/sarych-lm-site/"
+stack: ["PyTorch", "CUDA 12", "BPE", "Transformer", "BF16", "pytest"]
+capabilities: ["LLM Pretraining", "PyTorch / CUDA", "SFT & Evaluation", "Supply-Chain Hardening"]
+badges: ["29.8M Params", "CodeQL + Scorecard"]
+kpis:
+  - value: "29.8M"
+    label: "Trainable params"
+    tone: "accent"
+  - value: "327.7M"
+    label: "Tokens trained (10k steps)"
+    tone: "default"
+  - value: "1.493"
+    label: "Best val loss (BF16)"
+    tone: "success"
+  - value: "3.53 GB"
+    label: "Peak CUDA VRAM"
+    tone: "success"
+order: 2
+lang: "en"
+canonicalSlug: "sarych-lm"
+architecture:
+  - label: "Raw Corpus"
+    detail: "TinyStories + offline SFT shards"
+  - label: "Byte-Level BPE"
+    detail: "vocab 8,192, uint16 memmap blocks"
+  - label: "Decoder Transformer"
+    detail: "10L / 8H / d=448, RoPE, SwiGLU, RMSNorm"
+  - label: "CUDA BF16 Training"
+    detail: "3.53 GB VRAM, atomic weights_only ckpts"
+  - label: "Output-Only SFT & Eval"
+    detail: "IGNORE_INDEX=-100, 40-prompt eval"
+---
+
+## Objective
+
+`SARYCH-LM` is an open systems engineering project built to implement every stage of a modern decoder-only language model from first principles on consumer single-GPU hardware (RTX 5060 Ti 16 GB), with zero external model API calls during dataset creation, training, evaluation, or CI testing.
+
+## Architecture Details (`sarych-30m-tinystories-base`)
+
+- **Model dimensions:** `29,770,944` trainable parameters, `10` Transformer layers, `8` attention heads, `n_embd=448`, `d_ff=1344`, `block_size=512`, `vocab_size=8192`, `bias=False`, `dropout=0.0`.
+- **Modern blocks:** pre-norm FP32-variance RMSNorm, Rotary Positional Embeddings (RoPE) on Q/K projections, SwiGLU MLP, Flash/SDPA causal self-attention, and tied input/output embeddings.
+- **Data pipeline:** byte-level BPE tokenizer (`tokenizers`) writing deterministic `uint16` memory-mapped binary shards for low-overhead streaming.
+- **Safe checkpointing:** atomic temp-file writes loaded strictly with `torch.load(..., weights_only=True)` by default, paired with pure-Python serialized RNG states for deterministic resume.
+
+## Training Milestones and SFT
+
+- **v0.1 (`sarych-5m-sanity`):** synthetic pipeline validating AdamW, warmup+cosine schedule, checkpoint resume, and JSONL metrics.
+- **v0.3 (`sarych-30m-tinystories-base`):** `10,000` steps across `327,680,000` tokens (`327.7M`), reaching `1.493` best validation loss and `1.481` micro-batch train loss at `3.53 GB` peak BF16 VRAM. Fixed a historical 4x gradient-accumulation loss-logging bug in v0.4.5.
+- **v0.4 (`sarych-30m-instruct`):** offline SFT filtering, replay mixing, output-only cross-entropy masking (`IGNORE_INDEX = -100`) on literal chat markers without expanding vocabulary, and a strict 40-prompt behavioral evaluator.
+
+## Verification and CI Hygiene
+
+- Full offline CPU smoke pipeline and `44+` automated tests run in GitHub Actions with SHA-pinned workflows, CodeQL, and OpenSSF Scorecard.
+- Accompanied by a dedicated interactive model-card site (`sarych-lm-site`) and reproducible CPU quickstart on committed sample text.

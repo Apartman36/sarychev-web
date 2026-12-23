@@ -1,0 +1,64 @@
+---
+title: "cyrillic-handwriting-diffusion"
+summary: "Локальный 7-этапный Python-пайплайн генерации русского рукописного текста с диффузионным UNet до 1 GB VRAM, разметкой через локальный VLM OCR, DP-сегментацией слов и сборкой тетрадных страниц."
+category: "Диффузия / CV / Local ML"
+filterGroup: "local-ml"
+tier: "archive"
+visibility: "public"
+featured: false
+date: "2026"
+repoUrl: "https://github.com/Apartman36/cyrillic-handwriting-diffusion"
+stack: ["PyTorch", "Diffusion UNet", "DDIM", "Local VLM OCR", "OpenCV", "pytest"]
+capabilities: ["Диффузионные модели", "Low-VRAM Fine-Tuning", "VLM OCR", "Безопасная загрузка"]
+badges: ["<1 GB VRAM", "34 CPU-теста"]
+kpis:
+  - value: "~700 MiB"
+    label: "VRAM на 32-шаговом DDIM"
+    tone: "success"
+  - value: "0.2 с"
+    label: "Слово на RTX 5060 Ti"
+    tone: "accent"
+  - value: "13 с"
+    label: "Дообучение 240 шагов (980 MiB)"
+    tone: "success"
+  - value: "34 теста"
+    label: "Оффлайн CPU CI + CodeQL"
+    tone: "default"
+order: 6
+lang: "ru"
+canonicalSlug: "cyrillic-handwriting-diffusion"
+architecture:
+  - label: "Нарезка строк"
+    detail: "EXIF-ориентация, выравнивание, синие чернила"
+  - label: "Пакетный VLM OCR"
+    detail: "Контакт-листы -> локальный OpenAI VLM API"
+  - label: "DP-выравнивание слов"
+    detail: "Очистка линовки + нарезка пар слов"
+  - label: "2D UNet Fine-Tuning"
+    detail: "64x288, монотонный cross-attn, до 1.5 GB"
+  - label: "DDIM и рендер страницы"
+    detail: "32 шага CFG, переносы pyphen, multiply"
+---
+
+## Обзор
+
+`cyrillic-handwriting-diffusion` это модульный локальный пайплайн из 7 CLI-этапов для синтеза русского рукописного текста на уровне слов и композитинга полноценных тетрадных страниц без облачных API.
+
+## Этапы пайплайна
+
+1. **Нарезка строк (`chw-slice-lines`):** автоповорот по EXIF, выравнивание наклона по дисперсии горизонтальных проекций, выделение синих чернил с фильтрацией красных полей.
+2. **Пакетный VLM OCR (`chw-transcribe`):** сборка пронумерованных контакт-листов и запросы к любому локальному OpenAI-совместимому vision-серверу (`llama-server`, LM Studio, vLLM) с атомарным дисковым кэшем.
+3. **DP-сегментация (`chw-prepare`):** сопоставление контуров слов с проверенными расшифровками строк через динамическое программирование и генерация train/validation сплитов.
+4. **Персонализация (`chw-personalize`):** дообучение 2D UNet (`64x288`) с двойным кондиционированием (отрендеренная полоса глифов и 91-символьный Transformer с обучаемым квадратичным монотонным смещением внимания) и взвешенной по чернилам MSE-функцией потерь.
+5. **Синтез и вёрстка (`chw-generate`, `chw-render`, `chw-compare`):** быстрый 32-шаговый детерминированный DDIM или 1000-шаговый DDPM с CFG, переносы русских слов через `pyphen`, наложение на процедурную или отсканированную бумагу и A/B-листы сравнения чекпоинтов.
+
+## Бенчмарки (RTX 5060 Ti 16 GB, BF16)
+
+- Дообучение с warm-start (240 шагов, `batch=4`): `~13 с` при `~980 MiB` пиковой VRAM.
+- Расширенное дообучение (1200 шагов, `batch=6`, `ink-weight=1.5`): `~77 с` при `~1.43 GiB` VRAM.
+- Генерация слов (32-шаговый DDIM, `batch=8`, CFG `2.1`): `~0.2 с` на слово при `~700 MiB` VRAM.
+
+## Безопасность и тесты
+
+- Чекпоинты загружаются строго через `weights_only=True`, базовые веса проверяются по SHA-256, а загрузчики манифестов контролируют границы базовой директории.
+- Покрыт `34` оффлайн CPU unit-тестами, ruff, CodeQL и OpenSSF Scorecard.

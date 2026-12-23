@@ -1,71 +1,234 @@
 ---
+import type { CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import CaseHero from "../components/work/CaseHero.astro";
 import ArchitectureDiagram from "../components/work/ArchitectureDiagram.astro";
+import InstallSnippet from "../components/work/InstallSnippet.astro";
+import BenchmarkPanel from "../components/work/BenchmarkPanel.astro";
+import { links } from "../data/links";
+import { t } from "../i18n/ui";
 import type { Locale } from "../utils/site";
 
 interface Props {
-  entry: any;
+  entry: CollectionEntry<"work">;
+  headings?: MarkdownHeading[];
   lang: Locale;
 }
 
-const { entry, lang } = Astro.props;
-const title = `${entry.data.title} — Antonii Sarychev`;
-const path = `/${lang}/work/${entry.data.canonicalSlug}/`;
+const { entry, headings = [], lang } = Astro.props;
+const data = entry.data;
+const isWinSshGui = data.canonicalSlug === "win-ssh-gui";
+const title = `${data.title} | Antonii Sarychev`;
+const path = `/${lang}/work/${data.canonicalSlug}/`;
+
+const tocItems = [
+  ...(isWinSshGui
+    ? [
+        { slug: "quick-start", text: t(lang, "quickStart") },
+        { slug: "benchmarks", text: t(lang, "benchmarks") },
+      ]
+    : []),
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
+  ...(data.architecture && data.architecture.length > 0
+    ? [{ slug: "architecture", text: t(lang, "architectureDiagram") }]
+    : []),
+];
 ---
 
-<BaseLayout title={title} description={entry.data.summary} lang={lang} path={path} type="article">
+<BaseLayout title={title} description={data.summary} lang={lang} path={path} type="article">
   <CaseHero entry={entry} locale={lang} />
   <section class="case-body">
     <div class="container case-grid">
-      <aside class="case-aside" aria-label={lang === "en" ? "Case metadata" : "Метаданные кейса"}>
-        <p class="mono">{entry.data.category}</p>
-        <p>{entry.data.capabilities.join(" / ")}</p>
+      <aside class="case-aside" aria-label={t(lang, "caseMetadata")}>
+        {tocItems.length > 0 && (
+          <div class="aside-block">
+            <p class="aside-label">{t(lang, "tableOfContents")}</p>
+            <nav class="toc-nav" aria-label={t(lang, "tableOfContents")}>
+              {tocItems.map((item) => (
+                <a href={`#${item.slug}`}>{item.text}</a>
+              ))}
+            </nav>
+          </div>
+        )}
+
+        <div class="aside-block">
+          <p class="aside-label">{t(lang, "caseMetadata")}</p>
+          <dl class="meta-list">
+            <div>
+              <dt>{lang === "en" ? "Category" : "Категория"}</dt>
+              <dd>{data.category}</dd>
+            </div>
+            <div>
+              <dt>{lang === "en" ? "Status" : "Статус"}</dt>
+              <dd>{t(lang, data.visibility)} · {data.date}</dd>
+            </div>
+            <div>
+              <dt>{lang === "en" ? "Capabilities" : "Области"}</dt>
+              <dd>{data.capabilities.join(", ")}</dd>
+            </div>
+          </dl>
+        </div>
+
+        {(data.repoUrl || data.pypiUrl || data.registryId || data.articleUrl || data.demoUrl) && (
+          <div class="aside-block">
+            <p class="aside-label">{t(lang, "externalLinks")}</p>
+            <div class="aside-links">
+              {data.repoUrl && (
+                <a href={data.repoUrl} target="_blank" rel="noreferrer">{t(lang, "github")}</a>
+              )}
+              {data.pypiUrl && (
+                <a href={data.pypiUrl} target="_blank" rel="noreferrer">{t(lang, "pypi")}</a>
+              )}
+              {data.registryId && (
+                <a href={links.mcpRegistry} target="_blank" rel="noreferrer">{t(lang, "mcpRegistry")}</a>
+              )}
+              {data.articleUrl && (
+                <a href={data.articleUrl} target="_blank" rel="noreferrer">{t(lang, "devto")}</a>
+              )}
+              {data.demoUrl && (
+                <a href={data.demoUrl} target="_blank" rel="noreferrer">{t(lang, "demo")}</a>
+              )}
+            </div>
+          </div>
+        )}
       </aside>
-      <article class="prose">
-        <slot />
-        <ArchitectureDiagram nodes={entry.data.architecture} locale={lang} />
-      </article>
+
+      <div class="case-main">
+        {isWinSshGui && <InstallSnippet locale={lang} />}
+        {isWinSshGui && <BenchmarkPanel locale={lang} />}
+        <article class="prose">
+          <slot />
+        </article>
+        {data.architecture && data.architecture.length > 0 && (
+          <section id="architecture" class="arch-section">
+            <h2>{t(lang, "architectureDiagram")}</h2>
+            <ArchitectureDiagram nodes={data.architecture} locale={lang} />
+          </section>
+        )}
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .case-body {
-    padding: 12px 0 84px;
+    padding: 8px 0 88px;
   }
 
   .case-grid {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 40px;
     align-items: start;
   }
 
   .case-aside {
     position: sticky;
-    top: 96px;
+    top: 84px;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .aside-block {
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    border-radius: var(--radius-card);
+    background: var(--surface-1);
     padding: 1rem;
   }
 
-  .case-aside p {
+  .aside-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.7rem;
+  }
+
+  .toc-nav {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .toc-nav a {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    padding: 0.25rem 0.45rem;
+    border-radius: var(--radius-badge);
+    line-height: 1.35;
+  }
+
+  .toc-nav a:hover {
+    background: var(--surface-2);
+    color: var(--text-primary);
+  }
+
+  .meta-list {
     margin: 0;
-    color: var(--muted-2);
+    display: grid;
+    gap: 0.65rem;
   }
 
-  .case-aside .mono {
+  .meta-list dt {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .meta-list dd {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .aside-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .aside-links a {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-badge);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 0.32rem 0.6rem;
+  }
+
+  .aside-links a:hover {
+    border-color: var(--accent-border);
     color: var(--accent);
-    font-size: 0.82rem;
-    margin-bottom: 0.5rem;
   }
 
-  @media (max-width: 840px) {
+  .case-main {
+    display: grid;
+    gap: 2.25rem;
+    min-width: 0;
+  }
+
+  .arch-section {
+    scroll-margin-top: 88px;
+  }
+
+  .arch-section h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 920px) {
     .case-grid {
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 24px;
     }
 
     .case-aside {

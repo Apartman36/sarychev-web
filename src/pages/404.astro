@@ -1,19 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/common/Button.astro";
 import { localePath } from "../utils/site";
 ---
 
-<BaseLayout title="404 - Antonii Sarychev" description="Page not found." lang="en" path="/404/">
+<BaseLayout
+  title="404 | Antonii Sarychev"
+  description="Page not found."
+  lang="en"
+  path="/404/"
+>
   <section class="section">
     <div class="container">
-      <div class="terminal not-found">
-        <h1>404</h1>
-        <pre><code>$ route.resolve
-error: page_not_found
-
-$ next
-open /en/ or /ru/</code></pre>
-        <p><a href={localePath("en", "/")}>English home</a> · <a href={localePath("ru", "/")}>Русская версия</a></p>
+      <div class="not-found card">
+        <p class="eyebrow">HTTP 404</p>
+        <h1>Route not found</h1>
+        <p class="desc">The requested page does not exist or moved during the v2 redesign.</p>
+        <div class="actions">
+          <Button href={localePath("en", "/")} variant="primary">English home</Button>
+          <Button href={localePath("ru", "/")} variant="secondary">Русская версия</Button>
+          <Button href={localePath("en", "/work/")} variant="ghost">Selected work</Button>
+        </div>
       </div>
     </div>
   </section>
@@ -21,28 +28,21 @@ open /en/ or /ru/</code></pre>
 
 <style>
   .not-found {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 2rem;
+    max-width: 620px;
+    margin: 2rem auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: grid;
+    gap: 0.9rem;
   }
 
-  h1 {
-    margin: 0 0 1rem;
-    color: var(--accent);
-    font-family: var(--mono);
+  .desc {
+    color: var(--text-secondary);
   }
 
-  pre {
-    color: var(--code-green);
-    font-family: var(--mono);
-    overflow: auto;
-  }
-
-  p {
-    color: var(--muted-2);
-  }
-
-  a {
-    color: var(--accent-2);
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
   }
 </style>

@@ -1,0 +1,198 @@
+---
+import { benchmarkData } from "../../data/benchmarks";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../utils/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const data = benchmarkData[locale];
+const tabs = data.installTabs;
+---
+
+<section id="quick-start" class="install-box card" data-install-tabs>
+  <div class="install-head">
+    <div class="head-copy">
+      <p class="eyebrow">{data.installEyebrow}</p>
+      <h2>{data.installTitle}</h2>
+      <p class="subtitle">{data.installSubtitle}</p>
+    </div>
+  </div>
+
+  <div class="tab-bar" role="tablist" aria-label={data.installTitle}>
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        role="tab"
+        class="tab-btn mono"
+        data-tab-trigger={tab.id}
+        aria-selected={index === 0 ? "true" : "false"}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="panels">
+    {tabs.map((tab, index) => (
+      <div
+        class="panel"
+        role="tabpanel"
+        data-tab-panel={tab.id}
+        hidden={index !== 0}
+      >
+        <div class="panel-meta">
+          <p class="panel-note">{tab.note}</p>
+          <button
+            type="button"
+            class="copy-btn mono"
+            data-copy={tab.code}
+            data-copy-label={t(locale, "copy")}
+            data-copied-label={t(locale, "copied")}
+          >
+            {t(locale, "copy")}
+          </button>
+        </div>
+        <pre><code class="mono">{tab.code}</code></pre>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-install-tabs]").forEach(function (root) {
+      if (root.getAttribute("data-bound") === "1") return;
+      root.setAttribute("data-bound", "1");
+      var triggers = root.querySelectorAll("[data-tab-trigger]");
+      var panels = root.querySelectorAll("[data-tab-panel]");
+      triggers.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-tab-trigger");
+          triggers.forEach(function (t) {
+            t.setAttribute("aria-selected", t === btn ? "true" : "false");
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute("data-tab-panel") !== targetId;
+          });
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .install-box {
+    scroll-margin-top: 88px;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .head-copy {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .head-copy h2 {
+    font-size: 1.25rem;
+  }
+
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+
+  .tab-btn {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-badge);
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
+    transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+  }
+
+  .tab-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .panel-note {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-badge);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.32rem 0.68rem;
+    cursor: pointer;
+    transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .copy-btn[data-state="copied"] {
+    border-color: var(--success-border);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  pre {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+  }
+
+  code {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+</style>

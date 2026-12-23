@@ -1,6 +1,8 @@
 ---
+import Button from "../common/Button.astro";
 import { links } from "../../data/links";
-import type { Locale } from "../../utils/site";
+import { profileData } from "../../data/profile";
+import { localePath, type Locale } from "../../utils/site";
 import { t } from "../../i18n/ui";
 
 interface Props {
@@ -8,34 +10,42 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const copy = locale === "en"
-  ? {
-      title: "Bring a messy AI task.",
-      eyebrow: "contact",
-      text: "I can help turn it into a scoped MVP, internal tool, research workflow, parser, RAG system, or agent integration.",
-      email: "Email",
-    }
-  : {
-      title: "Приносите хаотичную AI-задачу.",
-      eyebrow: "связь",
-      text: "Я помогу превратить её в проверяемый MVP, внутренний инструмент, исследовательский workflow, парсер, RAG-систему или интеграцию с агентами.",
-      email: "Email",
-    };
+const copy = profileData[locale].contactBar;
 ---
 
 <section class="section contact-section">
-  <div class="container contact-box">
-    <div>
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h2>{copy.title}</h2>
-      <p>{copy.text}</p>
+  <div class="container">
+    <div class="contact-box card">
+      <div class="contact-copy">
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <h2>{copy.title}</h2>
+        <p class="desc">{copy.description}</p>
+        <p class="availability mono">{copy.availability}</p>
+      </div>
+
+      <div class="contact-actions">
+        <div class="email-row">
+          <a class="email-text mono" href={links.emailHref}>{links.email}</a>
+          <button
+            type="button"
+            class="copy-btn mono"
+            data-copy={links.email}
+            data-copy-label={t(locale, "copy")}
+            data-copied-label={t(locale, "copied")}
+          >
+            {t(locale, "copy")}
+          </button>
+        </div>
+
+        <nav class="channel-row" aria-label={t(locale, "contactLinks")}>
+          <Button href={links.telegram} variant="primary" external>Telegram</Button>
+          <Button href={links.github} variant="secondary" external>GitHub</Button>
+          <Button href={links.devto} variant="secondary" external>Dev.to</Button>
+          <Button href={links.x} variant="secondary" external>X</Button>
+          <Button href={localePath(locale, "/contact/")} variant="ghost">{t(locale, "contact")}</Button>
+        </nav>
+      </div>
     </div>
-    <nav aria-label={t(locale, "contactLinks")}>
-      <a href={links.emailHref}>{copy.email}</a>
-      <a href={links.telegram}>Telegram</a>
-      <a href={links.github}>GitHub</a>
-      <a href={links.x}>X</a>
-    </nav>
   </div>
 </section>
 
@@ -45,50 +55,84 @@ const copy = locale === "en"
   }
 
   .contact-box {
+    padding: clamp(1.35rem, 3.5vw, 2.2rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem;
-    border: 1px solid rgba(245, 166, 35, 0.28);
-    border-radius: var(--radius);
-    background: linear-gradient(135deg, rgba(245, 166, 35, 0.1), rgba(255,255,255,0.012)), var(--surface);
-    padding: clamp(1.2rem, 4vw, 2rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+    gap: 1.75rem;
+    align-items: center;
   }
 
-  h2 {
-    margin: 0.25rem 0 0.75rem;
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 0.95;
-  }
-
-  p:not(.eyebrow) {
-    max-width: 720px;
-    margin: 0;
-    color: var(--muted-2);
-  }
-
-  nav {
+  .contact-copy {
     display: grid;
-    gap: 0.7rem;
-    align-content: center;
+    gap: 0.65rem;
   }
 
-  nav a {
+  .desc {
+    color: var(--text-secondary);
+    max-width: 54ch;
+  }
+
+  .availability {
+    font-size: 0.78rem;
+    color: var(--success);
+    margin-top: 0.15rem;
+  }
+
+  .contact-actions {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .email-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.18);
-    color: var(--text);
-    padding: 0.65rem 0.8rem;
-    text-align: center;
-    font-weight: 800;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    padding: 0.55rem 0.65rem 0.55rem 0.9rem;
   }
 
-  @media (max-width: 720px) {
+  .email-text {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-badge);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .copy-btn[data-state="copied"] {
+    border-color: var(--success-border);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .channel-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 860px) {
     .contact-box {
       grid-template-columns: 1fr;
-    }
-
-    nav {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

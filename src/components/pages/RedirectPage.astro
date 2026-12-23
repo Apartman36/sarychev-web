@@ -1,0 +1,50 @@
+---
+import { absoluteUrl, localePath, withBase, type Locale } from "../../utils/site";
+
+interface Props {
+  locale: Locale;
+  targetPath: string;
+  title: string;
+}
+
+const { locale, targetPath, title } = Astro.props;
+const targetHref = localePath(locale, targetPath);
+const canonical = absoluteUrl(`/${locale}${targetPath}`);
+const faviconHref = withBase("/favicon.svg");
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta http-equiv="refresh" content={`0; url=${targetHref}`} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #09090b;
+        color: #fafafa;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 2rem;
+      }
+      a {
+        color: #38bdf8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        {locale === "en" ? "Redirecting to " : "Переход на "}
+        <a href={targetHref}>{targetHref}</a>
+      </p>
+    </main>
+  </body>
+</html>

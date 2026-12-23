@@ -1,49 +1,55 @@
 ---
 title: "Redmine MCP + VK Teams RAG"
-summary: "Private client work: MCP tools for Redmine and a role-aware VK Teams RAG bot over Wiki.js and PDF regulations."
-category: "MCP / Enterprise RAG"
+summary: "Enterprise contract delivery for UNICA Engineering: 12-tool Redmine MCP server with compact schemas and a role-aware corporate VK Teams RAG assistant over Wiki.js and PDF regulations."
+category: "Enterprise MCP / Role-Aware RAG"
+filterGroup: "production-ai"
+tier: "archive"
 visibility: "client"
-featured: true
-date: "2025"
-stack: ["Python", "MCP", "RAG", "VK Teams API", "Wiki.js", "PDF", "hybrid search"]
-capabilities: ["MCP", "Enterprise RAG", "Internal Tools"]
-metrics: ["12 Redmine tools.", "Hybrid search over 200+ documents and 2-3k indexed fragments."]
-order: 5
+featured: false
+date: "2026"
+stack: ["Python", "MCP", "Hybrid RAG", "VK Teams API", "Wiki.js", "PDF"]
+capabilities: ["Enterprise MCP", "Role-Aware RAG", "Internal Assistants", "Access Control"]
+badges: ["Annual Contract", "12 MCP Tools"]
+kpis:
+  - value: "12 tools"
+    label: "Redmine MCP surface"
+    tone: "accent"
+  - value: "200+ docs"
+    label: "Wiki.js & PDF corpus"
+    tone: "default"
+  - value: "2-3k"
+    label: "Indexed hybrid chunks"
+    tone: "success"
+order: 7
 lang: "en"
 canonicalSlug: "redmine-vk-rag"
-architecture: ["LLM agent", "MCP server", "Redmine tools", "Wiki.js + PDFs", "Hybrid retrieval", "VK Teams bot"]
+architecture:
+  - label: "LLM Agent"
+    detail: "Compact JSON tool calls"
+  - label: "Redmine MCP Server"
+    detail: "12 tools, pagination, safe errors"
+  - label: "Wiki.js + PDF Ingest"
+    detail: "200+ docs, 2-3k structured fragments"
+  - label: "Hybrid Access Retrieval"
+    detail: "Lexical + dense search with role filter"
+  - label: "VK Teams Bot"
+    detail: "Cited corporate Q&A delivery"
 ---
 
 ## Context
 
-This is private client work, so code and sensitive organization details are not public. The work combined Redmine MCP tooling with a corporate VK Teams RAG bot over Wiki.js and PDF regulations.
+Delivered under an ongoing annual engineering contract with UNICA Engineering. Code and internal policies remain confidential; architecture decisions and capabilities are summarized at a systems level.
 
 ## Problem
 
-Internal teams need agents that can work with existing systems without exposing messy raw APIs. They also need knowledge search that respects roles and source boundaries.
-
-## Constraints
-
-- Private/client environment.
-- Redmine actions had to be represented as safe, compact tools for an LLM agent.
-- Search had to work across Wiki.js pages and PDF regulations.
-- Answers had to account for access roles.
+Internal engineering teams needed agents that interact safely with Redmine without dumping raw verbose API payloads into context windows, alongside a corporate Q&A bot over internal Wiki.js pages and PDF regulations that respects role boundaries.
 
 ## Approach
 
-The Redmine side exposed a controlled MCP tool surface. The RAG side combined indexed fragments, hybrid retrieval, and VK Teams delivery for corporate use.
+- **Redmine MCP layer:** exposed 12 tightly scoped tools covering tasks, projects, users, metadata, overdue queues, and reporting with compact JSON responses, deterministic pagination, and structured non-leaking errors.
+- **Role-aware RAG pipeline:** indexed over 200 internal Wiki.js pages and PDF regulations into 2,000 to 3,000 chunks with hybrid retrieval and role-scoped filtering before generation.
+- **Messenger interface:** integrated directly into VK Teams so employees receive source-grounded answers inside their existing corporate workflow.
 
-## Implementation highlights
+## Engineering Takeaway
 
-- 12 MCP tools for task, project, user, metadata, and reporting workflows.
-- Compact JSON output, safe errors, pagination, sorting, and overdue task handling.
-- Role-aware retrieval over Wiki.js and PDF sources.
-- Hybrid search over 200+ documents and 2-3k indexed fragments.
-
-## Result
-
-The work demonstrates practical enterprise AI integration: controlled tool surfaces, internal system access, and RAG over real corporate documents.
-
-## What it demonstrates
-
-MCP design, enterprise RAG, private integration work, safe agent outputs, and internal assistant architecture.
+Demonstrates practical enterprise AI integration where access control, payload budgeting, and clean error contracts matter more than model size.

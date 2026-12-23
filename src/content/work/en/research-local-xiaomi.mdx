@@ -1,49 +1,49 @@
 ---
 title: "research-local-xiaomi"
-summary: "Local research workflow for turning web evidence into structured reports with planning, critique, usage tracking, and reproducible outputs."
-category: "Local LLM / Research Automation"
+summary: "Multi-stage TypeScript agentic research CLI with planner, researcher, critic, reviewer, citation linter, resumable runs, honest token accounting, and 26 Vitest test suites."
+category: "Open Source / Local LLM / Agents"
+filterGroup: "oss-mcp"
+tier: "archive"
 visibility: "public"
-featured: true
+featured: false
 date: "2026"
 repoUrl: "https://github.com/Apartman36/research-local-xiaomi"
-stack: ["TypeScript", "CLI", "local LLM", "web search", "structured reports"]
-capabilities: ["Local LLM", "AI Agents", "Research Automation"]
-metrics: ["Shows research pipeline design around local models and agentic review loops."]
-order: 1
+stack: ["TypeScript", "Node.js", "Local LLM", "Vitest", "CLI", "Citation Linter"]
+capabilities: ["Agentic Workflows", "Local LLM", "Citation Verification", "CLI Engineering"]
+badges: ["3 GitHub Stars", "26 Vitest Suites"]
+kpis:
+  - value: "26 suites"
+    label: "Vitest automated tests"
+    tone: "success"
+  - value: "5 stages"
+    label: "Plan -> Critique -> Cite"
+    tone: "accent"
+  - value: "3 stars"
+    label: "Public GitHub adoption"
+    tone: "default"
+order: 8
 lang: "en"
 canonicalSlug: "research-local-xiaomi"
-architecture: ["Task brief", "Search plan", "Evidence gathering", "Critique loop", "Usage tracking", "Structured report"]
+architecture:
+  - label: "Task Brief"
+    detail: "Scoped query + run manifest"
+  - label: "Planner & Researcher"
+    detail: "Iterative evidence collection"
+  - label: "Critic & Reviewer"
+    detail: "Gap detection + claim audit"
+  - label: "Citation Linter"
+    detail: "Source grounding verification"
+  - label: "Resumable Report"
+    detail: "Markdown output + token ledger"
 ---
-
-## Context
-
-`research-local-xiaomi` is a local research command-line workflow around Xiaomi MiMo and OpenCode-style web search. It is framed as a reproducible research pipeline, not as a chat UI.
 
 ## Problem
 
-Research tasks often fail because the search plan, evidence, critique, and final output live in different places. The project keeps those steps explicit so the output can be inspected and repeated.
+Single-pass chat research conflates search planning, source gathering, synthesis, and verification, producing ungrounded claims and wasting tokens when runs fail mid-way.
 
-## Constraints
+## Design Highlights
 
-- Local-first workflow with no hosted backend requirement.
-- Structured output instead of free-form notes.
-- Usage tracking and critique are part of the workflow, not afterthoughts.
-
-## Approach
-
-The workflow separates planning, evidence gathering, critique, and report generation. That makes it easier to see where a claim came from and where the model needs a review pass.
-
-## Implementation highlights
-
-- CLI-oriented flow for repeatable runs.
-- Planning and critique stages before final report generation.
-- Output structure designed for technical review.
-- Local model workflow used as a practical constraint.
-
-## Result
-
-The project demonstrates how Antonii designs research automation around local models, structured artifacts, and agentic review loops.
-
-## What it demonstrates
-
-Local LLM workflow design, evidence-oriented prompting, CLI product thinking, and practical research automation.
+- **Explicit multi-stage pipeline:** separates planning, web evidence collection, critique, review, and final report assembly into inspectable local artifacts.
+- **Citation linter:** validates that claims in the generated Markdown trace back to collected evidence rather than hallucinated URLs.
+- **Resumable runs and honest token accounting:** checkpoints intermediate stage outputs to disk so interrupted sessions resume cleanly and report actual prompt/completion token usage.
+- **Verification:** backed by 26 Vitest test suites covering workflow transitions, document contracts, and CLI behavior.

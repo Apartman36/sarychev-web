@@ -1,0 +1,64 @@
+---
+title: "SARYCH-LM"
+summary: "Языковая модель 29.8M параметров на PyTorch с нуля, обученная на 327.7M токенов на одной RTX 5060 Ti 16 GB: RMSNorm, RoPE, SwiGLU, безопасные чекпоинты weights_only и output-only SFT."
+category: "Local LLM / PyTorch / CUDA"
+filterGroup: "local-ml"
+tier: "featured"
+visibility: "public"
+featured: true
+date: "2026"
+repoUrl: "https://github.com/Apartman36/sarych-lm"
+demoUrl: "https://apartman36.github.io/sarych-lm-site/"
+stack: ["PyTorch", "CUDA 12", "BPE", "Transformer", "BF16", "pytest"]
+capabilities: ["Предобучение LLM", "PyTorch / CUDA", "SFT и оценка", "Усиление CI"]
+badges: ["29.8M параметров", "CodeQL + Scorecard"]
+kpis:
+  - value: "29.8M"
+    label: "Обучаемых параметров"
+    tone: "accent"
+  - value: "327.7M"
+    label: "Токенов (10k шагов)"
+    tone: "default"
+  - value: "1.493"
+    label: "Лучший val loss (BF16)"
+    tone: "success"
+  - value: "3.53 GB"
+    label: "Пик CUDA VRAM"
+    tone: "success"
+order: 2
+lang: "ru"
+canonicalSlug: "sarych-lm"
+architecture:
+  - label: "Исходный корпус"
+    detail: "TinyStories + оффлайн SFT-шарды"
+  - label: "Byte-Level BPE"
+    detail: "vocab 8 192, uint16 memmap-блоки"
+  - label: "Decoder Transformer"
+    detail: "10L / 8H / d=448, RoPE, SwiGLU, RMSNorm"
+  - label: "CUDA BF16 обучение"
+    detail: "3.53 GB VRAM, атомарные чекпоинты"
+  - label: "Output-Only SFT и Eval"
+    detail: "IGNORE_INDEX=-100, 40-prompt eval"
+---
+
+## Задача
+
+`SARYCH-LM` это открытый системный проект по поэтапной сборке decoder-only языковой модели с нуля на одной потребительской видеокарте (RTX 5060 Ti 16 GB) без обращений к внешним облачным API на этапах подготовки данных, обучения, оценки и CI.
+
+## Архитектура (`sarych-30m-tinystories-base`)
+
+- **Размерность модели:** `29,770,944` обучаемых параметров, `10` слоёв Transformer, `8` голов внимания, `n_embd=448`, `d_ff=1344`, `block_size=512`, `vocab_size=8192`, `bias=False`, `dropout=0.0`.
+- **Современные блоки:** pre-norm RMSNorm с расчётом дисперсии в FP32, RoPE на Q/K, SwiGLU MLP, Flash/SDPA causal self-attention и связанные веса эмбеддингов.
+- **Пайплайн данных:** byte-level BPE токенизатор (`tokenizers`) с записью детерминированных бинарных шардов `uint16` memmap для быстрого чтения без перегрузки RAM.
+- **Безопасное сохранение:** атомарная запись через временный файл, строгая загрузка `torch.load(..., weights_only=True)` по умолчанию и сериализация состояний RNG чистым Python для воспроизводимого возобновления.
+
+## Этапы обучения и SFT
+
+- **v0.1 (`sarych-5m-sanity`):** синтетический цикл для проверки AdamW, warmup+cosine расписания, возобновления с чекпоинта и JSONL-метрик.
+- **v0.3 (`sarych-30m-tinystories-base`):** `10 000` шагов на `327 680 000` токенах (`327.7M`), лучший `val loss 1.493` и финальный `train loss 1.481` при пиковом потреблении `3.53 GB` VRAM в BF16. В v0.4.5 исправлена историческая ошибка 4x логирования loss при накоплении градиентов.
+- **v0.4 (`sarych-30m-instruct`):** оффлайн-фильтрация SFT-примеров, replay mixing, маскирование функции потерь только по ответу (`IGNORE_INDEX = -100`) без расширения словаря и строгий поведенческий бенчмарк на 40 промптов.
+
+## Проверка и гигиена CI
+
+- Полный оффлайн CPU smoke-пайплайн и `44+` автотестов в GitHub Actions с SHA-пиннингом, CodeQL и OpenSSF Scorecard.
+- Дополнен отдельным сайтом-карточкой модели (`sarych-lm-site`) и воспроизводимым CPU-стартом на встроенной выборке.

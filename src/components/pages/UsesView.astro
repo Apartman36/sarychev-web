@@ -1,0 +1,87 @@
+---
+import SectionHeader from "../common/SectionHeader.astro";
+import { profileData } from "../../data/profile";
+import type { Locale } from "../../utils/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const data = profileData[locale].uses;
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeader eyebrow={data.eyebrow} title={data.title} description={data.description} />
+    <div class="uses-grid">
+      {data.groups.map((group, index) => (
+        <article class="stack-card card">
+          <div class="stack-head">
+            <span class="index mono">{String(index + 1).padStart(2, "0")}</span>
+            <h2>{group.title}</h2>
+            <p class="desc">{group.description}</p>
+          </div>
+          <ul class="items">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .uses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .stack-card {
+    padding: 1.35rem;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .stack-head {
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .index {
+    font-size: 0.74rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .stack-head h2 {
+    font-size: 1.18rem;
+  }
+
+  .desc {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+  }
+
+  .items {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.48rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 780px) {
+    .uses-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

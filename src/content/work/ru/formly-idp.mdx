@@ -1,49 +1,57 @@
 ---
-title: "Formly IDP architecture"
-summary: "IDP-архитектура для длинных неструктурированных документов: OCR, LLM-оркестрация, Smart Anchor extraction, async backend, очереди, кэширование и S3."
+title: "Архитектура Formly IDP"
+summary: "Пайплайн Intelligent Document Processing для неструктурированных PDF на 20-50 страниц: OCR, Smart Anchor извлечение, LLM-оркестрация, Pydantic-валидация и асинхронный FastAPI с S3."
 category: "IDP / Document AI"
+filterGroup: "idp-data"
+tier: "featured"
 visibility: "client"
-featured: false
+featured: true
 date: "2025"
-stack: ["Python", "FastAPI", "asyncio", "Azure Document Intelligence", "PyMuPDF", "Pydantic", "Docker", "AWS S3"]
-capabilities: ["IDP / Document AI", "Async Backend", "LLM Orchestration"]
-metrics: ["Оценочное время заполнения форм снижено примерно с 40 до 3 минут.", "Заявленная точность извлечения для документов на 20-50 страниц: >95%."]
-order: 6
+stack: ["Python", "FastAPI", "Azure Document Intelligence", "PyMuPDF", "Pydantic", "AWS S3"]
+capabilities: ["Document AI / IDP", "Async Backend", "LLM-оркестрация", "Валидация схем"]
+badges: ["Коммерческий прод", ">95% точность"]
+kpis:
+  - value: "40м -> 3м"
+    label: "Сокращение времени формы"
+    tone: "success"
+  - value: ">95%"
+    label: "Точность извлечения"
+    tone: "success"
+  - value: "20-50 стр"
+    label: "Длинные PDF-документы"
+    tone: "accent"
+order: 4
 lang: "ru"
 canonicalSlug: "formly-idp"
-architecture: ["Загрузка документа", "OCR", "Smart Anchor extraction", "LLM orchestration", "Валидация", "Async backend", "S3 storage"]
+architecture:
+  - label: "Загрузка PDF"
+    detail: "20-50 страниц, хранилище AWS S3"
+  - label: "OCR и PyMuPDF"
+    detail: "Разбор макета Azure Document Intelligence"
+  - label: "Smart Anchor слой"
+    detail: "Устойчивая локализация секций"
+  - label: "LLM-оркестрация"
+    detail: "Точечные промпты + Pydantic v2"
+  - label: "Async FastAPI"
+    detail: "Очереди, кэш, проверяемый JSON"
 ---
 
 ## Контекст
 
-Антоний работал как AI Integration Engineer над IDP-архитектурой для обработки длинных неструктурированных документов. Это закрытый клиентский проект, поэтому детали реализации намеренно обобщены.
+Коммерческая разработка в Formly / Terra AI по автоматизации извлечения структурированных данных из длинных бизнес-документов. Кодовая база закрыта условиями NDA, поэтому архитектурные решения и результаты описаны на уровне системного дизайна.
 
 ## Проблема
 
-Ручное заполнение форм по документам на 20-50 страниц занимает много времени и даёт ошибки. Система должна извлекать structured data при переменном layout и неидеальном OCR.
+Сотрудники тратили около 40 минут на один пакет документов объёмом 20-50 страниц, вручную перенося поля из нестандартных PDF со сканированными таблицами и разным качеством OCR. Прямая подача всего документа в LLM давала потерю полей, дрейф контекста и высокую задержку.
 
-## Ограничения
+## Архитектура и реализация
 
-- Длинные неструктурированные документы.
-- Качество OCR и вариативность page layout.
-- Async backend с очередями, кэшированием и storage.
-- Ожидания production-MVP по надёжности и проверяемости.
+- **Двухслойный разбор:** объединение Azure Document Intelligence OCR и структурного анализа PyMuPDF с сохранением координат блоков и границ таблиц.
+- **Smart Anchor извлечение:** локализация целевых полей относительно устойчивых структурных якорей до вызова LLM, что резко сокращает шум в контексте и зависимость от шаблона.
+- **Строгие контракты данных:** валидация через Pydantic с флагами уверенности и явным выводом спорных кейсов на ручную проверку.
+- **Асинхронный бэкенд:** сервис на FastAPI с очередями, кэшированием промежуточных результатов, контейнеризацией Docker и хранением артефактов в AWS S3.
 
-## Подход
+## Измеримый результат
 
-Архитектура объединила OCR, обработку через PyMuPDF, Smart Anchor extraction, LLM orchestration, Pydantic validation, FastAPI, очереди, кэширование, Docker и AWS S3 storage.
-
-## Ключевые решения
-
-- Smart Anchor algorithm для стабильного extraction из переменных layouts.
-- LLM orchestration вокруг OCR и результатов PDF parsing.
-- Async FastAPI backend с очередями и кэшированием.
-- Pydantic models для structured validation.
-
-## Результат
-
-Известные результаты: оценочное время заполнения форм снижено примерно с 40 до 3 минут, заявленная точность извлечения для документов на 20-50 страниц - >95%.
-
-## Что это демонстрирует
-
-Document AI architecture, async backend engineering, LLM orchestration, OCR pipeline design и аккуратную работу с закрытыми клиентскими кейсами.
+- Расчётное время заполнения форм сокращено с **40 минут до 3 минут** на пакет документов.
+- Достигнута точность извлечения **свыше 95%** на неструктурированных документах объёмом 20-50 страниц.

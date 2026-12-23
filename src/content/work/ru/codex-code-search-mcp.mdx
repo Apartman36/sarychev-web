@@ -1,0 +1,69 @@
+---
+title: "codex-code-search-mcp"
+summary: "Локальный гибридный поиск по кодовой базе в формате MCP-сервера: встроенный LanceDB, WASM Tree-sitter, CPU MiniLM, взвешенный RRF и очищенная история Git без внешних БД."
+category: "Open Source / MCP / Гибридный поиск"
+filterGroup: "oss-mcp"
+tier: "featured"
+visibility: "public"
+featured: true
+date: "2026"
+repoUrl: "https://github.com/Apartman36/codex-code-search-mcp"
+stack: ["TypeScript", "MCP", "LanceDB", "WASM Tree-sitter", "MiniLM", "Docker"]
+capabilities: ["MCP-инфраструктура", "Гибридный поиск", "AST-чанкинг", "Приватность данных"]
+badges: ["12 MCP-инструментов", "Glama + Scorecard"]
+kpis:
+  - value: "0.650"
+    label: "Hybrid MRR (против 0.540)"
+    tone: "success"
+  - value: "22.6 MiB"
+    label: "Оффлайн CPU MiniLM"
+    tone: "accent"
+  - value: "12 tools"
+    label: "Код, символы и Git"
+    tone: "default"
+  - value: "0"
+    label: "Внешних сервисов БД"
+    tone: "success"
+order: 3
+lang: "ru"
+canonicalSlug: "codex-code-search-mcp"
+architecture:
+  - label: "Сканер с .gitignore"
+    detail: "Исключение секретов, запрет symlink"
+  - label: "WASM Tree-sitter"
+    detail: "AST-чанки TS/JS/Python + fallback"
+  - label: "Стейджинг индекса"
+    detail: "Неизменяемая сборка, атомарный manifest"
+  - label: "Встроенный LanceDB"
+    detail: "BM25 FTS + 384d MiniLM + Git-история"
+  - label: "Взвешенный RRF MCP"
+    detail: "12 stdio-инструментов, 64-char fingerprint"
+---
+
+## Проблема
+
+Кодовые агенты сжигают контекст на слепом grep по всему репозиторию или требуют поднимать Docker, PostgreSQL, Qdrant и отправлять закрытый код в облачные API эмбеддингов.
+
+## Архитектура
+
+`codex-code-search-mcp` работает целиком внутри одного процесса Node.js 22 со встроенным LanceDB, предсобранными WASM-грамматиками Tree-sitter (TypeScript, TSX, JavaScript, Python плюс структурные парсеры JSON и Markdown) и локальной CPU-моделью MiniLM размером `22.59 MiB` (`384`-мерные векторы, `~4.0 ms` на прогретом запросе).
+
+- **12 специализированных MCP-инструментов:** `search_code` (гибридный RRF), `search_symbol` (точные и нечёткие определения и вызовы без векторов), `search_git_history` (лексический поиск по очищенной истории), `get_chunk`, `get_context`, `get_file`, `index_codebase`, `update_index`, `index_status`, `list_codebases`, `prepare_local_fallback` и `clear_index`.
+- **Атомарная смена поколений индекса:** каждая сборка пишется в отдельный staging-каталог с лимитами по файлам, объёму и чанкам, валидируется и переключает активный манифест атомарно, не ломая поиск при прерывании.
+- **64-символьные отпечатки эмбеддингов:** каждая векторная таблица фиксирует провайдера, модель, ревизию, размерность, префиксы и схему чанкинга, исключая смешивание несовместимых векторных пространств.
+
+## Оценка качества поиска
+
+Замеры на воспроизводимом бенчмарке (`21` файл, `129` чанков, `14` запросов):
+
+| Режим | Recall@5 | Recall@10 | MRR | nDCG@10 |
+| --- | --- | --- | --- | --- |
+| Только BM25 | 0.560 | 0.679 | 0.540 | 0.527 |
+| Только локальный вектор | 0.411 | 0.542 | 0.476 | 0.425 |
+| **Гибридный RRF** | **0.565** | **0.685** | **0.650** | **0.549** |
+
+## Безопасность и CI
+
+- Политика default-deny для приватности: код не покидает машину без двойного явного разрешения в окружении и на уровне операции.
+- Изоляция доступа к файлам внутри проиндексированного корня, запуск Git без shell по абсолютному пути, жёсткое исключение `.env*` и ключей, редактирование секретов в stderr.
+- Кроссплатформенный CI на Windows и Ubuntu, SHA-pinned GitHub Actions, CodeQL, OpenSSF Scorecard, non-root Docker с SHA-пинами, листинг в Glama и TensorBlock MCP Index.

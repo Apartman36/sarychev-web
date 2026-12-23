@@ -1,22 +1,26 @@
 ---
 import type { Locale } from "../../utils/site";
 import { links } from "../../data/links";
+import { t } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>© {new Date().getFullYear()} Antonii Sarychev</p>
-    <nav aria-label={locale === "en" ? "Footer links" : "Ссылки в подвале"}>
+    <p class="copy mono">© {year} Antonii Sarychev</p>
+    <nav class="footer-nav" aria-label={t(locale, "footerLinks")}>
       <a href={links.emailHref}>{links.email}</a>
-      <a href={links.telegram}>Telegram</a>
-      <a href={links.github}>GitHub</a>
-      <a href={links.x}>X</a>
+      <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+      <a href={links.pypi} target="_blank" rel="noreferrer">PyPI</a>
+      <a href={links.devto} target="_blank" rel="noreferrer">Dev.to</a>
+      <a href={links.telegram} target="_blank" rel="noreferrer">Telegram</a>
+      <a href={links.x} target="_blank" rel="noreferrer">X</a>
     </nav>
   </div>
 </footer>
@@ -24,31 +28,36 @@ const { locale } = Astro.props;
 <style>
   .footer {
     border-top: 1px solid var(--border);
-    padding: 28px 0;
-    color: var(--muted);
+    padding: 24px 0;
+    color: var(--text-muted);
   }
 
-  .footer-inner,
-  nav {
+  .footer-inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  p {
-    margin: 0;
+  .copy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
   }
 
-  a {
-    color: var(--muted-2);
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
   }
 
-  @media (max-width: 720px) {
-    .footer-inner,
-    nav {
-      align-items: flex-start;
-      flex-direction: column;
-    }
+  .footer-nav a {
+    color: var(--text-secondary);
+  }
+
+  .footer-nav a:hover {
+    color: var(--accent);
   }
 </style>

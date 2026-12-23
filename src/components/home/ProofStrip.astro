@@ -1,5 +1,5 @@
 ---
-import Badge from "../common/Badge.astro";
+import { profileData } from "../../data/profile";
 import type { Locale } from "../../utils/site";
 
 interface Props {
@@ -7,27 +7,71 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const items = locale === "en"
-  ? ["12+ public repositories", "MCP tools", "RAG over internal docs", "Local LLM workflows", "FastAPI / Docker / TypeScript"]
-  : ["12+ публичных репозиториев", "MCP-инструменты", "RAG по внутренним документам", "Локальные LLM-workflows", "FastAPI / Docker / TypeScript"];
+const metrics = profileData[locale].proofMetrics;
 ---
 
-<section class="proof">
-  <div class="container proof-inner">
-    {items.map((item, index) => <Badge label={item} tone={index === 0 ? "accent" : "default"} />)}
+<section class="proof-section" aria-label={locale === "en" ? "Key metrics" : "Ключевые метрики"}>
+  <div class="container">
+    <div class="proof-grid">
+      {metrics.map((item) => (
+        <div class="kpi-card card">
+          <p class:list={["kpi-value", item.tone && `tone-${item.tone}`]}>{item.value}</p>
+          <p class="kpi-label">{item.label}</p>
+          <p class="kpi-sub">{item.sublabel}</p>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
-  .proof {
-    border-block: 1px solid var(--border);
-    background: rgba(17, 17, 20, 0.54);
-    padding: 1rem 0;
+  .proof-section {
+    padding-bottom: clamp(24px, 3vw, 40px);
   }
 
-  .proof-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .kpi-card {
+    padding: 1.1rem 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .kpi-value.tone-accent {
+    color: var(--accent);
+  }
+
+  .kpi-value.tone-success {
+    color: var(--success);
+  }
+
+  .kpi-label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 900px) {
+    .proof-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .proof-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

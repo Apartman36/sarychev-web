@@ -1,0 +1,54 @@
+---
+title: "blender-material-bench"
+summary: "Deterministic headless Blender 5.2.1 harness and leakage-proof MEB-v1 benchmark evaluating multimodal AI agents on targeted 3D material editing with 7 scene hard-gates and perceptual CIEDE2000 scoring."
+category: "Multimodal Eval / 3D Harness"
+filterGroup: "local-ml"
+tier: "archive"
+visibility: "public"
+featured: false
+date: "2026"
+repoUrl: "https://github.com/Apartman36/blender-material-bench"
+stack: ["Python", "Blender 5.2", "Pydantic v2", "Cycles OptiX", "JSON Schema", "pytest"]
+capabilities: ["Multimodal Benchmarks", "Deterministic Harnesses", "Schema Design", "CI Hardening"]
+badges: ["MEB-v1 Contract", "CodeQL + Scorecard"]
+kpis:
+  - value: "7 gates"
+    label: "Geometry & scene locks"
+    tone: "accent"
+  - value: "100 pts"
+    label: "CIEDE2000 + SSIM rubric"
+    tone: "success"
+  - value: "SHA-256"
+    label: "Leakage-proof freeze"
+    tone: "default"
+order: 5
+lang: "en"
+canonicalSlug: "blender-material-bench"
+architecture:
+  - label: "Pydantic v2 Specs"
+    detail: "Project, Geometry, Design, provenance tags"
+  - label: "SHA-256 Package Freeze"
+    detail: "Leakage audit, no paths/target colors"
+  - label: "Headless Blender Worker"
+    detail: "--factory-startup, isolated BLENDER_USER"
+  - label: "7 Hard-Gate Probe"
+    detail: "Topology, transforms, camera, light locks"
+  - label: "100-Point Evaluator"
+    detail: "F1, CIEDE2000, masked 8x8 SSIM, re-render"
+---
+
+## Problem
+
+Evaluating multimodal AI agents on 3D Blender editing fails when grading relies on ad-hoc visual checks: agents silently nudge geometry, tweak lights or exposure to game a reference image, or exploit leaked target `.blend` configs inside evaluation workspaces.
+
+## Two-Layer Design
+
+- **Deterministic Blender Harness:** strict Pydantic v2 (`extra="forbid"`, `allow_inf_nan=False`) specs with explicit provenance tags (`SOURCE_TRUTH`, `INFERRED`, `ASSUMED`, `MANUAL_OVERRIDE`), SHA-256 geometry fingerprinting, dimensional QA, GLB reimport verification, and isolated subprocess execution (`--factory-startup`, no shell interpolation).
+- **Material Edit Benchmark v1 (`MEB-v1`):** separates public contestant packages from private evaluator assets via `freeze_public.py`, scanning for forbidden markers (target colors, authoring configs, absolute local paths) and sealing `SHA256SUMS.txt`.
+
+## Verification and Rubric
+
+- **7 hard-gates:** independent `blender_probe.py` fails any submission that alters object hierarchy, transforms, mesh topology/UVs, modifier stacks, camera lenses, lights, or world/compositor state.
+- **Render integrity check:** independently re-renders `iteration_01.blend` and `final.blend` and checks `MAE <= 0.005` and `8x8 SSIM >= 0.995` to block external image tampering.
+- **100-point rubric:** Object Targeting F1 (`20 pts`), perceptual CIEDE2000 + roughness/metallic (`25 pts`), masked 8x8 SSIM + MAE (`35 pts`), scene hygiene (`10 pts`), and 1-pass visual self-correction (`10 pts`) under a strict 2-render budget.
+- Full non-Blender unit test suite runs on standard Python in CI alongside ruff, CodeQL, and OpenSSF Scorecard.

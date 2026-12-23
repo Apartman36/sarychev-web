@@ -1,6 +1,8 @@
 ---
+import Badge from "../common/Badge.astro";
 import Button from "../common/Button.astro";
 import { links } from "../../data/links";
+import { profileData, verificationBadges } from "../../data/profile";
 import { localePath, type Locale } from "../../utils/site";
 import { t } from "../../i18n/ui";
 
@@ -9,125 +11,235 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const copy = {
-  en: {
-    headline: "I build AI systems that turn messy tasks into working tools.",
-    sub: "Agents, MCP tools, RAG pipelines, parsers, IDP workflows, and async backends - shipped as production-minded MVPs.",
-    view: "View work",
-    contact: "Contact",
-    resume: "Request resume",
-  },
-  ru: {
-    headline: "Собираю прикладные AI-системы из хаотичных задач.",
-    sub: "AI-агенты, MCP-инструменты, RAG-пайплайны, парсеры, IDP и async backend - в формате production-MVP.",
-    view: "Смотреть работы",
-    contact: "Связаться",
-    resume: "Резюме по запросу",
-  },
-}[locale];
+const hero = profileData[locale].hero;
 ---
 
 <section class="hero section">
-  <div class="container grid-2">
-    <div>
-      <p class="eyebrow">~/ ai-integration-engineer</p>
-      <h1>{copy.headline}</h1>
-      <p class="subhead">{copy.sub}</p>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="role-row">
+        <Badge label={hero.roleBadge} tone="accent" />
+      </div>
+      <h1>{hero.headline}</h1>
+      <p class="subhead">{hero.subhead}</p>
       <div class="cta-row">
-        <Button href={localePath(locale, "/work/")} variant="primary">{copy.view}</Button>
-        <Button href={links.emailHref}>{copy.contact}</Button>
+        <Button href={localePath(locale, "/work/")} variant="primary">{hero.primaryCta}</Button>
+        <Button href={localePath(locale, "/contact/")} variant="secondary">{hero.secondaryCta}</Button>
       </div>
-      <div class="secondary-links" aria-label={t(locale, "profileLinks")}>
-        <a href={links.github}>GitHub</a>
-        <a href={links.x}>X</a>
-        <a href={links.resumeHref}>{copy.resume}</a>
+      <div class="quick-links" aria-label={t(locale, "profileLinks")}>
+        <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={links.pypi} target="_blank" rel="noreferrer">PyPI</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={links.devto} target="_blank" rel="noreferrer">Dev.to</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={localePath(locale, "/about/")}>{t(locale, "about")}</a>
       </div>
     </div>
-    <div class="terminal visual" aria-label={t(locale, "aiWorkflow")}>
-      <div class="terminal-top">
-        <span></span><span></span><span></span>
-      </div>
-      <pre><code>task
-  -> research
-  -> specification
-  -> agent.loop
-       tools: [mcp, rag, parser]
-       state: explicit
-       review: required
-  -> tests
-  -> deployable_mvp
 
-output: report + working system</code></pre>
-    </div>
+    <aside class="telemetry card reveal" aria-label={hero.telemetryTitle}>
+      <div class="telemetry-head">
+        <span class="telemetry-title mono">{hero.telemetryTitle}</span>
+        <span class="telemetry-status mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          {hero.telemetryStatus}
+        </span>
+      </div>
+
+      <dl class="telemetry-list">
+        {hero.telemetryRows.map((row) => (
+          <div class="telemetry-row">
+            <div class="row-top">
+              <dt>{row.key}</dt>
+              <dd class:list={["tabular", "row-value", row.tone && `tone-${row.tone}`]}>{row.value}</dd>
+            </div>
+            <p class="row-detail">{row.detail}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="verification-box">
+        <p class="verification-label mono">{hero.verificationTitle}</p>
+        <div class="verification-badges">
+          {verificationBadges.map((item) => (
+            <Badge label={item.label} tone={item.tone} href={item.href} />
+          ))}
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: 92px;
+    padding-top: clamp(44px, 6vw, 76px);
+    padding-bottom: clamp(32px, 4vw, 56px);
   }
 
-  h1 {
-    max-width: 760px;
-    margin: 0.75rem 0 1rem;
-    font-size: clamp(3rem, 8vw, 6.5rem);
-    line-height: 0.9;
-    letter-spacing: 0;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.15rem;
+    align-content: start;
+  }
+
+  .role-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .subhead {
-    max-width: 690px;
-    color: var(--muted-2);
-    font-size: clamp(1.05rem, 2vw, 1.28rem);
-  }
-
-  .cta-row,
-  .secondary-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
+    max-width: 58ch;
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.65;
   }
 
   .cta-row {
-    margin-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
   }
 
-  .secondary-links {
-    margin-top: 1.2rem;
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
   }
 
-  .secondary-links a {
-    color: var(--muted-2);
+  .quick-links a:hover {
+    color: var(--accent);
   }
 
-  .visual {
+  .sep {
+    color: var(--border-hover);
+  }
+
+  .telemetry {
     overflow: hidden;
   }
 
-  .terminal-top {
+  .telemetry-head {
     display: flex;
-    gap: 0.45rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
     border-bottom: 1px solid var(--border);
-    padding: 0.8rem;
+    background: var(--surface-2);
   }
 
-  .terminal-top span {
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--border-strong);
+  .telemetry-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
   }
 
-  pre {
+  .telemetry-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: var(--success);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  .telemetry-list {
     margin: 0;
-    overflow: auto;
-    padding: 1.35rem;
-    color: var(--code-green);
-    font-family: var(--mono);
-    font-size: clamp(0.78rem, 1.7vw, 0.98rem);
-    line-height: 1.7;
+    padding: 0.35rem 1.1rem;
+    display: grid;
+  }
+
+  .telemetry-row {
+    padding: 0.72rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .telemetry-row:last-child {
+    border-bottom: 0;
+  }
+
+  .row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .telemetry-row dt {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .row-value {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .row-value.tone-accent {
+    color: var(--accent);
+  }
+
+  .row-value.tone-success {
+    color: var(--success);
+  }
+
+  .row-detail {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .verification-box {
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 0.85rem 1.1rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .verification-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .verification-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -1,94 +1,178 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import StackTags from "../common/StackTags.astro";
 import Badge from "../common/Badge.astro";
-import type { Locale } from "../../utils/site";
+import Button from "../common/Button.astro";
+import { links } from "../../data/links";
+import { verificationBadges } from "../../data/profile";
+import { localePath, type Locale } from "../../utils/site";
 import { t } from "../../i18n/ui";
 
 interface Props {
-  entry: {
-    data: {
-      title: string;
-      summary: string;
-      category: string;
-      visibility: "public" | "private" | "client" | "academic" | "experiment";
-      date: string;
-      repoUrl?: string;
-      stack: string[];
-      metrics?: string[];
-    };
-  };
+  entry: CollectionEntry<"work">;
   locale: Locale;
 }
 
 const { entry, locale } = Astro.props;
 const data = entry.data;
+const isWinSshGui = data.canonicalSlug === "win-ssh-gui";
+const kpis = data.kpis ?? [];
 ---
 
-<section class="case-hero section">
+<section class="case-hero">
   <div class="container">
     <div class="case-shell">
-      <p class="eyebrow">{data.category}</p>
+      <a class="back-link mono" href={localePath(locale, "/work/")}>&larr; {t(locale, "backToWork")}</a>
+
+      <div class="title-row">
+        <p class="eyebrow">{data.category}</p>
+        <div class="meta-badges">
+          <Badge label={t(locale, data.visibility)} tone="accent" />
+          <Badge label={data.date} />
+          {data.badges && data.badges.map((b) => <Badge label={b} tone="success" />)}
+        </div>
+      </div>
+
       <h1>{data.title}</h1>
       <p class="summary">{data.summary}</p>
-      <div class="meta">
-        <Badge label={t(locale, data.visibility)} tone="accent" />
-        <Badge label={data.date} />
-      </div>
-      <StackTags stack={data.stack} locale={locale} />
-      {data.metrics && (
-        <div class="metrics">
-          {data.metrics.map((metric) => <p>{metric}</p>)}
+
+      {isWinSshGui && (
+        <div class="verified-strip">
+          {verificationBadges.map((item) => (
+            <Badge label={item.label} tone={item.tone} href={item.href} />
+          ))}
         </div>
       )}
-      {data.repoUrl && <a class="repo" href={data.repoUrl}>{t(locale, "code")}</a>}
+
+      {kpis.length > 0 && (
+        <div class="kpi-grid">
+          {kpis.map((kpi) => (
+            <div class="kpi-tile">
+              <span class:list={["kpi-val", "tabular", kpi.tone && `tone-${kpi.tone}`]}>{kpi.value}</span>
+              <span class="kpi-lbl">{kpi.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div class="hero-footer">
+        <StackTags stack={data.stack} locale={locale} />
+        <div class="action-links">
+          {data.repoUrl && (
+            <Button href={data.repoUrl} variant="primary" external>{t(locale, "github")}</Button>
+          )}
+          {data.pypiUrl && (
+            <Button href={data.pypiUrl} variant="secondary" external>{t(locale, "pypi")}</Button>
+          )}
+          {data.registryId && (
+            <Button href={links.mcpRegistry} variant="secondary" external>{t(locale, "mcpRegistry")}</Button>
+          )}
+          {data.articleUrl && (
+            <Button href={data.articleUrl} variant="secondary" external>{t(locale, "devto")}</Button>
+          )}
+          {data.demoUrl && (
+            <Button href={data.demoUrl} variant="secondary" external>{t(locale, "demo")}</Button>
+          )}
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .case-hero {
-    padding-bottom: 36px;
+    padding-top: clamp(32px, 4vw, 52px);
+    padding-bottom: clamp(28px, 3.5vw, 44px);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
   }
 
   .case-shell {
-    max-width: 900px;
+    display: grid;
+    gap: 1.15rem;
   }
 
-  h1 {
-    margin: 0.5rem 0 1rem;
-    font-size: clamp(2.5rem, 7vw, 5.4rem);
-    line-height: 0.94;
-    letter-spacing: 0;
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .meta-badges,
+  .verified-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
 
   .summary {
-    max-width: 760px;
-    color: var(--muted-2);
-    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    max-width: 72ch;
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.65;
   }
 
-  .meta,
-  .metrics {
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.7rem;
+  }
+
+  .kpi-tile {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-1);
+    padding: 0.85rem 0.95rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .kpi-val {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .kpi-val.tone-accent {
+    color: var(--accent);
+  }
+
+  .kpi-val.tone-success {
+    color: var(--success);
+  }
+
+  .kpi-lbl {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  .hero-footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
-    margin: 1.1rem 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.35rem;
   }
 
-  .metrics p {
-    margin: 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-    padding: 0.6rem 0.75rem;
-    font-size: 0.9rem;
-  }
-
-  .repo {
-    display: inline-flex;
-    margin-top: 1.1rem;
-    color: var(--accent-2);
-    font-weight: 800;
+  .action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
-import type { Locale } from "../utils/site";
+import { withBase, type Locale } from "../utils/site";
+import { t } from "../i18n/ui";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import SEO from "../components/layout/SEO.astro";
@@ -14,22 +15,72 @@ interface Props {
 }
 
 const { title, description, lang, path, type = "website" } = Astro.props;
+const faviconHref = withBase("/favicon.svg");
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0A0A0B" />
+    <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("sarychev-theme");
+          var theme = stored === "light" || stored === "dark" ? stored : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.getElementById("meta-theme-color");
+          if (meta) {
+            meta.setAttribute("content", theme === "light" ? "#FAFAFA" : "#09090B");
+          }
+        } catch (_e) {}
+      })();
+    </script>
     <SEO title={title} description={description} lang={lang} path={path} type={type} />
   </head>
   <body>
-    <a class="skip-link" href="#main">{lang === "en" ? "Skip to content" : "К содержанию"}</a>
+    <a class="skip-link" href="#main">{t(lang, "skipToContent")}</a>
     <Header locale={lang} />
     <main id="main">
       <slot />
     </main>
     <Footer locale={lang} />
+    <script is:inline>
+      (function () {
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          if (target.closest("[data-print-page]")) {
+            window.print();
+            return;
+          }
+          var btn = target.closest("[data-copy]");
+          if (!(btn instanceof HTMLButtonElement)) return;
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text) return;
+          var defaultLabel = btn.getAttribute("data-copy-label") || btn.textContent || "Copy";
+          var doneLabel = btn.getAttribute("data-copied-label") || "Copied";
+          var finish = function () {
+            btn.textContent = doneLabel;
+            btn.setAttribute("data-state", "copied");
+            window.setTimeout(function () {
+              btn.textContent = defaultLabel;
+              btn.removeAttribute("data-state");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(finish).catch(function () {});
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
