@@ -150,12 +150,12 @@ export interface ProfileLocaleData {
 }
 
 export const verificationBadges: VerificationBadge[] = [
-  { label: "PyPI v3.2.0", href: links.pypi, tone: "accent" },
+  { label: "PyPI v3.3.0", href: links.pypi, tone: "accent" },
   { label: "Official MCP Registry", href: links.mcpRegistry, tone: "accent" },
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
   { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
   { label: "CodeQL 0 alerts", href: links.codeqlWinSshGui, tone: "success" },
-  { label: "154+ unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
+  { label: "163 unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -202,7 +202,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         {
           key: "OSS flagship",
           value: "85 KB / 0.57 ms",
-          detail: "win-ssh-gui v3.2.0 native C# bridge, 0 deps",
+          detail: "win-ssh-gui v3.3.0 native C# bridge, 0 deps",
           tone: "accent",
         },
         {
@@ -241,20 +241,20 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source flagship",
-      version: "v3.2.0",
+      version: "v3.3.0",
       title: "win-ssh-gui",
       summary:
-        "Single 85.0 KB native C# Windows Computer Use bridge and zero-dependency MCP server for local Windows VMs and remote SSH over NAT. Built with pure COM CUIAutomation8, Set-of-Marks, physical user kill-switch, and zero external telemetry.",
+        "Single 85.0 KB native C# Windows Computer Use bridge and zero-dependency MCP server for local Windows VMs and remote SSH over NAT. Built with pure COM CUIAutomation8, Set-of-Marks, opt-in multi-target --targets routing, physical user kill-switch, and zero external telemetry.",
       kpis: [
         { value: "85.0 KB", label: "Native C# .exe / 0 deps", tone: "accent" },
         { value: "0.57 ms", label: "Local ping p50", tone: "success" },
         { value: "~1,974 tok", label: "Core MCP tax (-73.4%)", tone: "success" },
-        { value: "154+ / 63", label: "Unit + live E2E tests", tone: "default" },
+        { value: "163 / 63", label: "Unit + live E2E tests", tone: "default" },
       ],
       comparisonTitle: "Win11 2560x1440 head-to-head p50",
       comparisonRows: [
         {
-          tool: "win-ssh-gui 3.1/3.2 (core)",
+          tool: "win-ssh-gui 3.1-3.3 (core)",
           contextTax: "~1,974 tok",
           shotLatency: "40.7 ms (129 KB)",
           uiaLatency: "22.6 ms",
@@ -414,15 +414,21 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Public systems and technical writing",
       ossItems: [
         {
-          name: "win-ssh-gui v3.2.0",
+          name: "win-ssh-gui v3.3.0",
           href: links.winSshGuiRepo,
-          detail: "85 KB native C# Windows Computer Use bridge + MCP server. PyPI v3.2.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 checks 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite fuzzing, 154+ unit + 63 E2E tests.",
+          detail: "85 KB native C# Windows Computer Use bridge + MCP server with opt-in --targets multi-host routing. PyPI v3.3.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 checks 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite fuzzing, 163 unit + 63 E2E tests.",
           metric: "0.57 ms p50",
         },
         {
-          name: "codex-code-search-mcp",
+          name: "mcp-ctx v0.1.0",
+          href: "https://github.com/Apartman36/mcp-ctx",
+          detail: "Zero-dependency Python CLI on PyPI (uvx mcp-ctx) measuring any MCP server context token tax, cold start, RSS RAM, and Glama schema hygiene. OpenSSF Scorecard 8.0/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 51 unit tests.",
+          metric: "Scorecard 8.0/10",
+        },
+        {
+          name: "codex-code-search-mcp v1.0.0",
           href: "https://github.com/Apartman36/codex-code-search-mcp",
-          detail: "Local-first hybrid codebase search MCP (LanceDB + WASM Tree-sitter + CPU MiniLM + weighted RRF + redacted Git history). CodeQL, OpenSSF Scorecard, SHA-pinned Docker.",
+          detail: "Local-first hybrid codebase search MCP (LanceDB + WASM Tree-sitter + CPU MiniLM + weighted RRF + redacted Git history). CodeQL, OpenSSF Scorecard 7.8/10, Sigstore + SLSA v1.0, ClusterFuzzLite, SHA-pinned Docker.",
           metric: "MRR 0.650",
         },
         {
@@ -607,7 +613,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         {
           key: "OSS-флагман",
           value: "85 KB / 0.57 ms",
-          detail: "win-ssh-gui v3.2.0 нативный C#-мост, 0 зависимостей",
+          detail: "win-ssh-gui v3.3.0 нативный C#-мост, 0 зависимостей",
           tone: "accent",
         },
         {
@@ -646,20 +652,20 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source флагман",
-      version: "v3.2.0",
+      version: "v3.3.0",
       title: "win-ssh-gui",
       summary:
-        "Нативный C#-мост 85.0 KB и MCP-сервер без внешних зависимостей для управления Windows локально и удалённо поверх SSH за NAT. Чистый COM CUIAutomation8, Set-of-Marks, физический kill-switch и 0 телеметрии.",
+        "Нативный C#-мост 85.0 KB и MCP-сервер без внешних зависимостей для управления Windows локально и удалённо поверх SSH за NAT. Чистый COM CUIAutomation8, Set-of-Marks, opt-in мульти-таргет --targets, физический kill-switch и 0 телеметрии.",
       kpis: [
         { value: "85.0 KB", label: "Нативный .exe / 0 deps", tone: "accent" },
         { value: "0.57 ms", label: "Локальный ping p50", tone: "success" },
         { value: "~1,974 tok", label: "Схема core (-73.4%)", tone: "success" },
-        { value: "154+ / 63", label: "Unit + live E2E тестов", tone: "default" },
+        { value: "163 / 63", label: "Unit + live E2E тестов", tone: "default" },
       ],
       comparisonTitle: "Сравнение на Win11 2560x1440 (p50)",
       comparisonRows: [
         {
-          tool: "win-ssh-gui 3.1/3.2 (core)",
+          tool: "win-ssh-gui 3.1-3.3 (core)",
           contextTax: "~1,974 tok",
           shotLatency: "40.7 ms (129 KB)",
           uiaLatency: "22.6 ms",
@@ -819,15 +825,21 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Публичные инженерные артефакты",
       ossItems: [
         {
-          name: "win-ssh-gui v3.2.0",
+          name: "win-ssh-gui v3.3.0",
           href: links.winSshGuiRepo,
-          detail: "Нативный C#-мост 85 KB и MCP-сервер для Windows Computer Use. PyPI v3.2.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 проверок 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite, 154+ unit + 63 E2E теста.",
+          detail: "Нативный C#-мост 85 KB и MCP-сервер для Windows Computer Use с opt-in маршрутизацией --targets. PyPI v3.3.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 проверок 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite, 163 unit + 63 E2E теста.",
           metric: "0.57 ms p50",
         },
         {
-          name: "codex-code-search-mcp",
+          name: "mcp-ctx v0.1.0",
+          href: "https://github.com/Apartman36/mcp-ctx",
+          detail: "Python CLI на PyPI (uvx mcp-ctx) без зависимостей для замера контекстного налога токенов, холодного старта, RSS RAM и Glama-гигиены схем любых MCP-серверов. OpenSSF Scorecard 8.0/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 51 unit-тест.",
+          metric: "Scorecard 8.0/10",
+        },
+        {
+          name: "codex-code-search-mcp v1.0.0",
           href: "https://github.com/Apartman36/codex-code-search-mcp",
-          detail: "Локальный гибридный поиск по коду для MCP (LanceDB + WASM Tree-sitter + CPU MiniLM + RRF + очищенная Git-история). CodeQL, Scorecard, SHA-pinned Docker.",
+          detail: "Локальный гибридный поиск по коду для MCP (LanceDB + WASM Tree-sitter + CPU MiniLM + RRF + очищенная Git-история). CodeQL, OpenSSF Scorecard 7.8/10, Sigstore + SLSA v1.0, ClusterFuzzLite, SHA-pinned Docker.",
           metric: "MRR 0.650",
         },
         {
