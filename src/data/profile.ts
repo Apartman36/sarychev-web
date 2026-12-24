@@ -153,9 +153,9 @@ export const verificationBadges: VerificationBadge[] = [
   { label: "PyPI v3.2.0", href: links.pypi, tone: "accent" },
   { label: "Official MCP Registry", href: links.mcpRegistry, tone: "accent" },
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
-  { label: "Scorecard 6.7/10", href: links.openssfScorecard, tone: "success" },
+  { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
   { label: "CodeQL 0 alerts", href: links.codeqlWinSshGui, tone: "success" },
-  { label: "154 unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
+  { label: "154+ unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -207,8 +207,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "Supply chain",
-          value: "6.7 / 10",
-          detail: "OpenSSF Passing, CodeQL 0 alerts, 0 telemetry",
+          value: "8.1 / 10",
+          detail: "OpenSSF Scorecard, Sigstore + SLSA v1.0, ClusterFuzzLite",
           tone: "success",
         },
       ],
@@ -233,9 +233,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         tone: "accent",
       },
       {
-        value: "6.7 / 10",
+        value: "8.1 / 10",
         label: "OpenSSF Scorecard",
-        sublabel: "Best Practices Passing, CodeQL clean",
+        sublabel: "12 checks 10/10, Sigstore + SLSA v1.0, Fuzzing 10/10",
         tone: "success",
       },
     ],
@@ -249,7 +249,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         { value: "85.0 KB", label: "Native C# .exe / 0 deps", tone: "accent" },
         { value: "0.57 ms", label: "Local ping p50", tone: "success" },
         { value: "~1,974 tok", label: "Core MCP tax (-73.4%)", tone: "success" },
-        { value: "154 + 63", label: "Unit + live E2E tests", tone: "default" },
+        { value: "154+ / 63", label: "Unit + live E2E tests", tone: "default" },
       ],
       comparisonTitle: "Win11 2560x1440 head-to-head p50",
       comparisonRows: [
@@ -416,7 +416,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         {
           name: "win-ssh-gui v3.2.0",
           href: links.winSshGuiRepo,
-          detail: "85 KB native C# Windows Computer Use bridge + MCP server. PyPI, Official MCP Registry, OpenSSF Best Practices Passing, Scorecard 6.7/10, 154 unit + 63 E2E tests.",
+          detail: "85 KB native C# Windows Computer Use bridge + MCP server. PyPI v3.2.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 checks 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite fuzzing, 154+ unit + 63 E2E tests.",
           metric: "0.57 ms p50",
         },
         {
@@ -519,7 +519,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
             "Kubernetes / k3s, Docker (multi-stage, non-root, SHA-pinned)",
             "Linux, systemd, OpenSSH ControlMaster tunneling",
             "GitHub Actions (SHA-pinned), GitLab CI (>=90% diff-cover)",
-            "OpenSSF Best Practices, OpenSSF Scorecard, CodeQL",
+            "OpenSSF Best Practices, Scorecard 8.1/10, CodeQL, Sigstore + SLSA v1.0, ClusterFuzzLite",
             "Langfuse, Grafana, Loki, structured JSON logging",
             "Zero-telemetry design, HMAC-SHA256 loopback auth",
           ],
@@ -612,8 +612,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "Безопасность CI",
-          value: "6.7 / 10",
-          detail: "OpenSSF Passing, CodeQL 0 алертов, 0 телеметрии",
+          value: "8.1 / 10",
+          detail: "OpenSSF Scorecard, Sigstore + SLSA v1.0, ClusterFuzzLite",
           tone: "success",
         },
       ],
@@ -638,9 +638,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         tone: "accent",
       },
       {
-        value: "6.7 / 10",
+        value: "8.1 / 10",
         label: "OpenSSF Scorecard",
-        sublabel: "Best Practices Passing, CodeQL чистый",
+        sublabel: "12 проверок 10/10, Sigstore + SLSA v1.0, Fuzzing 10/10",
         tone: "success",
       },
     ],
@@ -654,7 +654,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         { value: "85.0 KB", label: "Нативный .exe / 0 deps", tone: "accent" },
         { value: "0.57 ms", label: "Локальный ping p50", tone: "success" },
         { value: "~1,974 tok", label: "Схема core (-73.4%)", tone: "success" },
-        { value: "154 + 63", label: "Unit + live E2E тестов", tone: "default" },
+        { value: "154+ / 63", label: "Unit + live E2E тестов", tone: "default" },
       ],
       comparisonTitle: "Сравнение на Win11 2560x1440 (p50)",
       comparisonRows: [
@@ -821,7 +821,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         {
           name: "win-ssh-gui v3.2.0",
           href: links.winSshGuiRepo,
-          detail: "Нативный C#-мост 85 KB и MCP-сервер для Windows Computer Use. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 6.7/10, 154 unit + 63 E2E теста.",
+          detail: "Нативный C#-мост 85 KB и MCP-сервер для Windows Computer Use. PyPI v3.2.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 проверок 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite, 154+ unit + 63 E2E теста.",
           metric: "0.57 ms p50",
         },
         {
@@ -924,7 +924,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
             "Kubernetes / k3s, Docker (multi-stage, non-root, SHA-pinning)",
             "Linux, systemd, туннелирование OpenSSH ControlMaster",
             "GitHub Actions (SHA-pinned), GitLab CI (>=90% diff-cover)",
-            "OpenSSF Best Practices, OpenSSF Scorecard, CodeQL",
+            "OpenSSF Best Practices, Scorecard 8.1/10, CodeQL, Sigstore + SLSA v1.0, ClusterFuzzLite",
             "Langfuse, Grafana, Loki, структурированное JSON-логирование",
             "Zero-telemetry подход и взаимная HMAC-SHA256 авторизация",
           ],
