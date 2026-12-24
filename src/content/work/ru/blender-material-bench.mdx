@@ -1,0 +1,54 @@
+---
+title: "blender-material-bench"
+summary: "Детерминированный headless-стенд Blender 5.2.1 и бенчмарк MEB-v1 без утечек для оценки мультимодальных AI-агентов в 3D-редактировании материалов с 7 жёсткими проверками сцены и метрикой CIEDE2000."
+category: "Multimodal Eval / 3D-стенд"
+filterGroup: "local-ml"
+tier: "archive"
+visibility: "public"
+featured: false
+date: "2026"
+repoUrl: "https://github.com/Apartman36/blender-material-bench"
+stack: ["Python", "Blender 5.2", "Pydantic v2", "Cycles OptiX", "JSON Schema", "pytest"]
+capabilities: ["Мультимодальные бенчмарки", "Детерминированные стенды", "JSON Schema", "CI-гейты"]
+badges: ["Контракт MEB-v1", "CodeQL + Scorecard"]
+kpis:
+  - value: "7 гейтов"
+    label: "Блокировка геометрии и света"
+    tone: "accent"
+  - value: "100 баллов"
+    label: "Рубрика CIEDE2000 + SSIM"
+    tone: "success"
+  - value: "SHA-256"
+    label: "Заморозка пакетов без утечек"
+    tone: "default"
+order: 5
+lang: "ru"
+canonicalSlug: "blender-material-bench"
+architecture:
+  - label: "Спецификации Pydantic v2"
+    detail: "Project, Geometry, Design, provenance"
+  - label: "Заморозка SHA-256"
+    detail: "Аудит утечек путей и целевых цветов"
+  - label: "Headless Blender"
+    detail: "--factory-startup, изолированный профиль"
+  - label: "7 Hard-Gate проверок"
+    detail: "Топология, трансформы, камера, свет"
+  - label: "100-балльная оценка"
+    detail: "F1, CIEDE2000, masked 8x8 SSIM, ререндер"
+---
+
+## Проблема
+
+Оценка мультимодальных AI-агентов на задачах 3D-редактирования в Blender ломается при визуальном сравнении на глаз: агенты незаметно двигают геометрию, крутят свет и экспозицию под референс или используют случайно попавшие в рабочую папку целевые конфиги `.blend`.
+
+## Двухслойная архитектура
+
+- **Детерминированный стенд Blender:** строгие спецификации Pydantic v2 (`extra="forbid"`, `allow_inf_nan=False`) с тегами происхождения данных (`SOURCE_TRUTH`, `INFERRED`, `ASSUMED`, `MANUAL_OVERRIDE`), SHA-256 отпечатком геометрии, размерным QA, проверкой реимпорта GLB и изолированным запуском Blender без shell-интерполяции.
+- **Бенчмарк Material Edit Benchmark v1 (`MEB-v1`):** разделяет публичный пакет участника и закрытую часть оценщика через `freeze_public.py`, автоматически блокируя утечки целевых цветов, авторских конфигов и локальных путей перед фиксацией `SHA256SUMS.txt`.
+
+## Проверки и рубрика оценки
+
+- **7 жёстких гейтов:** независимый скрипт `blender_probe.py` отклоняет решение при любом изменении иерархии объектов, трансформов, топологии/UV, стеков модификаторов, оптики камеры, источников света или настроек мира и композитора.
+- **Проверка подлинности рендера:** оценщик самостоятельно перерендеривает `iteration_01.blend` и `final.blend` и проверяет `MAE <= 0.005` и `8x8 SSIM >= 0.995`, исключая внешнюю правку PNG.
+- **100-балльная шкала:** Object Targeting F1 (`20`), параметры материалов по CIEDE2000 + roughness/metallic (`25`), masked 8x8 SSIM + MAE (`35`), гигиена сцены (`10`) и 1-шаговая самокоррекция (`10`) при строгом бюджете в 2 рендера.
+- Весь набор unit-тестов схем, CLI и оценщика проходит на чистом Python в CI без установленного Blender вместе с ruff, CodeQL и OpenSSF Scorecard.

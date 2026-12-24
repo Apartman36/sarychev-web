@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactView from "../../components/pages/ContactView.astro";
+import { profileData } from "../../data/profile";
+
+const locale = "en";
+const meta = profileData[locale].meta;
+---
+
+<BaseLayout
+  title={meta.contactTitle}
+  description={meta.contactDescription}
+  lang={locale}
+  path="/en/contact/"
+>
+  <ContactView locale={locale} />
+</BaseLayout>

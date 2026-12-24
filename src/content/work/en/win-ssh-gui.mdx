@@ -1,49 +1,77 @@
 ---
 title: "win-ssh-gui"
-summary: "27 KB native C# bridge + zero-dependency CLI & MCP server to control any Windows desktop from a Linux AI agent over SSH behind NAT."
-category: "AI Agent Infra / MCP / Computer Use"
+summary: "Single 85.0 KB native C# Windows Computer Use bridge and zero-dependency MCP server for local Windows VMs and remote SSH over NAT, with CUIAutomation8, Set-of-Marks, physical user kill-switch, and zero telemetry."
+category: "Open Source / MCP / Computer Use"
+filterGroup: "oss-mcp"
+tier: "flagship"
 visibility: "public"
 featured: true
 date: "2026"
 repoUrl: "https://github.com/Apartman36/win-ssh-gui"
-stack: ["C#", "Python", "MCP", "OpenSSH", "Windows UI Automation", "NDJSON"]
-capabilities: ["MCP Tools", "Computer Use", "Systems Integration", "Zero-Dependency CLI"]
-metrics: ["27 KB binary, ~8 MB idle RAM, 0.33s RTT ping, 0.98s full-screen capture over SSH."]
+pypiUrl: "https://pypi.org/project/win-ssh-gui/"
+registryId: "io.github.Apartman36/win-ssh-gui"
+articleUrl: "https://dev.to/apartman36"
+stack: ["C# / Win32", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
+capabilities: ["MCP Infrastructure", "Computer Use", "Systems Engineering", "Security Hardening"]
+badges: ["PyPI v3.2.0", "OpenSSF Passing", "Scorecard 6.7/10"]
+kpis:
+  - value: "85.0 KB"
+    label: "Native C# .exe / 0 deps"
+    tone: "accent"
+  - value: "0.57 ms"
+    label: "Local ping p50"
+    tone: "success"
+  - value: "~1,974 tok"
+    label: "Core schema (-73.4%)"
+    tone: "success"
+  - value: "40.7 ms"
+    label: "2560x1440 JPEG (129 KB)"
+    tone: "default"
+  - value: "154 + 63"
+    label: "Unit + live Win11 E2E"
+    tone: "success"
+  - value: "0"
+    label: "External telemetry"
+    tone: "default"
 order: 0
 lang: "en"
 canonicalSlug: "win-ssh-gui"
-architecture: ["Linux AI Agent / MCP", "Zero-dep Python CLI", "SSH ControlMaster (-W)", "127.0.0.1:18799 NDJSON", "27 KB Native C# Agent", "Win32 + UI Automation"]
+architecture:
+  - label: "AI Agent / MCP Client"
+    detail: "stdio JSON-RPC, core 7 / full 14 tools"
+  - label: "Zero-Dep Python MCP"
+    detail: "coord_space=shot, --auto-init, --recipes"
+  - label: "Keep-Alive Transport"
+    detail: "127.0.0.1 HMAC-SHA256 (0.57 ms) or ssh -W (61.7 ms)"
+  - label: "85 KB Native C# Bridge"
+    detail: "Interactive Session 1+, RunLevel Limited"
+  - label: "Win32 + CUIAutomation8"
+    detail: "32bpp DIB, PrintWindow, SendInput, Kill-Switch"
 ---
-
-## Context
-
-`win-ssh-gui` enables an AI agent running on a Linux VPS to see and control a remote Windows 11 desktop behind NAT without RDP, VNC, Tailscale, or heavy local Python/Node daemons.
 
 ## Problem
 
-OpenSSH on Windows runs in Session 0, which is isolated from the interactive desktop—so remote agents cannot take screenshots, read UI Automation trees, or send mouse/keyboard input. Existing desktop MCP tools assume the agent runs locally on Windows and consume 100–300 MB of RAM.
+Most Windows Computer Use MCP servers pull in heavy Python or Node dependency trees (75 to 83 packages, 160 to 325 MB on disk, 150 to 670 MB RAM), bloat agent context windows with 7K+ tokens of tool schemas, send analytics by default, or fail on mixed DPI, non-English keyboard layouts, hung apps, and OpenSSH Session 0 isolation.
 
-## Constraints
+When an AI agent runs on a Linux host controlling a Windows workstation over SSH behind NAT, OpenSSH executes inside Session 0 without access to the interactive desktop. Legacy workarounds using PowerShell, `schtasks`, and `scp` incur 10 to 12 seconds per round-trip.
 
-- Zero third-party dependencies on Windows (compiles with built-in .NET `csc.exe`).
-- Zero open inbound ports on Windows; works behind CGNAT/Wi-Fi via reverse SSH.
-- Strict loopback binding (`127.0.0.1`), per-install constant-time token auth, and `LogonUI` lock-screen detection.
+## Engineering Design
 
-## Approach
+`win-ssh-gui v3.2.0` works both locally on Windows or Windows VMs (`--local --auto-init`) and remotely from Linux or macOS over OpenSSH reverse tunnels.
 
-A 27 KB native C# listener runs inside the interactive user session (`AtLogOn`) on `127.0.0.1`, exposing a 1-line NDJSON protocol for Win32 input, UIA tree inspection, screenshots, drag, clipboard, and atomic `batch` sequences. The Linux side tunnels directly over `ssh -W` with `ControlMaster` multiplexing and exposes both a CLI and a 12-tool stdlib-only MCP server.
+- **Single auditable 85.0 KB binary (`87,040 B`):** compiled on target from one C# 5 source file via Windows built-in `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` with zero warnings, zero WPF assemblies, zero NuGet packages, and zero pip dependencies.
+- **Native perception and capture:** cached 32bpp `CreateDIBSection` + `StretchBlt(HALFTONE)` surfaces with zero GDI, USER, handle, or thread leaks across 50-op stress bursts; occluded background capture via `PrintWindow` (`17.0 ms` behind Calculator); pure native COM `CUIAutomation8` (`22.6 ms` snapshot, `29.8 ms` 40-badge Set-of-Marks on Calculator).
+- **Lean MCP context profiles:** `--profile core` exposes 7 essential tools in `~1,974` tokens (73.4% smaller than `Windows-MCP` at `~7,428` tokens). `--profile full` exposes 14 tools with `outputSchema` in `~3,812` tokens. `coord_space="shot"` automatically maps scaled screenshot coordinates back to desktop pixels without C# binary bloat.
+- **Event-driven waiting and recipes:** `wait_for` uses `SetWinEventHook` for low-CPU waits (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), standalone or inside atomic `win_gui_batch`. Opt-in `--recipes` enables parameterized repeatable workflows with zero default context overhead.
 
-## Implementation highlights
+## Security and Fail-Closed Guardrails
 
-- `PER_MONITOR_AWARE_V2` DPI handling and Unicode `SendInput` (including surrogate-pair emojis).
-- Single-call `batch` execution with automatic timeout scaling.
-- 12-tool zero-dependency MCP server compatible with Claude Code, Cursor, Antigravity, and OpenClaw.
-- Automated Windows `csc.exe` + Python test suite in GitHub Actions CI.
+- **Transport auth:** binds strictly to `127.0.0.1` (`ExclusiveAddressUse`) with mandatory v2 mutual HMAC-SHA256 authentication, 192-bit CSPRNG secret protected by owner+SYSTEM NTFS ACLs, and UUID4 `req_id` replay deduplication.
+- **Physical user kill-switch:** tracks cursor position during `batch` and `drag`; any human mouse movement over `40 px` aborts fail-closed, releases held buttons in `finally`, and returns `user_interrupted`.
+- **Desktop safety checks:** `OpenInputDesktop` lock/UAC detection in under `0.02 ms`, `IsHungAppWindow` (`target_hung` in `2.8 ms`), process integrity check (`target_elevated`), `expect_process` / `expect_pid` / `expect_hwnd` verification, password-manager clipboard refusal (`clipboard_private`), and zero external telemetry.
 
-## Result
+## Verification and Distribution
 
-Cut remote GUI round-trip latency from ~12s (PowerShell + `schtasks` + `scp`) down to **0.33s ping**, **0.98s full-screen JPEG**, and **~8 MB RAM** on Windows.
-
-## What it demonstrates
-
-Low-level Windows/Linux systems engineering, practical security modeling (Session 0, UIPI, SSH multiplexing), and minimalist MCP tool design.
+- Published on **PyPI** (`win-ssh-gui`), **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama**, and **TensorBlock MCP Index**, plus 1-click Claude Desktop `.mcpb` bundles (`90 KB`).
+- **OpenSSF Best Practices Passing** badge (project 18632), **OpenSSF Scorecard 6.7/10**, and **CodeQL 0 alerts**.
+- **154 unit tests** plus **63/63 live Windows 11 E2E checks** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.

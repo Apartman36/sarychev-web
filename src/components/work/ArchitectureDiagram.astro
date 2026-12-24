@@ -2,23 +2,31 @@
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../utils/site";
 
+type ArchNode = string | { label: string; detail?: string };
+
 interface Props {
-  nodes?: string[];
+  nodes?: ArchNode[];
   locale?: Locale;
 }
 
 const { nodes = [], locale = "en" } = Astro.props;
+const normalized = nodes.map((node) =>
+  typeof node === "string" ? { label: node, detail: undefined } : node
+);
 ---
 
-{nodes.length > 0 && (
+{normalized.length > 0 && (
   <div class="diagram" aria-label={t(locale, "architectureDiagram")}>
-    {nodes.map((node, index) => (
+    {normalized.map((node, index) => (
       <>
         <div class="node">
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <strong>{node}</strong>
+          <span class="step mono">{String(index + 1).padStart(2, "0")}</span>
+          <strong class="label">{node.label}</strong>
+          {node.detail && <span class="detail mono">{node.detail}</span>}
         </div>
-        {index < nodes.length - 1 && <div class="arrow" aria-hidden="true">→</div>}
+        {index < normalized.length - 1 && (
+          <div class="arrow mono" aria-hidden="true">&rarr;</div>
+        )}
       </>
     ))}
   </div>
@@ -29,41 +37,51 @@ const { nodes = [], locale = "en" } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 0.65rem;
-    margin: 2rem 0;
+    gap: 0.55rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: linear-gradient(180deg, rgba(245, 166, 35, 0.045), rgba(255,255,255,0.01)), var(--surface);
+    border-radius: var(--radius-card);
+    background: var(--surface-1);
     padding: 1rem;
   }
 
   .node {
-    display: grid;
-    min-width: 140px;
-    flex: 1 1 140px;
-    gap: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 145px;
+    flex: 1 1 145px;
+    gap: 0.3rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #0d0d10;
-    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    padding: 0.8rem 0.85rem;
   }
 
-  span {
+  .step {
     color: var(--accent);
-    font-family: var(--mono);
     font-size: 0.72rem;
+    font-weight: 600;
   }
 
-  strong {
-    color: var(--text);
-    font-size: 0.92rem;
+  .label {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .detail {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    line-height: 1.35;
+    margin-top: auto;
   }
 
   .arrow {
     display: grid;
     place-items: center;
-    color: var(--accent);
-    font-family: var(--mono);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-inline: 0.1rem;
   }
 
   @media (max-width: 680px) {
@@ -73,7 +91,7 @@ const { nodes = [], locale = "en" } = Astro.props;
 
     .arrow {
       transform: rotate(90deg);
-      min-height: 16px;
+      min-height: 18px;
     }
   }
 </style>

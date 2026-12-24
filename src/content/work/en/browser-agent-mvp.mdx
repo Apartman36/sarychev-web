@@ -1,50 +1,49 @@
 ---
 title: "browser_agent_mvp"
-summary: "Local browser agent that controls visible Chromium through Playwright using ARIA snapshots, structured tool calls, memory, and logging."
-category: "AI Agents / Browser Automation / MCP"
+summary: "Playwright ARIA-snapshot browser agent with Pydantic ToolRegistry, structured SafetyEngine and audit logging, DOM sub-agent, optional FastMCP server, and 13 pytest test suites."
+category: "Open Source / Browser Agents / MCP"
+filterGroup: "oss-mcp"
+tier: "archive"
 visibility: "public"
-featured: true
+featured: false
 date: "2025"
 repoUrl: "https://github.com/Apartman36/browser_agent_mvp"
-stack: ["Playwright", "MCP", "tool calling", "ARIA snapshots", "action logging"]
-capabilities: ["AI Agents", "MCP", "Browser Automation"]
-metrics: ["Demonstrates practical agent loop design for browser automation."]
-order: 3
+stack: ["Python", "Playwright", "Pydantic", "FastMCP", "ARIA Snapshots", "pytest"]
+capabilities: ["Browser Automation", "Safety Guardrails", "MCP Server", "Agent Loops"]
+badges: ["13 Pytest Suites", "FastMCP Server"]
+kpis:
+  - value: "13 suites"
+    label: "Pytest verification"
+    tone: "success"
+  - value: "ARIA"
+    label: "Selector-free perception"
+    tone: "accent"
+  - value: "Fail-closed"
+    label: "SafetyEngine + audit log"
+    tone: "default"
+order: 9
 lang: "en"
 canonicalSlug: "browser-agent-mvp"
-architecture: ["User task", "ARIA page snapshot", "Agent loop", "Tool schema", "Visible Chromium", "Action log"]
+architecture:
+  - label: "Visible Chromium"
+    detail: "Playwright live session"
+  - label: "ARIA Tree Snapshot"
+    detail: "Compact semantic page state"
+  - label: "Pydantic ToolRegistry"
+    detail: "Typed actions + DOM sub-agent"
+  - label: "SafetyEngine Gate"
+    detail: "Risk confirmation + audit log"
+  - label: "Optional FastMCP"
+    detail: "External agent integration"
 ---
-
-## Context
-
-`browser_agent_mvp` is a local browser agent that controls visible Chromium through Playwright. It focuses on practical browser automation without relying on predefined selectors for every action.
 
 ## Problem
 
-Browser agents need to reason over changing pages, choose actions, remember recent steps, and leave logs that can be inspected. A brittle selector script is not enough for multi-step tasks.
+Selector-hardcoded browser scripts break whenever DOM markup shifts, while unconstrained autonomous agents pose risks on forms, payments, and destructive actions.
 
-## Constraints
+## Architecture and Guardrails
 
-- The browser remains visible for inspection.
-- Actions are represented as structured tool calls.
-- The agent loop needs memory and result logging.
-- External connection through MCP tools is part of the design.
-
-## Approach
-
-The agent reads an ARIA snapshot of the page, chooses structured actions, executes them through Playwright, stores recent action memory, and logs results for review.
-
-## Implementation highlights
-
-- ARIA snapshots as the page representation layer.
-- Tool calls described with schemas.
-- Recent action memory to reduce repeated or contradictory steps.
-- MCP server exposing browser tools for external agent connection.
-
-## Result
-
-The project demonstrates practical agent loop design for browser automation, with explicit state, visible execution, and reviewable logs.
-
-## What it demonstrates
-
-Agent loop design, Playwright automation, MCP tool exposure, and human-reviewable browser workflows.
+- **ARIA snapshot perception:** reads Playwright accessibility trees instead of brittle CSS selectors, keeping prompt context compact and semantic.
+- **Typed tool registry and DOM sub-agent:** validates every browser action through Pydantic schemas and delegates noisy page inspection to a scoped sub-agent.
+- **SafetyEngine and audit trail:** classifies potentially destructive interactions (submission, deletion, credentials), records every action and result to an inspectable audit log, and exposes browser tools via an optional FastMCP server.
+- **Test coverage:** verified by 13 pytest modules covering tool contracts, safety rules, and MCP server wiring.

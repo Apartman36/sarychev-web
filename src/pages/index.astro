@@ -2,6 +2,7 @@
 import { absoluteUrl, withBase } from "../utils/site";
 const target = withBase("/en/");
 const ruTarget = withBase("/ru/");
+const faviconHref = withBase("/favicon.svg");
 ---
 
 <!doctype html>
@@ -11,17 +12,48 @@ const ruTarget = withBase("/ru/");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,follow" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <title>Antonii Sarychev</title>
     <link rel="canonical" href={absoluteUrl("/en/")} />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #09090b;
+        color: #fafafa;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        padding: 2rem;
+      }
+      main {
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 1.5rem;
+      }
+      p {
+        margin: 0.4rem 0;
+        color: #a1a1aa;
+      }
+      a {
+        color: #38bdf8;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
   </head>
   <body>
     <main>
       <h1>Antonii Sarychev</h1>
-      <p>The English version opens by default.</p>
+      <p>Senior Applied AI &amp; Systems Engineer</p>
       <p>
-        <a href={target}>Open English version</a>
+        <a href={target}>English</a>
         <span aria-hidden="true"> · </span>
-        <a href={ruTarget}>Открыть русскую версию</a>
+        <a href={ruTarget}>Русский</a>
       </p>
     </main>
   </body>

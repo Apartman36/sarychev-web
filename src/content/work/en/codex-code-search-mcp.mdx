@@ -1,0 +1,69 @@
+---
+title: "codex-code-search-mcp"
+summary: "Local-first hybrid codebase search MCP server combining embedded LanceDB, WASM Tree-sitter AST chunking, CPU MiniLM embeddings, weighted RRF, and redacted Git history with zero external databases."
+category: "Open Source / MCP / Hybrid Search"
+filterGroup: "oss-mcp"
+tier: "featured"
+visibility: "public"
+featured: true
+date: "2026"
+repoUrl: "https://github.com/Apartman36/codex-code-search-mcp"
+stack: ["TypeScript", "MCP", "LanceDB", "WASM Tree-sitter", "MiniLM", "Docker"]
+capabilities: ["MCP Infrastructure", "Hybrid Retrieval", "AST Chunking", "Privacy Engineering"]
+badges: ["12 MCP Tools", "Glama + Scorecard"]
+kpis:
+  - value: "0.650"
+    label: "Hybrid MRR (vs 0.540 BM25)"
+    tone: "success"
+  - value: "22.6 MiB"
+    label: "Offline CPU MiniLM bundle"
+    tone: "accent"
+  - value: "12 tools"
+    label: "Code, symbol & git search"
+    tone: "default"
+  - value: "0"
+    label: "External DB services"
+    tone: "success"
+order: 3
+lang: "en"
+canonicalSlug: "codex-code-search-mcp"
+architecture:
+  - label: "Ignore-Aware Scanner"
+    detail: ".gitignore, secret exclusions, no-symlink"
+  - label: "WASM Tree-sitter"
+    detail: "TS/JS/Python AST chunks + safe fallback"
+  - label: "Staged Generation"
+    detail: "Immutable build, atomic manifest switch"
+  - label: "Embedded LanceDB"
+    detail: "BM25 FTS + 384d MiniLM + Git history"
+  - label: "Weighted RRF MCP"
+    detail: "12 stdio tools, 64-char vector fingerprints"
+---
+
+## Problem
+
+Coding agents waste large context budgets grepping repositories blindly or rely on hosted vector databases that require Docker, Postgres, Qdrant, or shipping proprietary source code to remote embedding APIs.
+
+## Architecture
+
+`codex-code-search-mcp` runs completely inside a single Node.js 22 process with embedded LanceDB, prebuilt WASM Tree-sitter grammars (TypeScript, TSX, JavaScript, Python, plus JSON/Markdown structural chunkers), and a verified `22.59 MiB` offline CPU MiniLM model (`384`-dimensional vectors, `~4.0 ms` warm query latency on a laptop CPU).
+
+- **12 focused MCP tools:** `search_code` (hybrid RRF), `search_symbol` (exact and fuzzy definitions plus callers without vectors), `search_git_history` (opt-in redacted lexical history), `get_chunk`, `get_context`, `get_file`, `index_codebase`, `update_index`, `index_status`, `list_codebases`, `prepare_local_fallback`, and `clear_index`.
+- **Atomic generational indexing:** every build writes a complete staging generation, enforces file/size/chunk caps, validates output, and swaps the active manifest atomically so interrupted builds never corrupt search.
+- **64-character embedding fingerprints:** vector tables record provider, model, revision, dimension, dtype, prefixes, and chunker schema so mismatched embedding spaces are never silently mixed.
+
+## Retrieval Evaluation
+
+Evaluated on a reproducible benchmark (`21` files, `129` chunks, `14` queries):
+
+| Mode | Recall@5 | Recall@10 | MRR | nDCG@10 |
+| --- | --- | --- | --- | --- |
+| BM25 only | 0.560 | 0.679 | 0.540 | 0.527 |
+| Local vector only | 0.411 | 0.542 | 0.476 | 0.425 |
+| **Hybrid RRF** | **0.565** | **0.685** | **0.650** | **0.549** |
+
+## Security and Supply-Chain Hardening
+
+- Default-deny privacy boundary: source text never leaves the machine unless both environment policy and per-operation consent flags are explicitly enabled.
+- Path containment inside canonical indexed roots, no-shell Git invocation via trusted absolute binary path, secret-file hard exclusions (`.env*`, keys, certs), and stderr log redaction.
+- Hardened CI across Windows and Ubuntu with SHA-pinned GitHub Actions, CodeQL, OpenSSF Scorecard, non-root SHA-pinned Docker image, Glama listing, and TensorBlock MCP Index listing.

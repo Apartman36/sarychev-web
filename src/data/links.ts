@@ -1,8 +1,16 @@
 export const links = {
   github: "https://github.com/Apartman36",
+  devto: "https://dev.to/apartman36",
+  pypi: "https://pypi.org/project/win-ssh-gui/",
+  mcpRegistry: "https://registry.modelcontextprotocol.io/?q=io.github.Apartman36%2Fwin-ssh-gui",
+  openssfBestPractices: "https://www.bestpractices.dev/en/projects/18632",
+  openssfScorecard: "https://scorecard.dev/viewer/?uri=github.com/Apartman36/win-ssh-gui",
+  codeqlWinSshGui: "https://github.com/Apartman36/win-ssh-gui/security/code-scanning",
+  winSshGuiRepo: "https://github.com/Apartman36/win-ssh-gui",
+  winSshGuiRelease: "https://github.com/Apartman36/win-ssh-gui/releases/latest",
   x: "https://x.com/apartmanchik",
   telegram: "https://t.me/apartman36",
   email: "antonsarychev.2345@gmail.com",
   emailHref: "mailto:antonsarychev.2345@gmail.com",
-  resumeHref: "mailto:antonsarychev.2345@gmail.com?subject=Resume%20request",
-};
+  resumeHref: "mailto:antonsarychev.2345@gmail.com?subject=Resume%20%2F%20Role%20Inquiry",
+} as const;

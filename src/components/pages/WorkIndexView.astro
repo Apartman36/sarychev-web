@@ -1,0 +1,194 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SectionHeader from "../common/SectionHeader.astro";
+import WorkFilter from "../work/WorkFilter.astro";
+import WorkCard from "../work/WorkCard.astro";
+import Badge from "../common/Badge.astro";
+import Button from "../common/Button.astro";
+import StackTags from "../common/StackTags.astro";
+import { localePath, type Locale } from "../../utils/site";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  entries: CollectionEntry<"work">[];
+}
+
+const { locale, entries } = Astro.props;
+const flagship = entries.find((e) => e.data.tier === "flagship");
+const rest = entries.filter((e) => e.data.tier !== "flagship");
+
+const counts: Record<string, number> = {
+  "oss-mcp": 0,
+  "production-ai": 0,
+  "local-ml": 0,
+  "idp-data": 0,
+};
+for (const entry of entries) {
+  counts[entry.data.filterGroup] = (counts[entry.data.filterGroup] ?? 0) + 1;
+}
+
+const copy = locale === "en"
+  ? {
+      eyebrow: "Work",
+      title: "Engineering casebook",
+      description:
+        "Open-source MCP infrastructure, commercial production AI systems, local PyTorch/CUDA models, and document AI pipelines.",
+    }
+  : {
+      eyebrow: "Проекты",
+      title: "Инженерный кейсбук",
+      description:
+        "Open-source MCP-инфраструктура, коммерческие production AI-системы, локальные модели на PyTorch/CUDA и Document AI.",
+    };
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
+    <WorkFilter locale={locale} total={entries.length} counts={counts} />
+
+    {flagship && (
+      <article
+        class="flagship-card card card-interactive"
+        data-work-card
+        data-category={flagship.data.filterGroup}
+      >
+        <div class="flagship-top">
+          <div class="flagship-copy">
+            <div class="badge-row">
+              <Badge label={t(locale, "flagship")} tone="accent" />
+              {flagship.data.badges?.map((b) => <Badge label={b} tone="success" />)}
+            </div>
+            <h2>
+              <a href={localePath(locale, `/work/${flagship.data.canonicalSlug}/`)}>
+                {flagship.data.title}
+              </a>
+            </h2>
+            <p class="summary">{flagship.data.summary}</p>
+          </div>
+          <div class="flagship-actions">
+            <Button href={localePath(locale, `/work/${flagship.data.canonicalSlug}/`)} variant="primary">
+              {t(locale, "caseStudy")}
+            </Button>
+            {flagship.data.repoUrl && (
+              <Button href={flagship.data.repoUrl} variant="secondary" external>{t(locale, "github")}</Button>
+            )}
+            {flagship.data.pypiUrl && (
+              <Button href={flagship.data.pypiUrl} variant="secondary" external>{t(locale, "pypi")}</Button>
+            )}
+          </div>
+        </div>
+
+        {flagship.data.kpis && (
+          <div class="flagship-kpis">
+            {flagship.data.kpis.slice(0, 4).map((kpi) => (
+              <div class="kpi-box">
+                <span class:list={["kpi-num", "tabular", kpi.tone && `tone-${kpi.tone}`]}>{kpi.value}</span>
+                <span class="kpi-lbl">{kpi.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <StackTags stack={flagship.data.stack} limit={6} locale={locale} />
+      </article>
+    )}
+
+    <div class="work-grid">
+      {rest.map((entry) => <WorkCard item={entry.data} locale={locale} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .flagship-card {
+    padding: clamp(1.2rem, 2.8vw, 1.75rem);
+    margin-bottom: 1.25rem;
+    border-color: var(--accent-border);
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .flagship-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.15rem;
+  }
+
+  .flagship-copy {
+    max-width: 66ch;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .summary {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .flagship-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .flagship-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .kpi-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    padding: 0.75rem 0.85rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .kpi-num {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .kpi-num.tone-accent {
+    color: var(--accent);
+  }
+
+  .kpi-num.tone-success {
+    color: var(--success);
+  }
+
+  .kpi-lbl {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    .flagship-kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

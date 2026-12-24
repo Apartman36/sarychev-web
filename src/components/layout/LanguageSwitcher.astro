@@ -23,22 +23,32 @@ const ruHref = swapLocalePath(pathname, "ru");
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
     gap: 2px;
+    height: 32px;
+    align-items: center;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    padding: 3px;
+    border-radius: var(--radius-md);
+    background: var(--surface-1);
+    padding: 2px;
     font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+    font-weight: 500;
   }
 
   a {
-    border-radius: 6px;
-    color: var(--muted);
-    padding: 0.35rem 0.5rem;
+    display: inline-grid;
+    place-items: center;
+    height: 100%;
+    border-radius: 5px;
+    color: var(--text-muted);
+    padding: 0 0.48rem;
+  }
+
+  a:hover {
+    color: var(--text-primary);
   }
 
   a[aria-current="page"] {
-    background: rgba(245, 166, 35, 0.16);
-    color: var(--accent-2);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 </style>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AboutView from "../../components/pages/AboutView.astro";
+import { profileData } from "../../data/profile";
+
+const locale = "en";
+const meta = profileData[locale].meta;
+---
+
+<BaseLayout
+  title={meta.aboutTitle}
+  description={meta.aboutDescription}
+  lang={locale}
+  path="/en/about/"
+>
+  <AboutView locale={locale} />
+</BaseLayout>

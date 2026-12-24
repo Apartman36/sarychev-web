@@ -1,49 +1,55 @@
 ---
 title: "Redmine MCP + VK Teams RAG"
-summary: "Клиентская работа: MCP-инструменты для Redmine и VK Teams RAG-бот с учётом ролей доступа по Wiki.js и PDF-регламентам."
-category: "MCP / Enterprise RAG"
+summary: "Контрактная разработка для UNICA Engineering: Redmine MCP-сервер на 12 инструментов с компактными схемами и ролевой корпоративный RAG-бот в VK Teams по Wiki.js и PDF-регламентам."
+category: "Enterprise MCP / Ролевой RAG"
+filterGroup: "production-ai"
+tier: "archive"
 visibility: "client"
-featured: true
-date: "2025"
-stack: ["Python", "MCP", "RAG", "VK Teams API", "Wiki.js", "PDF", "hybrid search"]
-capabilities: ["MCP", "Enterprise RAG", "Internal Tools"]
-metrics: ["12 Redmine tools.", "Hybrid search по 200+ документам и 2-3k indexed fragments."]
-order: 5
+featured: false
+date: "2026"
+stack: ["Python", "MCP", "Hybrid RAG", "VK Teams API", "Wiki.js", "PDF"]
+capabilities: ["Enterprise MCP", "Ролевой RAG", "Внутренние ассистенты", "Контроль доступа"]
+badges: ["Годовой контракт", "12 MCP-инструментов"]
+kpis:
+  - value: "12 tools"
+    label: "Поверхность Redmine MCP"
+    tone: "accent"
+  - value: "200+ док"
+    label: "База Wiki.js и PDF"
+    tone: "default"
+  - value: "2-3k"
+    label: "Индексированных чанков"
+    tone: "success"
+order: 7
 lang: "ru"
 canonicalSlug: "redmine-vk-rag"
-architecture: ["LLM agent", "MCP server", "Redmine tools", "Wiki.js + PDFs", "Hybrid retrieval", "VK Teams bot"]
+architecture:
+  - label: "LLM-агент"
+    detail: "Компактные JSON-вызовы"
+  - label: "Redmine MCP-сервер"
+    detail: "12 инструментов, пагинация, ошибки"
+  - label: "Ингест Wiki.js и PDF"
+    detail: "200+ документов, 2-3k фрагментов"
+  - label: "Гибридный retrieval"
+    detail: "Поиск с учётом ролей доступа"
+  - label: "VK Teams бот"
+    detail: "Ответы со ссылками на источники"
 ---
 
 ## Контекст
 
-Это закрытый клиентский проект, поэтому код и чувствительные детали организации не публикуются. Работа объединила Redmine MCP tooling и корпоративного VK Teams RAG-бота по Wiki.js и PDF-регламентам.
+Разработка в рамках годового инженерного контракта с UNICA Engineering. Исходный код и внутренние регламенты закрыты, ниже описаны ключевые системные решения.
 
 ## Проблема
 
-Внутренним командам нужны agents, которые работают с существующими системами и не раскрывают messy raw APIs. Knowledge search также должен учитывать роли доступа и границы источников.
-
-## Ограничения
-
-- Закрытая клиентская среда.
-- Redmine actions нужно было представить как safe compact tools для LLM agent.
-- Search должен был работать по Wiki.js pages и PDF-регламентам.
-- Ответы должны учитывать роли доступа.
+Инженерным командам требовались агенты для безопасной работы с Redmine без перегрузки контекста сырыми ответами REST API, а также корпоративный бот по внутренним страницам Wiki.js и PDF-документам с соблюдением прав доступа.
 
 ## Подход
 
-Redmine-часть получила controlled MCP tool surface. RAG-часть объединила indexed fragments, hybrid retrieval и доставку ответов через VK Teams.
+- **Redmine MCP-слой:** 12 точечных инструментов для задач, проектов, пользователей, метаданных, просроченных тикетов и отчётности с компактным JSON-выводом, детерминированной пагинацией и безопасными ошибками.
+- **Ролевой RAG-пайплайн:** индексация более 200 документов Wiki.js и PDF-регламентов в 2-3k фрагментов с гибридным поиском и фильтрацией по ролям до генерации ответа.
+- **Доставка в VK Teams:** интеграция непосредственно в корпоративный мессенджер со ссылками на исходные разделы документации.
 
-## Ключевые решения
+## Инженерный итог
 
-- 12 MCP tools для tasks, projects, users, metadata и reporting workflows.
-- Compact JSON output, безопасные ошибки, pagination, sorting и обработка просроченных задач.
-- Role-aware retrieval по Wiki.js и PDF sources.
-- Hybrid search по 200+ documents и 2-3k indexed fragments.
-
-## Результат
-
-Работа показывает практическую enterprise AI integration: controlled tool surfaces, доступ к внутренним системам и RAG по реальным corporate documents.
-
-## Что это демонстрирует
-
-MCP design, enterprise RAG, закрытые интеграционные проекты, safe agent outputs и architecture внутренних ассистентов.
+Кейс прикладной корпоративной интеграции, где разграничение доступа, компактность JSON-контрактов и предсказуемость ошибок важнее размера модели.

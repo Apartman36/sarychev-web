@@ -1,49 +1,49 @@
 ---
 title: "research-local-xiaomi"
-summary: "Локальный research-workflow, который превращает web-evidence в структурированные отчёты с планированием, критикой, учётом usage и воспроизводимыми результатами."
-category: "Local LLM / Research Automation"
+summary: "Многоэтапный TypeScript CLI для локальных агентных исследований: планировщик, сборщик фактов, критик, ревьюер, линтер цитат, возобновляемые запуски, честный учёт токенов и 26 сьютов Vitest."
+category: "Open Source / Local LLM / Агенты"
+filterGroup: "oss-mcp"
+tier: "archive"
 visibility: "public"
-featured: true
+featured: false
 date: "2026"
 repoUrl: "https://github.com/Apartman36/research-local-xiaomi"
-stack: ["TypeScript", "CLI", "local LLM", "web search", "structured reports"]
-capabilities: ["Local LLM", "AI Agents", "Research Automation"]
-metrics: ["Показывает проектирование research pipeline вокруг локальных моделей и агентных ревью-циклов."]
-order: 1
+stack: ["TypeScript", "Node.js", "Local LLM", "Vitest", "CLI", "Citation Linter"]
+capabilities: ["Агентные workflows", "Local LLM", "Проверка цитат", "CLI-инструменты"]
+badges: ["3 звезды GitHub", "26 сьютов Vitest"]
+kpis:
+  - value: "26 сьютов"
+    label: "Автотесты Vitest"
+    tone: "success"
+  - value: "5 этапов"
+    label: "План -> Критика -> Цитаты"
+    tone: "accent"
+  - value: "3 звезды"
+    label: "Публичный GitHub"
+    tone: "default"
+order: 8
 lang: "ru"
 canonicalSlug: "research-local-xiaomi"
-architecture: ["Задача", "План поиска", "Сбор evidence", "Критика", "Учёт usage", "Структурированный отчёт"]
+architecture:
+  - label: "Бриф задачи"
+    detail: "Запрос + манифест запуска"
+  - label: "Планировщик и сбор"
+    detail: "Итеративный поиск источников"
+  - label: "Критик и ревьюер"
+    detail: "Поиск пробелов и аудит тезисов"
+  - label: "Линтер цитат"
+    detail: "Проверка привязки к источникам"
+  - label: "Отчёт и учёт токенов"
+    detail: "Возобновляемый Markdown-артефакт"
 ---
-
-## Контекст
-
-`research-local-xiaomi` - локальный CLI-workflow для research вокруг Xiaomi MiMo и web search в стиле OpenCode. Это не чат-интерфейс, а воспроизводимый research pipeline.
 
 ## Проблема
 
-Research часто разваливается, когда план поиска, evidence, критика и итоговый вывод живут отдельно. Проект делает эти шаги явными, чтобы результат можно было проверить и повторить.
-
-## Ограничения
-
-- Local-first workflow без hosted backend.
-- Структурированный output вместо свободных заметок.
-- Usage tracking и critique встроены в процесс.
-
-## Подход
-
-Workflow разделяет планирование, сбор evidence, критику и генерацию отчёта. Так проще понять, откуда взялась гипотеза и где модели нужен review pass.
+Однопроходные чат-исследования смешивают планирование, сбор источников, синтез и проверку фактов, что приводит к галлюцинациям в ссылках и потере прогресса при обрыве сессии.
 
 ## Ключевые решения
 
-- CLI-flow для повторяемых запусков.
-- Planning и critique до финального отчёта.
-- Структура output рассчитана на техническое ревью.
-- Local model workflow как практическое ограничение.
-
-## Результат
-
-Проект показывает, как Антоний проектирует research automation вокруг локальных моделей, структурированных артефактов и агентных ревью-циклов.
-
-## Что это демонстрирует
-
-Local LLM workflow design, evidence-oriented prompting, CLI product thinking и практическую research automation.
+- **Явный многоэтапный пайплайн:** разделение этапов планирования, сбора данных, критики, ревью и генерации итогового отчёта в прозрачные локальные артефакты.
+- **Линтер цитат:** автоматическая проверка того, что тезисы в итоговом Markdown опираются на реально собранные источники.
+- **Возобновление и учёт токенов:** сохранение промежуточных состояний на диск позволяет продолжить прерванный прогон с честным подсчётом входных и выходных токенов.
+- **Тестирование:** покрыт 26 наборами тестов Vitest для переходов состояний, контрактов документов и CLI.

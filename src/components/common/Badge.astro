@@ -1,36 +1,68 @@
 ---
 interface Props {
   label: string;
-  tone?: "default" | "accent" | "green";
+  tone?: "default" | "accent" | "success" | "warning";
+  href?: string;
 }
 
-const { label, tone = "default" } = Astro.props;
+const { label, tone = "default", href } = Astro.props;
 ---
 
-<span class:list={["badge", `badge-${tone}`]}>{label}</span>
+{href ? (
+  <a class:list={["badge", "badge-link", `badge-${tone}`]} href={href} target="_blank" rel="noreferrer">
+    {label}
+  </a>
+) : (
+  <span class:list={["badge", `badge-${tone}`]}>{label}</span>
+)}
 
 <style>
   .badge {
     display: inline-flex;
     align-items: center;
+    gap: 0.3rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.025);
-    color: var(--muted-2);
-    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-badge);
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    padding: 0.28rem 0.52rem;
     font-family: var(--mono);
     font-size: 0.74rem;
+    font-weight: 500;
     line-height: 1;
     white-space: nowrap;
   }
 
   .badge-accent {
-    border-color: rgba(245, 166, 35, 0.35);
-    color: var(--accent-2);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
-  .badge-green {
-    border-color: rgba(126, 231, 135, 0.28);
-    color: var(--code-green);
+  .badge-success {
+    border-color: var(--success-border);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .badge-warning {
+    border-color: var(--warning-border);
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  .badge-link:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .badge-link.badge-accent:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .badge-link.badge-success:hover {
+    border-color: var(--success);
+    color: var(--success);
   }
 </style>

@@ -1,0 +1,64 @@
+---
+title: "cyrillic-handwriting-diffusion"
+summary: "End-to-end local Python pipeline generating Russian cursive handwriting with a word-level diffusion UNet under 1 GB VRAM, local VLM OCR labeling, DP word segmentation, and notebook compositing."
+category: "Diffusion / Computer Vision / Local ML"
+filterGroup: "local-ml"
+tier: "archive"
+visibility: "public"
+featured: false
+date: "2026"
+repoUrl: "https://github.com/Apartman36/cyrillic-handwriting-diffusion"
+stack: ["PyTorch", "Diffusion UNet", "DDIM", "Local VLM OCR", "OpenCV", "pytest"]
+capabilities: ["Diffusion Pipelines", "Low-VRAM Fine-Tuning", "VLM OCR", "Safe Model Loading"]
+badges: ["<1 GB VRAM", "34 CPU Tests"]
+kpis:
+  - value: "~700 MiB"
+    label: "32-step DDIM VRAM"
+    tone: "success"
+  - value: "0.2 s"
+    label: "Per word on RTX 5060 Ti"
+    tone: "accent"
+  - value: "13 s"
+    label: "240-step fine-tune (980 MiB)"
+    tone: "success"
+  - value: "34 tests"
+    label: "Offline CPU CI + CodeQL"
+    tone: "default"
+order: 6
+lang: "en"
+canonicalSlug: "cyrillic-handwriting-diffusion"
+architecture:
+  - label: "Line Slicing"
+    detail: "EXIF orient, deskew, blue-ink isolation"
+  - label: "Batch VLM OCR"
+    detail: "Contact sheets -> local OpenAI VLM API"
+  - label: "DP Word Alignment"
+    detail: "Rule removal + transcript word crops"
+  - label: "2D UNet Fine-Tuning"
+    detail: "64x288, monotonic cross-attn, <1.5 GB"
+  - label: "DDIM & Page Render"
+    detail: "32-step CFG, pyphen wrap, multiply blend"
+---
+
+## Overview
+
+`cyrillic-handwriting-diffusion` is a modular 7-stage local pipeline for synthesizing Russian cursive handwriting and compositing complete pages onto procedural or scanned ruled notebook paper without cloud APIs.
+
+## Architecture and Pipeline Stages
+
+1. **Line slicing (`chw-slice-lines`):** auto-orients EXIF photos, deskews pages via horizontal projection variance, isolates blue ink while filtering red margin rules, and exports line crops.
+2. **Batch VLM OCR (`chw-transcribe`):** builds numbered contact sheets and queries any local OpenAI-compatible vision endpoint (`llama-server`, LM Studio, vLLM) with atomic disk caching.
+3. **DP word segmentation (`chw-prepare`):** aligns word masks to reviewed line transcripts using dynamic programming to generate training/validation splits.
+4. **Personalization (`chw-personalize`):** warm-start fine-tunes a `64x288` 2D diffusion UNet with dual conditioning (rendered glyph strip + 91-symbol Transformer character embeddings with learnable quadratic monotonic cross-attention bias) and ink-weighted MSE loss.
+5. **Synthesis and compositing (`chw-generate`, `chw-render`, `chw-compare`):** runs 32-step deterministic DDIM or 1000-step DDPM with CFG, wraps Russian text via `pyphen`, and composites onto notebook sheets with side-by-side checkpoint A/B sheets.
+
+## Benchmarks (RTX 5060 Ti 16 GB, BF16)
+
+- Warm-start fine-tuning (240 steps, `batch=4`): `~13 s` at `~980 MiB` peak VRAM.
+- Extended fine-tuning (1200 steps, `batch=6`, `ink-weight=1.5`): `~77 s` at `~1.43 GiB` VRAM.
+- Word synthesis (32-step DDIM, `batch=8`, CFG `2.1`): `~0.2 s` per word at `~700 MiB` VRAM.
+
+## Security and Testing
+
+- Checkpoints load strictly with `weights_only=True`, base weights verify pinned SHA-256 checksums, and manifest loaders enforce base-directory path containment.
+- Covered by `34` offline CPU unit tests, ruff lint, CodeQL, and OpenSSF Scorecard.
