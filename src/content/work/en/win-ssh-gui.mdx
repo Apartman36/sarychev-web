@@ -70,6 +70,12 @@ When an AI agent runs on a Linux host controlling a Windows workstation over SSH
 - **Physical user kill-switch:** tracks cursor position during `batch` and `drag`; any human mouse movement over `40 px` aborts fail-closed, releases held buttons in `finally`, and returns `user_interrupted`.
 - **Desktop safety checks:** `OpenInputDesktop` lock/UAC detection in under `0.02 ms`, `IsHungAppWindow` (`target_hung` in `2.8 ms`), process integrity check (`target_elevated`), `expect_process` / `expect_pid` / `expect_hwnd` verification, password-manager clipboard refusal (`clipboard_private`), and zero external telemetry.
 
+## Benchmark Charts
+
+![Head-to-head benchmark: win-ssh-gui 3.1.0 vs Windows-MCP, DeskDive, and computer-control-mcp](/sarychev-web/charts/win-ssh-gui-head-to-head.png)
+
+![Local VLM Computer Use benchmark on RTX 5060 Ti 16 GB: core vs full MCP profile](/sarychev-web/charts/win-ssh-gui-local-vlm.png)
+
 ## Verification and Distribution
 
 - Published on **PyPI** (`win-ssh-gui`), **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama**, and **TensorBlock MCP Index**, plus 1-click Claude Desktop `.mcpb` bundles (`90 KB`).

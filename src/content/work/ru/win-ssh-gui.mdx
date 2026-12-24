@@ -70,6 +70,12 @@ architecture:
 - **Физический kill-switch пользователя:** мост отслеживает ожидаемую позицию курсора внутри `batch` и `drag`; сдвиг мыши человеком более чем на `40 px` немедленно прерывает операцию с освобождением кнопок в `finally` и кодом `user_interrupted`.
 - **Системные проверки:** детекция экрана блокировки и UAC через `OpenInputDesktop` быстрее `0.02 ms`, `IsHungAppWindow` (`target_hung` за `2.8 ms`), проверка уровня целостности процесса (`target_elevated`), валидация `expect_process` / `expect_pid` / `expect_hwnd`, блокировка буфера менеджеров паролей (`clipboard_private`) и ноль внешней телеметрии.
 
+## Графики бенчмарков
+
+![Сравнение win-ssh-gui 3.1.0 с Windows-MCP, DeskDive и computer-control-mcp](/sarychev-web/charts/win-ssh-gui-head-to-head.png)
+
+![Бенчмарк локальных VLM на RTX 5060 Ti 16 GB: профили core и full](/sarychev-web/charts/win-ssh-gui-local-vlm.png)
+
 ## Верификация и дистрибуция
 
 - Опубликован на **PyPI** (`win-ssh-gui`), в **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama** и **TensorBlock MCP Index**, плюс пакет `.mcpb` (`90 KB`) для установки в Claude Desktop в один клик.
