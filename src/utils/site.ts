@@ -45,8 +45,7 @@ export function swapLocalePath(pathname: string, locale: Locale) {
   const parts = clean.split("/").filter(Boolean);
   if (parts[0] === "en" || parts[0] === "ru") {
     parts[0] = locale;
-  } else {
-    parts.unshift(locale);
+    return withBase(`/${parts.join("/")}/`);
   }
-  return withBase(`/${parts.join("/")}/`);
+  return localePath(locale, "/");
 }
