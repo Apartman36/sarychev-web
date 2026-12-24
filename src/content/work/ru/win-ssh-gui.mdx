@@ -13,7 +13,7 @@ registryId: "io.github.Apartman36/win-ssh-gui"
 articleUrl: "https://dev.to/apartman36"
 stack: ["C# / Win32", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
 capabilities: ["MCP-инфраструктура", "Computer Use", "Системная инженерия", "Безопасность"]
-badges: ["PyPI v3.2.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
+badges: ["PyPI v3.3.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
   - value: "85.0 KB"
     label: "Нативный C# .exe / 0 deps"
@@ -27,7 +27,7 @@ kpis:
   - value: "40.7 ms"
     label: "2560x1440 JPEG (129 KB)"
     tone: "default"
-  - value: "154+ / 63"
+  - value: "163 / 63"
     label: "Unit + live Win11 E2E"
     tone: "success"
   - value: "0"
@@ -40,7 +40,7 @@ architecture:
   - label: "AI-агент / MCP-клиент"
     detail: "stdio JSON-RPC, core 7 / full 14"
   - label: "Python MCP без зависимостей"
-    detail: "coord_space=shot, --auto-init, --recipes"
+    detail: "coord_space=shot, --auto-init, --targets, --recipes"
   - label: "Постоянный транспорт"
     detail: "127.0.0.1 HMAC (0.57 ms) или ssh -W (61.7 ms)"
   - label: "Нативный C#-мост 85 KB"
@@ -57,12 +57,12 @@ architecture:
 
 ## Инженерная архитектура
 
-`win-ssh-gui v3.2.0` работает в двух режимах: локально на Windows и Windows VM (`--local --auto-init`) и удалённо с Linux/macOS поверх обратного SSH-туннеля.
+`win-ssh-gui v3.3.0` работает в двух режимах: локально на Windows и Windows VM (`--local --auto-init`) и удалённо с Linux/macOS поверх обратного SSH-туннеля.
 
 - **Один проверяемый бинарник 85.0 KB (`87,040 B`):** собирается на целевой машине из одного файла C# 5 встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` без предупреждений, без WPF, без NuGet и без pip-зависимостей.
 - **Нативный захват экрана и UIA:** кэшируемые 32bpp поверхности `CreateDIBSection` + `StretchBlt(HALFTONE)` с нулевыми утечками GDI, USER, дескрипторов и потоков на 50-операционном стресс-тесте; захват перекрытых окон через `PrintWindow` (`17.0 ms` за окном Калькулятора); прямой COM `CUIAutomation8` (`22.6 ms` снимок дерева, `29.8 ms` Set-of-Marks на 40 бейджах).
 - **Компактный контекстный бюджет MCP:** `--profile core` отдаёт 7 базовых инструментов в `~1,974` токенов (на 73.4% меньше `Windows-MCP` с `~7,428` токенов). `--profile full` отдаёт 14 инструментов с `outputSchema` в `~3,812` токенов. Режим `coord_space="shot"` автоматически переводит координаты масштабированного скриншота в экранные пиксели без раздувания C#-кода.
-- **Событийное ожидание и рецепты:** `wait_for` использует `SetWinEventHook` для ожидания событий без нагрузки на CPU (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), отдельно или внутри атомарного `win_gui_batch`. Флаг `--recipes` подключает параметризованные сценарии с нулевым накладным расходом по умолчанию.
+- **Событийное ожидание, рецепты и opt-in мульти-таргет (`--targets`):** `wait_for` использует `SetWinEventHook` для ожидания событий без нагрузки на CPU (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), отдельно или внутри атомарного `win_gui_batch`. Флаг `--recipes` подключает параметризованные сценарии, а opt-in `--targets` маршрутизирует один MCP-сервер между несколькими локальными и SSH-хостами Windows с изолированными keep-alive потоками, отдельным кэшем `coord_space="shot"`, fail-closed ошибкой `unknown_target` и нулевым накладным расходом по умолчанию.
 
 ## Безопасность и fail-closed защита
 
@@ -80,4 +80,5 @@ architecture:
 
 - Опубликован на **PyPI** (`win-ssh-gui`), в **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama** и **TensorBlock MCP Index**, плюс пакет `.mcpb` (`90 KB`) для установки в Claude Desktop в один клик.
 - Подтверждённый бейдж **OpenSSF Best Practices Passing** (проект 18632), **OpenSSF Scorecard 8.1/10** (12 проверок на 10/10, Branch-Protection 8/10), фаззинг **ClusterFuzzLite + Atheris** (Fuzzing 10/10), подпись релизов **Sigstore + SLSA v1.0** и **CodeQL 0 алертов**.
-- **154+ unit-тестов** и **63/63 живых E2E-проверки на Windows 11** против собственного WinForms-оракула `PER_MONITOR_AWARE_V2` с проверкой кириллицы на раскладке `ru-RU`.
+- **163 unit-теста** и **63/63 живых E2E-проверки на Windows 11** против собственного WinForms-оракула `PER_MONITOR_AWARE_V2` с проверкой кириллицы на раскладке `ru-RU`.
+- Контекстный налог токенов, холодный старт, RSS RAM и Glama-гигиена схем воспроизводятся через [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) (`v0.1.0`, PyPI `uvx mcp-ctx`, 0 зависимостей, OpenSSF Scorecard `8.0/10`).

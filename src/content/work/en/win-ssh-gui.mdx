@@ -13,7 +13,7 @@ registryId: "io.github.Apartman36/win-ssh-gui"
 articleUrl: "https://dev.to/apartman36"
 stack: ["C# / Win32", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
 capabilities: ["MCP Infrastructure", "Computer Use", "Systems Engineering", "Security Hardening"]
-badges: ["PyPI v3.2.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
+badges: ["PyPI v3.3.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
   - value: "85.0 KB"
     label: "Native C# .exe / 0 deps"
@@ -27,7 +27,7 @@ kpis:
   - value: "40.7 ms"
     label: "2560x1440 JPEG (129 KB)"
     tone: "default"
-  - value: "154+ / 63"
+  - value: "163 / 63"
     label: "Unit + live Win11 E2E"
     tone: "success"
   - value: "0"
@@ -40,7 +40,7 @@ architecture:
   - label: "AI Agent / MCP Client"
     detail: "stdio JSON-RPC, core 7 / full 14 tools"
   - label: "Zero-Dep Python MCP"
-    detail: "coord_space=shot, --auto-init, --recipes"
+    detail: "coord_space=shot, --auto-init, --targets, --recipes"
   - label: "Keep-Alive Transport"
     detail: "127.0.0.1 HMAC-SHA256 (0.57 ms) or ssh -W (61.7 ms)"
   - label: "85 KB Native C# Bridge"
@@ -57,12 +57,12 @@ When an AI agent runs on a Linux host controlling a Windows workstation over SSH
 
 ## Engineering Design
 
-`win-ssh-gui v3.2.0` works both locally on Windows or Windows VMs (`--local --auto-init`) and remotely from Linux or macOS over OpenSSH reverse tunnels.
+`win-ssh-gui v3.3.0` works both locally on Windows or Windows VMs (`--local --auto-init`) and remotely from Linux or macOS over OpenSSH reverse tunnels.
 
 - **Single auditable 85.0 KB binary (`87,040 B`):** compiled on target from one C# 5 source file via Windows built-in `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` with zero warnings, zero WPF assemblies, zero NuGet packages, and zero pip dependencies.
 - **Native perception and capture:** cached 32bpp `CreateDIBSection` + `StretchBlt(HALFTONE)` surfaces with zero GDI, USER, handle, or thread leaks across 50-op stress bursts; occluded background capture via `PrintWindow` (`17.0 ms` behind Calculator); pure native COM `CUIAutomation8` (`22.6 ms` snapshot, `29.8 ms` 40-badge Set-of-Marks on Calculator).
 - **Lean MCP context profiles:** `--profile core` exposes 7 essential tools in `~1,974` tokens (73.4% smaller than `Windows-MCP` at `~7,428` tokens). `--profile full` exposes 14 tools with `outputSchema` in `~3,812` tokens. `coord_space="shot"` automatically maps scaled screenshot coordinates back to desktop pixels without C# binary bloat.
-- **Event-driven waiting and recipes:** `wait_for` uses `SetWinEventHook` for low-CPU waits (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), standalone or inside atomic `win_gui_batch`. Opt-in `--recipes` enables parameterized repeatable workflows with zero default context overhead.
+- **Event-driven waiting, recipes, and opt-in multi-target routing (`--targets`):** `wait_for` uses `SetWinEventHook` for low-CPU waits (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), standalone or inside atomic `win_gui_batch`. Opt-in `--recipes` enables parameterized workflows and opt-in `--targets` routes one MCP server across multiple local or SSH Windows hosts with isolated keep-alive streams, isolated `coord_space="shot"` caches, fail-closed `unknown_target` errors, and zero default context overhead.
 
 ## Security and Fail-Closed Guardrails
 
@@ -80,4 +80,5 @@ When an AI agent runs on a Linux host controlling a Windows workstation over SSH
 
 - Published on **PyPI** (`win-ssh-gui`), **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama**, and **TensorBlock MCP Index**, plus 1-click Claude Desktop `.mcpb` bundles (`90 KB`).
 - **OpenSSF Best Practices Passing** badge (project 18632), **OpenSSF Scorecard 8.1/10** (12 checks at 10/10, Branch-Protection 8/10), **ClusterFuzzLite + Atheris** fuzzing (Fuzzing 10/10), keyless **Sigstore + SLSA v1.0** release provenance, and **CodeQL 0 alerts**.
-- **154+ unit tests** plus **63/63 live Windows 11 E2E checks** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.
+- **163 unit tests** plus **63/63 live Windows 11 E2E checks** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.
+- MCP context token tax, cold start, RSS RAM, and Glama schema hygiene are independently reproducible with [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) (`v0.1.0`, PyPI `uvx mcp-ctx`, 0 deps, OpenSSF Scorecard `8.0/10`).
