@@ -58,6 +58,8 @@ architecture:
 - **v0.3 (`sarych-30m-tinystories-base`):** `10,000` steps across `327,680,000` tokens (`327.7M`), reaching `1.493` best validation loss and `1.481` micro-batch train loss at `3.53 GB` peak BF16 VRAM. Fixed a historical 4x gradient-accumulation loss-logging bug in v0.4.5.
 - **v0.4 (`sarych-30m-instruct`):** offline SFT filtering, replay mixing, output-only cross-entropy masking (`IGNORE_INDEX = -100`) on literal chat markers without expanding vocabulary, and a strict 40-prompt behavioral evaluator.
 
+![SARYCH-LM training progression and milestone metrics](/sarychev-web/charts/sarych-lm-progression.png)
+
 ## Verification and CI Hygiene
 
 - Full offline CPU smoke pipeline and `44+` automated tests run in GitHub Actions with SHA-pinned workflows, CodeQL, and OpenSSF Scorecard.

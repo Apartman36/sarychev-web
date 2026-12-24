@@ -52,6 +52,8 @@ Coding agents waste large context budgets grepping repositories blindly or rely 
 - **Atomic generational indexing:** every build writes a complete staging generation, enforces file/size/chunk caps, validates output, and swaps the active manifest atomically so interrupted builds never corrupt search.
 - **64-character embedding fingerprints:** vector tables record provider, model, revision, dimension, dtype, prefixes, and chunker schema so mismatched embedding spaces are never silently mixed.
 
+![codex-code-search-mcp hybrid indexing and retrieval architecture](/sarychev-web/charts/codex-code-search-flow.png)
+
 ## Retrieval Evaluation
 
 Evaluated on a reproducible benchmark (`21` files, `129` chunks, `14` queries):
