@@ -13,7 +13,7 @@ registryId: "io.github.Apartman36/win-ssh-gui"
 articleUrl: "https://dev.to/apartman36"
 stack: ["C# / Win32", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
 capabilities: ["MCP Infrastructure", "Computer Use", "Systems Engineering", "Security Hardening"]
-badges: ["PyPI v3.2.0", "OpenSSF Passing", "Scorecard 6.7/10"]
+badges: ["PyPI v3.2.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
   - value: "85.0 KB"
     label: "Native C# .exe / 0 deps"
@@ -27,7 +27,7 @@ kpis:
   - value: "40.7 ms"
     label: "2560x1440 JPEG (129 KB)"
     tone: "default"
-  - value: "154 + 63"
+  - value: "154+ / 63"
     label: "Unit + live Win11 E2E"
     tone: "success"
   - value: "0"
@@ -79,5 +79,5 @@ When an AI agent runs on a Linux host controlling a Windows workstation over SSH
 ## Verification and Distribution
 
 - Published on **PyPI** (`win-ssh-gui`), **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama**, and **TensorBlock MCP Index**, plus 1-click Claude Desktop `.mcpb` bundles (`90 KB`).
-- **OpenSSF Best Practices Passing** badge (project 18632), **OpenSSF Scorecard 6.7/10**, and **CodeQL 0 alerts**.
-- **154 unit tests** plus **63/63 live Windows 11 E2E checks** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.
+- **OpenSSF Best Practices Passing** badge (project 18632), **OpenSSF Scorecard 8.1/10** (12 checks at 10/10, Branch-Protection 8/10), **ClusterFuzzLite + Atheris** fuzzing (Fuzzing 10/10), keyless **Sigstore + SLSA v1.0** release provenance, and **CodeQL 0 alerts**.
+- **154+ unit tests** plus **63/63 live Windows 11 E2E checks** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.
