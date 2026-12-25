@@ -150,12 +150,12 @@ export interface ProfileLocaleData {
 }
 
 export const verificationBadges: VerificationBadge[] = [
-  { label: "PyPI v3.3.0", href: links.pypi, tone: "accent" },
+  { label: "PyPI v4.0.0", href: links.pypi, tone: "accent" },
   { label: "Official MCP Registry", href: links.mcpRegistry, tone: "accent" },
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
   { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
   { label: "CodeQL 0 alerts", href: links.codeqlWinSshGui, tone: "success" },
-  { label: "163 unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
+  { label: "183 unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -201,8 +201,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS flagship",
-          value: "85 KB / 0.57 ms",
-          detail: "win-ssh-gui v3.3.0 native C# bridge, 0 deps",
+          value: "85.5 KB / 0.59 ms",
+          detail: "win-ssh-gui v4.0.0 modular 6-file C# bridge, 0 pip deps",
           tone: "accent",
         },
         {
@@ -227,9 +227,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         tone: "success",
       },
       {
-        value: "0.57 ms",
+        value: "0.59 ms",
         label: "Local GUI bridge p50",
-        sublabel: "85 KB native C# binary, 0 pip deps",
+        sublabel: "85.5 KB 6-file C# binary, 0 pip deps",
         tone: "accent",
       },
       {
@@ -241,24 +241,24 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source flagship",
-      version: "v3.3.0",
+      version: "v4.0.0",
       title: "win-ssh-gui",
       summary:
-        "Single 85.0 KB native C# Windows Computer Use bridge and zero-dependency MCP server for local Windows VMs and remote SSH over NAT. Built with pure COM CUIAutomation8, Set-of-Marks, opt-in multi-target --targets routing, physical user kill-switch, and zero external telemetry.",
+        "Single 85.5 KB modular 6-file C# Windows Computer Use bridge and zero-pip-dependency MCP server for local Windows VMs and parallel multi-target SSH over NAT. Built with pure COM CUIAutomation8, UIA cache/diff, Set-of-Marks, physical user kill-switch, and zero external telemetry.",
       kpis: [
-        { value: "85.0 KB", label: "Native C# .exe / 0 deps", tone: "accent" },
-        { value: "0.57 ms", label: "Local ping p50", tone: "success" },
-        { value: "~1,974 tok", label: "Core MCP tax (-73.4%)", tone: "success" },
-        { value: "163 / 63", label: "Unit + live E2E tests", tone: "default" },
+        { value: "85.5 KB", label: "6-file C# .exe / 0 pip deps", tone: "accent" },
+        { value: "0.59 ms", label: "Local ping p50", tone: "success" },
+        { value: "~1,960 tok", label: "Core MCP tax (-73.6%)", tone: "success" },
+        { value: "183 / 63", label: "Unit + live E2E tests", tone: "default" },
       ],
       comparisonTitle: "Win11 2560x1440 head-to-head p50",
       comparisonRows: [
         {
-          tool: "win-ssh-gui 3.1-3.3 (core)",
-          contextTax: "~1,974 tok",
-          shotLatency: "40.7 ms (129 KB)",
-          uiaLatency: "22.6 ms",
-          typingRu: "36.5 ms (100%)",
+          tool: "win-ssh-gui 4.0.0 (core)",
+          contextTax: "~1,960 tok",
+          shotLatency: "37.6 ms (127 KB)",
+          uiaLatency: "29.9 ms (1.3 ms cache)",
+          typingRu: "83.2 ms (100%)",
           highlight: true,
         },
         {
@@ -277,7 +277,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
       ],
       vlmNote:
-        "RTX 5060 Ti 16 GB local VLM bench (8K ctx): Qwen3.5-4B scored 75% in --profile core with 0/8 context overflows (76.6 tok/s, 7.1 GiB VRAM) and 4/4 (100%) on Set-of-Marks.",
+        "RTX 5060 Ti 16 GB local VLM bench (8K ctx): Qwen3.5-4B scored 75% in --profile core with 0/8 context overflows (76.6 tok/s, 7.1 GiB VRAM), and compact SoM cut 8-app canary overflows -66.7% (0/8 on Gemma 4 12B).",
     },
     selectedWork: {
       eyebrow: "Selected work",
@@ -414,10 +414,10 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Public systems and technical writing",
       ossItems: [
         {
-          name: "win-ssh-gui v3.3.0",
+          name: "win-ssh-gui v4.0.0",
           href: links.winSshGuiRepo,
-          detail: "85 KB native C# Windows Computer Use bridge + MCP server with opt-in --targets multi-host routing. PyPI v3.3.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 checks 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite fuzzing, 163 unit + 63 E2E tests.",
-          metric: "0.57 ms p50",
+          detail: "85.5 KB modular 6-file C# Windows Computer Use bridge + modular win_ssh_gui/mcp/ server with parallel multi-target --targets dispatch and opt-in UIA cache_ttl_ms/diff_only. PyPI v4.0.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 checks 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite fuzzing, 183 unit + 63 E2E tests.",
+          metric: "0.59 ms p50",
         },
         {
           name: "mcp-ctx v0.1.0",
@@ -612,8 +612,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS-флагман",
-          value: "85 KB / 0.57 ms",
-          detail: "win-ssh-gui v3.3.0 нативный C#-мост, 0 зависимостей",
+          value: "85.5 KB / 0.59 ms",
+          detail: "win-ssh-gui v4.0.0 модульный C#-мост (6 файлов), 0 pip deps",
           tone: "accent",
         },
         {
@@ -638,9 +638,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         tone: "success",
       },
       {
-        value: "0.57 ms",
+        value: "0.59 ms",
         label: "Локальный GUI-мост p50",
-        sublabel: "85 KB нативный C# .exe, 0 pip-зависимостей",
+        sublabel: "85.5 KB 6-файловый C# .exe, 0 pip deps",
         tone: "accent",
       },
       {
@@ -652,24 +652,24 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source флагман",
-      version: "v3.3.0",
+      version: "v4.0.0",
       title: "win-ssh-gui",
       summary:
-        "Нативный C#-мост 85.0 KB и MCP-сервер без внешних зависимостей для управления Windows локально и удалённо поверх SSH за NAT. Чистый COM CUIAutomation8, Set-of-Marks, opt-in мульти-таргет --targets, физический kill-switch и 0 телеметрии.",
+        "Модульный C#-мост 85.5 KB (6 файлов) и MCP-сервер без сторонних pip-зависимостей для управления Windows локально и параллельно поверх SSH за NAT. Чистый COM CUIAutomation8, UIA кэш/дифф, Set-of-Marks, физический kill-switch и 0 телеметрии.",
       kpis: [
-        { value: "85.0 KB", label: "Нативный .exe / 0 deps", tone: "accent" },
-        { value: "0.57 ms", label: "Локальный ping p50", tone: "success" },
-        { value: "~1,974 tok", label: "Схема core (-73.4%)", tone: "success" },
-        { value: "163 / 63", label: "Unit + live E2E тестов", tone: "default" },
+        { value: "85.5 KB", label: "6-файловый .exe / 0 pip deps", tone: "accent" },
+        { value: "0.59 ms", label: "Локальный ping p50", tone: "success" },
+        { value: "~1,960 tok", label: "Схема core (-73.6%)", tone: "success" },
+        { value: "183 / 63", label: "Unit + live E2E тестов", tone: "default" },
       ],
       comparisonTitle: "Сравнение на Win11 2560x1440 (p50)",
       comparisonRows: [
         {
-          tool: "win-ssh-gui 3.1-3.3 (core)",
-          contextTax: "~1,974 tok",
-          shotLatency: "40.7 ms (129 KB)",
-          uiaLatency: "22.6 ms",
-          typingRu: "36.5 ms (100%)",
+          tool: "win-ssh-gui 4.0.0 (core)",
+          contextTax: "~1,960 tok",
+          shotLatency: "37.6 ms (127 KB)",
+          uiaLatency: "29.9 ms (1.3 ms кэш)",
+          typingRu: "83.2 ms (100%)",
           highlight: true,
         },
         {
@@ -688,7 +688,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
       ],
       vlmNote:
-        "Бенчмарк локальных VLM на RTX 5060 Ti 16 GB (8K ctx): Qwen3.5-4B дала 75% в --profile core с 0/8 переполнений контекста (76.6 tok/s, 7.1 GiB VRAM) и 4/4 (100%) на Set-of-Marks.",
+        "Бенчмарк локальных VLM на RTX 5060 Ti 16 GB (8K ctx): Qwen3.5-4B дала 75% в --profile core с 0/8 переполнений (76.6 tok/s, 7.1 GiB VRAM), а компактный SoM снизил переполнения на 8 приложениях на 66.7% (0/8 на Gemma 4 12B).",
     },
     selectedWork: {
       eyebrow: "Избранные проекты",
@@ -825,10 +825,10 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Публичные инженерные артефакты",
       ossItems: [
         {
-          name: "win-ssh-gui v3.3.0",
+          name: "win-ssh-gui v4.0.0",
           href: links.winSshGuiRepo,
-          detail: "Нативный C#-мост 85 KB и MCP-сервер для Windows Computer Use с opt-in маршрутизацией --targets. PyPI v3.3.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 проверок 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite, 163 unit + 63 E2E теста.",
-          metric: "0.57 ms p50",
+          detail: "Модульный C#-мост 85.5 KB (6 файлов) и пакет win_ssh_gui/mcp/ для Windows Computer Use с параллельным мульти-таргетом --targets и UIA cache_ttl_ms/diff_only. PyPI v4.0.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 проверок 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite, 183 unit + 63 E2E теста.",
+          metric: "0.59 ms p50",
         },
         {
           name: "mcp-ctx v0.1.0",

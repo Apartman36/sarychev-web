@@ -1,6 +1,6 @@
 ---
 title: "win-ssh-gui"
-summary: "Single 85.0 KB native C# Windows Computer Use bridge and zero-dependency MCP server for local Windows VMs and remote SSH over NAT, with CUIAutomation8, Set-of-Marks, physical user kill-switch, and zero telemetry."
+summary: "Single 85.5 KB modular 6-file C# Windows Computer Use bridge and zero-pip-dependency MCP server for local Windows VMs and parallel multi-target SSH over NAT, with CUIAutomation8, UIA cache/diff, Set-of-Marks, physical user kill-switch, and zero telemetry."
 category: "Open Source / MCP / Computer Use"
 filterGroup: "oss-mcp"
 tier: "flagship"
@@ -13,21 +13,21 @@ registryId: "io.github.Apartman36/win-ssh-gui"
 articleUrl: "https://dev.to/apartman36"
 stack: ["C# / Win32", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
 capabilities: ["MCP Infrastructure", "Computer Use", "Systems Engineering", "Security Hardening"]
-badges: ["PyPI v3.3.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
+badges: ["PyPI v4.0.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
-  - value: "85.0 KB"
-    label: "Native C# .exe / 0 deps"
+  - value: "85.5 KB"
+    label: "6-file C# .exe / 0 pip deps"
     tone: "accent"
-  - value: "0.57 ms"
+  - value: "0.59 ms"
     label: "Local ping p50"
     tone: "success"
-  - value: "~1,974 tok"
-    label: "Core schema (-73.4%)"
+  - value: "~1,960 tok"
+    label: "Core schema (-73.6%)"
     tone: "success"
-  - value: "40.7 ms"
-    label: "2560x1440 JPEG (129 KB)"
+  - value: "37.6 ms"
+    label: "2560x1440 JPEG (127 KB)"
     tone: "default"
-  - value: "163 / 63"
+  - value: "183 / 63"
     label: "Unit + live Win11 E2E"
     tone: "success"
   - value: "0"
@@ -39,12 +39,12 @@ canonicalSlug: "win-ssh-gui"
 architecture:
   - label: "AI Agent / MCP Client"
     detail: "stdio JSON-RPC, core 7 / full 14 tools"
-  - label: "Zero-Dep Python MCP"
-    detail: "coord_space=shot, --auto-init, --targets, --recipes"
+  - label: "Modular Python MCP (0 pip deps)"
+    detail: "win_ssh_gui/mcp/, parallel --targets, UIA cache/diff"
   - label: "Keep-Alive Transport"
-    detail: "127.0.0.1 HMAC-SHA256 (0.57 ms) or ssh -W (61.7 ms)"
-  - label: "85 KB Native C# Bridge"
-    detail: "Interactive Session 1+, RunLevel Limited"
+    detail: "127.0.0.1 HMAC-SHA256 (0.59 ms) or ssh -W (61.7 ms)"
+  - label: "85.5 KB Modular C# Bridge"
+    detail: "6 windows/*.cs modules, Interactive Session 1+, Limited"
   - label: "Win32 + CUIAutomation8"
     detail: "32bpp DIB, PrintWindow, SendInput, Kill-Switch"
 ---
@@ -57,12 +57,12 @@ When an AI agent runs on a Linux host controlling a Windows workstation over SSH
 
 ## Engineering Design
 
-`win-ssh-gui v3.3.0` works both locally on Windows or Windows VMs (`--local --auto-init`) and remotely from Linux or macOS over OpenSSH reverse tunnels.
+`win-ssh-gui v4.0.0` works both locally on Windows or Windows VMs (`--local --auto-init`) and remotely from Linux or macOS over OpenSSH reverse tunnels.
 
-- **Single auditable 85.0 KB binary (`87,040 B`):** compiled on target from one C# 5 source file via Windows built-in `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` with zero warnings, zero WPF assemblies, zero NuGet packages, and zero pip dependencies.
-- **Native perception and capture:** cached 32bpp `CreateDIBSection` + `StretchBlt(HALFTONE)` surfaces with zero GDI, USER, handle, or thread leaks across 50-op stress bursts; occluded background capture via `PrintWindow` (`17.0 ms` behind Calculator); pure native COM `CUIAutomation8` (`22.6 ms` snapshot, `29.8 ms` 40-badge Set-of-Marks on Calculator).
-- **Lean MCP context profiles:** `--profile core` exposes 7 essential tools in `~1,974` tokens (73.4% smaller than `Windows-MCP` at `~7,428` tokens). `--profile full` exposes 14 tools with `outputSchema` in `~3,812` tokens. `coord_space="shot"` automatically maps scaled screenshot coordinates back to desktop pixels without C# binary bloat.
-- **Event-driven waiting, recipes, and opt-in multi-target routing (`--targets`):** `wait_for` uses `SetWinEventHook` for low-CPU waits (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), standalone or inside atomic `win_gui_batch`. Opt-in `--recipes` enables parameterized workflows and opt-in `--targets` routes one MCP server across multiple local or SSH Windows hosts with isolated keep-alive streams, isolated `coord_space="shot"` caches, fail-closed `unknown_target` errors, and zero default context overhead.
+- **Auditable 85.5 KB binary (`87,552 B`) from 6 modular C# files:** compiled on target from `windows/*.cs` (`Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`) via Windows built-in `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` with zero warnings, zero WPF assemblies, zero NuGet packages, and zero third-party pip dependencies (Python 3.9+ stdlib only; `~24.5 MB` bridge RSS / `~57.3 MB` full process tree at idle).
+- **Native perception, capture, and UIA cache/diff:** cached 32bpp `CreateDIBSection` + `StretchBlt(HALFTONE)` surfaces with zero GDI, USER, handle, or thread leaks across 50-op stress bursts; occluded background capture via `PrintWindow` (`17.0 ms` behind Calculator); pure native COM `CUIAutomation8` (`29.9 ms` fresh snapshot / `1.26 ms` ping-validated `cache_ttl_ms` hit + structural `diff_only=true`, `29.8 ms` 40-badge Inset Set-of-Marks on Calculator).
+- **Lean MCP context profiles:** `--profile core` exposes 7 essential tools in `~1,960` tokens (`7,840` chars, 73.6% smaller than `Windows-MCP` at `~7,428` tokens). `--profile full` exposes 14 tools with `outputSchema` in `~3,825` tokens (`15,299` chars). `coord_space="shot"` maps scaled screenshot coordinates back to desktop pixels and sticky `active_window` keeps fused post-action shots cropped to the active window.
+- **Modular `win_ssh_gui/mcp/` & parallel multi-target routing (`--targets`):** bounded `ThreadPoolExecutor` dispatch executes calls to distinct Windows hosts concurrently while keeping per-target calls strictly serialized in FIFO order, with isolated keep-alive streams, isolated `coord_space="shot"` and UIA caches, fail-closed `unknown_target` errors, and zero default context overhead. `wait_for` uses `SetWinEventHook` for low-CPU waits (`window_title`, `active_window`, `window_closed`, `uia_text`, `frame_change`), standalone or inside atomic `win_gui_batch`.
 
 ## Security and Fail-Closed Guardrails
 
@@ -72,13 +72,13 @@ When an AI agent runs on a Linux host controlling a Windows workstation over SSH
 
 ## Benchmark Charts
 
-![Head-to-head benchmark: win-ssh-gui 3.1.0 vs Windows-MCP, DeskDive, and computer-control-mcp](/sarychev-web/charts/win-ssh-gui-head-to-head.png)
+![Head-to-head benchmark: win-ssh-gui 4.0.0 vs Windows-MCP, DeskDive, and computer-control-mcp](/sarychev-web/charts/win-ssh-gui-head-to-head.png)
 
-![Local VLM Computer Use benchmark on RTX 5060 Ti 16 GB: core vs full MCP profile](/sarychev-web/charts/win-ssh-gui-local-vlm.png)
+![Local VLM Computer Use benchmark on RTX 5060 Ti 16 GB: profile diet and 8-app real-apps canary](/sarychev-web/charts/win-ssh-gui-local-vlm.png)
 
 ## Verification and Distribution
 
-- Published on **PyPI** (`win-ssh-gui`), **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama**, and **TensorBlock MCP Index**, plus 1-click Claude Desktop `.mcpb` bundles (`90 KB`).
+- Published on **PyPI** (`win-ssh-gui` `v4.0.0`), **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama**, and **TensorBlock MCP Index**.
 - **OpenSSF Best Practices Passing** badge (project 18632), **OpenSSF Scorecard 8.1/10** (12 checks at 10/10, Branch-Protection 8/10), **ClusterFuzzLite + Atheris** fuzzing (Fuzzing 10/10), keyless **Sigstore + SLSA v1.0** release provenance, and **CodeQL 0 alerts**.
-- **163 unit tests** plus **63/63 live Windows 11 E2E checks** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.
-- MCP context token tax, cold start, RSS RAM, and Glama schema hygiene are independently reproducible with [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) (`v0.1.0`, PyPI `uvx mcp-ctx`, 0 deps, OpenSSF Scorecard `8.0/10`).
+- **183 unit tests** plus **63/63 live Windows 11 E2E checks (+ 4/4 SSH)** against a dedicated `PER_MONITOR_AWARE_V2` WinForms oracle, verified on both English and `ru-RU` keyboard layouts.
+- MCP context token tax, cold start, RSS RAM, and Glama schema hygiene are independently reproducible with [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) (`v0.1.0`, PyPI `uvx mcp-ctx`, 0 third-party pip deps, OpenSSF Scorecard `8.0/10`).
