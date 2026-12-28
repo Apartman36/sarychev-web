@@ -170,12 +170,12 @@ export const benchmarkData: Record<Locale, BenchmarkLocaleData> = {
     installEyebrow: "Quick start",
     installTitle: "1-command Windows MCP setup",
     installSubtitle:
-      "Auto-compiles the 112.5 KB modular 7-file C# bridge on first call via built-in Windows .NET 4.x csc.exe. Zero third-party pip dependencies (Python 3.9+), zero SSH required for local Windows or VMs (win-ssh-gui aliases stay 100% compatible).",
+      "Auto-compiles the 180.0 KB modular 8-file C# bridge and Windows 11 Fluent 2 Acrylic Tray GUI on first call via built-in .NET 4.x csc.exe. Zero third-party pip dependencies on Python 3.9+, zero SSH required for local Windows or VMs, and 100% win-ssh-gui alias compatibility.",
     installTabs: [
       {
         id: "claude-code",
         label: "Claude Code",
-        note: "Add directly via Claude CLI with lean 7-tool --profile core (~1.97K tokens) or 6-tool --profile realtime (~1.76K).",
+        note: "Add directly via Claude CLI with lean 7-tool --profile core at ~1.97K tokens or 6-tool --profile realtime at ~1.76K.",
         code: "claude mcp add skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init --profile core",
       },
       {
@@ -320,12 +320,12 @@ skydesk doctor --local`,
     installEyebrow: "Быстрый старт",
     installTitle: "Подключение MCP за одну команду",
     installSubtitle:
-      "При первом вызове сервер сам компилирует модульный 7-файловый C#-мост 112.5 KB встроенным .NET 4.x csc.exe. Без сторонних pip-зависимостей (Python 3.9+) и без SSH для локальной Windows или VM (алиасы win-ssh-gui полностью сохранены).",
+      "При первом вызове сервер сам компилирует модульный 8-файловый C#-мост 180.0 KB и Windows 11 Fluent 2 Acrylic Tray GUI встроенным .NET 4.x csc.exe. Ноль сторонних pip-зависимостей на Python 3.9+, без SSH для локальной Windows или VM и со 100% совместимостью алиасов win-ssh-gui.",
     installTabs: [
       {
         id: "claude-code",
         label: "Claude Code",
-        note: "Подключение одной командой с профилем core (7 инструментов, ~1.97K токенов) или realtime (6 инструментов, ~1.76K).",
+        note: "Подключение одной командой с профилем core на 7 инструментов и ~1.97K токенов или realtime на 6 инструментов и ~1.76K.",
         code: "claude mcp add skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init --profile core",
       },
       {

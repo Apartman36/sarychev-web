@@ -150,12 +150,12 @@ export interface ProfileLocaleData {
 }
 
 export const verificationBadges: VerificationBadge[] = [
-  { label: "PyPI v5.0.0", href: links.pypi, tone: "accent" },
+  { label: "PyPI v5.1.0", href: links.pypi, tone: "accent" },
   { label: "Official MCP Registry", href: links.mcpRegistry, tone: "accent" },
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
   { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
   { label: "CodeQL 0 alerts", href: links.codeqlSkyDesk, tone: "success" },
-  { label: "203 unit + 7/7 live", href: links.skydeskRepo, tone: "default" },
+  { label: "212/212 tests", href: links.skydeskRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -201,8 +201,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS flagship",
-          value: "112.5 KB / 0.83 ms",
-          detail: "SkyDesk v5.0.0 (7-file C# bridge, 0 pip deps, 53.3 MB peak priv)",
+          value: "180.0 KB / 0.83 ms",
+          detail: "SkyDesk v5.1.0, native Win11 Acrylic Tray GUI, 0 pip deps, 25.1 MB idle priv",
           tone: "accent",
         },
         {
@@ -229,7 +229,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       {
         value: "0.83 ms",
         label: "Local GUI bridge p50",
-        sublabel: "SkyDesk v5.0.0, 112.5 KB C# binary, 0 pip deps",
+        sublabel: "SkyDesk v5.1.0, 180.0 KB C# binary + Win11 Tray GUI, 0 pip deps",
         tone: "accent",
       },
       {
@@ -241,43 +241,43 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source flagship",
-      version: "v5.0.0",
+      version: "v5.1.0",
       title: "SkyDesk",
       summary:
-        "112.5 KB modular 7-file C# open-source Windows alternative to OpenAI Skydive for any LLM (local, OpenSSH Session 0, and parallel multi-host SSH fleets). Built with zero pip deps, CUIAutomation8 patterns, realtime/core MCP profiles, 4x BGR diff_bbox, password masking, opt-in biomechanical input, and physical kill-switch.",
+        "180.0 KB native Windows desktop automation bridge and Windows 11 Fluent 2 Acrylic Tray GUI for any LLM across local TCP, OpenSSH Session 0 bypass, and parallel multi-host SSH fleets. Dark/Light Acrylic flyout, Control | Watch only | Stop safety switcher, live latency sparkline, 1-click MCP config with --human motion, interactive GDI+ preview, 25.1 MB idle Private RAM, 212/212 tests, and 0 Defender threats.",
       kpis: [
-        { value: "112.5 KB", label: "7-file C# .exe / 0 pip deps", tone: "accent" },
+        { value: "180.0 KB", label: "8-file C# .exe + Win11 Tray GUI", tone: "accent" },
         { value: "0.83 ms", label: "Local ping p50", tone: "success" },
-        { value: "~1,756 tok", label: "Realtime MCP (core ~1,972)", tone: "success" },
-        { value: "87.2 / 53.3 MB", label: "Peak WS / Private RAM", tone: "default" },
+        { value: "~1,756 tok", label: "Realtime MCP · core ~1,972", tone: "success" },
+        { value: "25.1 / 53.3 MB", label: "Idle / Peak Private RAM", tone: "default" },
       ],
-      comparisonTitle: "Win11 2560x1440 head-to-head (v5.0.0)",
+      comparisonTitle: "Win11 2560x1440 head-to-head · v5 engine",
       comparisonRows: [
         {
-          tool: "SkyDesk v5.0.0 (core / realtime)",
+          tool: "SkyDesk v5 · core / realtime",
           contextTax: "~1,972 / ~1,756 tok",
-          shotLatency: "138.6 ms (190 KB)",
-          uiaLatency: "21.0 ms (6.4 ms cache)",
-          typingRu: "605.4 ms (100% + emoji)",
+          shotLatency: "138.6 ms · 190 KB",
+          uiaLatency: "21.0 ms · 6.4 ms cache",
+          typingRu: "605.4 ms · 100% + emoji",
           highlight: true,
         },
         {
-          tool: "DeskDive v0.5.2 (Rust)",
+          tool: "DeskDive v0.5.2 · Rust",
           contextTax: "~7,309 tok",
-          shotLatency: "248.2 ms (235 KB)",
-          uiaLatency: "52.3 ms (no cache)",
-          typingRu: "742.1 ms (100%)",
+          shotLatency: "248.2 ms · 235 KB",
+          uiaLatency: "52.3 ms · no cache",
+          typingRu: "742.1 ms · 100%",
         },
         {
           tool: "Windows-MCP 0.9.1",
           contextTax: "~7,812 tok",
-          shotLatency: "354.3 ms (367 KB*)",
-          uiaLatency: "333.3 ms (no cache)",
-          typingRu: "733.1 ms (100%)",
+          shotLatency: "354.3 ms · 367 KB*",
+          uiaLatency: "333.3 ms · no cache",
+          typingRu: "733.1 ms · 100%",
         },
       ],
       vlmNote:
-        "Layer 2 Arena (3 models x 3 tasks): SkyDesk v5.0.0 scored 7/9 (44 calls, 1 err, 362.5K tok, 207s) vs Windows-MCP 7/9 (652.3K tok, 286s) and DeskDive 3/9 (1,032.6K tok, 350s). Extended 13-model Arena: 21/21 (100%) cloud PASS, Antigravity tokens -15.8%, local VLM wall -11.6%.",
+        "Layer 2 Arena across 3 models x 3 tasks: SkyDesk v5 scored 7/9 in 44 calls, 1 err, 362.5K tok, and 207s vs Windows-MCP 7/9 at 652.3K tok, 286s and DeskDive 3/9 at 1,032.6K tok, 350s. Extended 13-model Arena: 21/21 cloud PASS, Antigravity tokens -15.8%, local VLM wall -11.6%.",
     },
     selectedWork: {
       eyebrow: "Selected work",
@@ -414,9 +414,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Public systems and technical writing",
       ossItems: [
         {
-          name: "SkyDesk v5.0.0 (formerly win-ssh-gui)",
+          name: "SkyDesk v5.1.0",
           href: links.skydeskRepo,
-          detail: "112.5 KB modular 7-file C# open-source Windows alternative to OpenAI Skydive (local, OpenSSH Session 0, parallel --targets fleets) with --profile realtime (~1,756 tok), UIA patterns/cache, 4x BGR diff_bbox, password masking, opt-in biomechanical input, and 87.2/53.3 MB peak WS/Private RAM. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 203 unit tests, 0 Defender threats.",
+          detail: "180.0 KB modular 8-file C# Windows desktop automation bridge and Windows 11 Fluent 2 Acrylic Tray GUI across local TCP, OpenSSH Session 0 bypass, and parallel --targets SSH fleets. Dark/Light flyout, Control | Watch only | Stop switcher, live latency sparkline, 1-click MCP config with --human motion, interactive GDI+ preview, ~1,756 tok realtime profile, 25.1 MB idle / 53.3 MB peak Private RAM, PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 212/212 tests, and 0 Defender threats.",
           metric: "0.83 ms p50",
         },
         {
@@ -612,8 +612,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS-флагман",
-          value: "112.5 KB / 0.83 ms",
-          detail: "SkyDesk v5.0.0 (7-файловый C#-мост, 0 pip deps, 53.3 MB peak priv)",
+          value: "180.0 KB / 0.83 ms",
+          detail: "SkyDesk v5.1.0, нативный Win11 Acrylic Tray GUI, 0 pip deps, 25.1 MB idle priv",
           tone: "accent",
         },
         {
@@ -640,7 +640,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       {
         value: "0.83 ms",
         label: "Локальный GUI-мост p50",
-        sublabel: "SkyDesk v5.0.0, 112.5 KB C# .exe, 0 pip deps",
+        sublabel: "SkyDesk v5.1.0, 180.0 KB C# .exe + Win11 Tray GUI, 0 pip deps",
         tone: "accent",
       },
       {
@@ -652,43 +652,43 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source флагман",
-      version: "v5.0.0",
+      version: "v5.1.0",
       title: "SkyDesk",
       summary:
-        "112.5 KB модульный 7-файловый C#-мост и open-source альтернатива OpenAI Skydive для Windows под любую LLM: локально, поверх OpenSSH Session 0 и параллельно по флоту хостов. Ноль pip-зависимостей, CUIAutomation8 паттерны, профили realtime/core, 4x BGR diff_bbox, маскирование паролей, опциональный биомеханический ввод и физический kill-switch.",
+        "180.0 KB нативный C#-мост автоматизации рабочего стола Windows и Windows 11 Fluent 2 Acrylic Tray GUI для любой LLM: локальный TCP, обход OpenSSH Session 0 и параллельные SSH-флоты. Темы Dark/Light, переключатель Control | Watch only | Stop, живой latency sparkline, 1-клик MCP-конфиг с --human, интерактивное GDI+ превью, 25.1 MB idle Private RAM, 212/212 тестов и 0 угроз Defender.",
       kpis: [
-        { value: "112.5 KB", label: "7-файловый .exe / 0 pip deps", tone: "accent" },
+        { value: "180.0 KB", label: "8-файловый .exe + Win11 Tray GUI", tone: "accent" },
         { value: "0.83 ms", label: "Локальный ping p50", tone: "success" },
-        { value: "~1,756 tok", label: "Профиль realtime (core ~1,972)", tone: "success" },
-        { value: "87.2 / 53.3 MB", label: "Peak WS / Private RAM", tone: "default" },
+        { value: "~1,756 tok", label: "Профиль realtime · core ~1,972", tone: "success" },
+        { value: "25.1 / 53.3 MB", label: "Idle / Peak Private RAM", tone: "default" },
       ],
-      comparisonTitle: "Сравнение на Win11 2560x1440 (v5.0.0)",
+      comparisonTitle: "Сравнение на Win11 2560x1440 · движок v5",
       comparisonRows: [
         {
-          tool: "SkyDesk v5.0.0 (core / realtime)",
+          tool: "SkyDesk v5 · core / realtime",
           contextTax: "~1,972 / ~1,756 tok",
-          shotLatency: "138.6 ms (190 KB)",
-          uiaLatency: "21.0 ms (6.4 ms кэш)",
-          typingRu: "605.4 ms (100% + эмодзи)",
+          shotLatency: "138.6 ms · 190 KB",
+          uiaLatency: "21.0 ms · 6.4 ms кэш",
+          typingRu: "605.4 ms · 100% + эмодзи",
           highlight: true,
         },
         {
-          tool: "DeskDive v0.5.2 (Rust)",
+          tool: "DeskDive v0.5.2 · Rust",
           contextTax: "~7,309 tok",
-          shotLatency: "248.2 ms (235 KB)",
-          uiaLatency: "52.3 ms (без кэша)",
-          typingRu: "742.1 ms (100%)",
+          shotLatency: "248.2 ms · 235 KB",
+          uiaLatency: "52.3 ms · без кэша",
+          typingRu: "742.1 ms · 100%",
         },
         {
           tool: "Windows-MCP 0.9.1",
           contextTax: "~7,812 tok",
-          shotLatency: "354.3 ms (367 KB*)",
-          uiaLatency: "333.3 ms (без кэша)",
-          typingRu: "733.1 ms (100%)",
+          shotLatency: "354.3 ms · 367 KB*",
+          uiaLatency: "333.3 ms · без кэша",
+          typingRu: "733.1 ms · 100%",
         },
       ],
       vlmNote:
-        "Layer 2 Arena (3 модели x 3 задачи): SkyDesk v5.0.0 набрал 7/9 (44 вызова, 1 ошибка, 362.5K tok, 207с) против Windows-MCP 7/9 (652.3K tok, 286с) и DeskDive 3/9 (1,032.6K tok, 350с). Расширенная арена из 13 моделей: 21/21 (100%) у облачных моделей, токены Antigravity -15.8%, время локальных VLM -11.6%.",
+        "Layer 2 Arena на 3 моделях и 3 задачах: SkyDesk v5 набрал 7/9 за 44 вызова, 1 ошибку, 362.5K tok и 207с против Windows-MCP 7/9 при 652.3K tok, 286с и DeskDive 3/9 при 1,032.6K tok, 350с. Расширенная арена из 13 моделей: 21/21 у облачных моделей, токены Antigravity -15.8%, время локальных VLM -11.6%.",
     },
     selectedWork: {
       eyebrow: "Избранные проекты",
@@ -825,9 +825,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Публичные инженерные артефакты",
       ossItems: [
         {
-          name: "SkyDesk v5.0.0 (ранее win-ssh-gui)",
+          name: "SkyDesk v5.1.0",
           href: links.skydeskRepo,
-          detail: "Модульный C#-мост 112.5 KB (7 файлов) и open-source альтернатива OpenAI Skydive (локально, OpenSSH Session 0, параллельный --targets флот) с профилем realtime (~1,756 tok), UIA паттернами/кэшем, 4x BGR diff_bbox, маскированием паролей, опциональным биомеханическим вводом и пиковой памятью 87.2/53.3 MB WS/Private. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 203 unit-теста, 0 угроз Defender.",
+          detail: "Модульный C#-мост 180.0 KB из 8 файлов и Windows 11 Fluent 2 Acrylic Tray GUI для локального TCP, обхода OpenSSH Session 0 и параллельных --targets SSH-флотов. Темы Dark/Light, переключатель Control | Watch only | Stop, живой latency sparkline, 1-клик MCP-конфиг с --human, интерактивное GDI+ превью, профиль realtime ~1,756 tok, 25.1 MB idle / 53.3 MB peak Private RAM, PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 212/212 тестов и 0 угроз Defender.",
           metric: "0.83 ms p50",
         },
         {
