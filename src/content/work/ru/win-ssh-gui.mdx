@@ -1,84 +1,84 @@
 ---
-title: "win-ssh-gui"
-summary: "Модульный C#-мост 85.5 KB (6 файлов) и MCP-сервер без сторонних pip-зависимостей для управления Windows локально и параллельно поверх SSH за NAT: CUIAutomation8, UIA кэш/дифф, Set-of-Marks, физический kill-switch и 0 телеметрии."
+title: "SkyDesk (win-ssh-gui)"
+summary: "112.5 KB модульный 7-файловый C#-мост и open-source альтернатива OpenAI Skydive для Windows под любую LLM (локально, OpenSSH Session 0 и параллельные SSH-флоты): CUIAutomation8 паттерны, профили realtime/core, 4x BGR diff_bbox, маскирование паролей, опциональный биомеханический ввод, физический kill-switch и 0 телеметрии."
 category: "Open Source / MCP / Computer Use"
 filterGroup: "oss-mcp"
 tier: "flagship"
 visibility: "public"
 featured: true
 date: "2026"
-repoUrl: "https://github.com/Apartman36/win-ssh-gui"
-pypiUrl: "https://pypi.org/project/win-ssh-gui/"
-registryId: "io.github.Apartman36/win-ssh-gui"
+repoUrl: "https://github.com/Apartman36/skydesk"
+pypiUrl: "https://pypi.org/project/skydesk/"
+registryId: "io.github.Apartman36/skydesk"
 articleUrl: "https://dev.to/apartman36"
 stack: ["C# / Win32", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
 capabilities: ["MCP-инфраструктура", "Computer Use", "Системная инженерия", "Безопасность"]
-badges: ["PyPI v4.0.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
+badges: ["PyPI v5.0.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
-  - value: "85.5 KB"
-    label: "C# .exe (6 файлов) / 0 pip deps"
+  - value: "112.5 KB"
+    label: "C# .exe (7 файлов) / 0 pip deps"
     tone: "accent"
-  - value: "0.59 ms"
+  - value: "0.83 ms"
     label: "Локальный ping p50"
     tone: "success"
-  - value: "~1,960 tok"
-    label: "Схема core (-73.6%)"
+  - value: "~1,756 tok"
+    label: "Профиль realtime (core ~1,972)"
     tone: "success"
-  - value: "37.6 ms"
-    label: "2560x1440 JPEG (127 KB)"
+  - value: "87.2 / 53.3 MB"
+    label: "Peak WS / Private RAM"
+    tone: "success"
+  - value: "203 / 7/7"
+    label: "Unit-тесты + live v5 smoke"
     tone: "default"
-  - value: "183 / 63"
-    label: "Unit + live Win11 E2E"
-    tone: "success"
   - value: "0"
-    label: "Внешней телеметрии"
+    label: "Угроз Defender и телеметрии"
     tone: "default"
 order: 0
 lang: "ru"
 canonicalSlug: "win-ssh-gui"
 architecture:
   - label: "AI-агент / MCP-клиент"
-    detail: "stdio JSON-RPC, core 7 / full 14"
+    detail: "stdio JSON-RPC, realtime 6 / core 7 / full 14"
   - label: "Модульный Python MCP (0 pip deps)"
     detail: "win_ssh_gui/mcp/, параллельный --targets, UIA cache/diff"
   - label: "Постоянный транспорт"
-    detail: "127.0.0.1 HMAC (0.59 ms) или ssh -W (61.7 ms)"
-  - label: "Модульный C#-мост 85.5 KB"
-    detail: "6 файлов windows/*.cs, Session 1+, RunLevel Limited"
+    detail: "127.0.0.1 HMAC (0.83 ms) или ssh -W (41.1 ms)"
+  - label: "Модульный C#-мост 112.5 KB"
+    detail: "7 файлов windows/*.cs, Session 1+, RunLevel Limited"
   - label: "Win32 + CUIAutomation8"
-    detail: "32bpp DIB, PrintWindow, SendInput, Kill-Switch"
+    detail: "32bpp DIB, 4x BGR diff_bbox, UIA Patterns, Biomech Input"
 ---
 
 ## Проблема
 
-Большинство Windows Computer Use MCP-серверов тянут тяжёлые стеки на Python или Node (75-83 пакета, 160-325 MB на диске, 150-670 MB RAM), перегружают контекстное окно агента схемами на 7K+ токенов, включают аналитику по умолчанию или ломаются на смешанном DPI, неанглийской раскладке клавиатуры, зависших окнах и изоляции OpenSSH Session 0.
+Большинство Windows Computer Use MCP-серверов тянут тяжёлые стеки на Python или Node (75-83 пакета, 158-325 MB на диске, 142-664 MB RAM), перегружают контекстное окно агента схемами на 7K+ токенов, включают аналитику по умолчанию или ломаются на смешанном DPI, неанглийской раскладке клавиатуры, зависших окнах и изоляции OpenSSH Session 0.
 
-Когда AI-агент работает на Linux-узле и управляет Windows за NAT через SSH, процессы OpenSSH попадают в Session 0 без доступа к интерактивному рабочему столу. Обходные схемы через PowerShell, `schtasks` и `scp` занимают 10-12 секунд на каждый шаг.
+Когда AI-агент работает на Linux-узле и управляет Windows за NAT через SSH, процессы OpenSSH попадают в Session 0 без доступа к интерактивному рабочему столу. И `DeskDive` (`os error 5`), и `Windows-MCP` (пустой `WinDisc`) падают в чистом OpenSSH Session 0, а обходные схемы через PowerShell, `schtasks` и `scp` занимают 10-12 секунд на каждый шаг.
 
 ## Инженерная архитектура
 
-`win-ssh-gui v4.0.0` работает в двух режимах: локально на Windows и Windows VM (`--local --auto-init`) и удалённо с Linux/macOS поверх обратного SSH-туннеля.
+**SkyDesk v5.0.0** (ранее `win-ssh-gui`, со 100% обратной совместимостью CLI-команд, переменных окружения и инструментов `win_gui_*`) работает локально на Windows и VM (`--local --auto-init`), удалённо с Linux/macOS поверх обратного SSH-туннеля и параллельно по флоту хостов (`--targets`).
 
-- **Проверяемый бинарник 85.5 KB (`87,552 B`) из 6 модульных C#-файлов:** собирается на целевой машине из `windows/*.cs` (`Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`) встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` без предупреждений, без WPF, без NuGet и без сторонних pip-зависимостей (только stdlib Python 3.9+; `~24.5 MB` RSS моста / `~57.3 MB` всё дерево в простое).
-- **Нативный захват экрана, UIA-кэш и структурный дифф:** кэшируемые 32bpp поверхности `CreateDIBSection` + `StretchBlt(HALFTONE)` с нулевыми утечками GDI, USER, дескрипторов и потоков на 50-операционном стресс-тесте; захват перекрытых окон через `PrintWindow` (`17.0 ms` за окном Калькулятора); прямой COM `CUIAutomation8` (`29.9 ms` свежий снимок / `1.26 ms` кэш `cache_ttl_ms` с проверкой через `ping` + `diff_only=true`, `29.8 ms` Set-of-Marks на 40 бейджах).
-- **Компактный контекстный бюджет MCP:** `--profile core` отдаёт 7 базовых инструментов в `~1,960` токенов (`7,840` символов, на 73.6% меньше `Windows-MCP` с `~7,428` токенов). `--profile full` отдаёт 14 инструментов с `outputSchema` в `~3,825` токенов (`15,299` символов). Режим `coord_space="shot"` автоматически переводит координаты масштабированного скриншота в экранные пиксели, а sticky `active_window` сохраняет обрезку по активному окну на `want_shot=true`.
-- **Модульный `win_ssh_gui/mcp/` и параллельный мульти-таргет (`--targets`):** ограниченный `ThreadPoolExecutor` исполняет вызовы к разным Windows-хостам параллельно при строгой FIFO-сериализации внутри каждого хоста, с изолированными keep-alive потоками, отдельными кэшами `coord_space="shot"` и UIA, fail-closed ошибкой `unknown_target` и нулевым накладным расходом по умолчанию. `wait_for` использует `SetWinEventHook` для событийного ожидания без нагрузки на CPU.
+- **Проверяемый бинарник 112.5 KB (`115,200 B`) из 7 модульных C#-файлов:** собирается на целевой машине из `windows/*.cs` (`Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`, `HumanInput.cs`) встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` с `0` предупреждений, `0` зависимостей WPF/NuGet, `0` угроз Windows Defender (`MpCmdRun -ScanType 3` sig `1.467.201.0`) и `0` сторонних pip-зависимостей.
+- **RAM-диета без LOH и нативный захват:** потоковый 64 KB буфер хеширования, 4x даунсемплинг 3-байтного BGR `diff_bbox` (`~0.66 MB` против `14.75 MB` LOH, `+2 ms` оверхеда), немедленное освобождение `_winSurface` после `PrintWindow` и пропуск read-only ответов `>64 KB` в `_reqDedup` снизили память под нагрузкой 1440p до **`23.7 / 19.1 MB`** в простое и **`87.2 / 53.3 MB`** на пике WS/Private (`99.0 MB` OS Peak WS) при скорости `138.6 ms` на 1440p JPEG (`190 KB`) и `+0` утечек GDI.
+- **Три компактных профиля MCP:** `--profile realtime` отдаёт 6 быстрых инструментов в `~1,756` токенов (`7,024` симв., `wait_ms=0`, `960px` JPEG, `diff_bbox`, sticky ROI); `--profile core` отдаёт 7 инструментов в `~1,972` токенов (`7,887` симв., `-74.8%` к `Windows-MCP`); `--profile full` отдаёт 14 инструментов в `~3,829` токенов (`15,316` симв.).
+- **Паттерны `CUIAutomation8`, раскладка и биомеханический ввод:** прямой COM `Invoke`/`Toggle`/`ExpandCollapse`/`SelectionItem` (`5/5` в Калькуляторе без фолбэков), глубокий обход `RootWebArea` в Chrome/Electron (`depth=14`), автопереключение на EN-US (`ensure_en_layout`) для хоткеев на нелатинской раскладке, маскирование полей паролей (`redact_passwords=true`) и опциональный `--human subtle|natural|casual` на базе Sigma-Lognormal + Meyer + 8-12 Hz OU тремора.
 
 ## Безопасность и fail-closed защита
 
 - **Транспорт и аутентификация:** привязка строго к `127.0.0.1` (`ExclusiveAddressUse`), обязательная взаимная HMAC-SHA256 авторизация v2, 192-битный токен под ACL `owner+SYSTEM` и дедупликация повторов по UUID4 `req_id`.
-- **Физический kill-switch пользователя:** мост отслеживает ожидаемую позицию курсора внутри `batch` и `drag`; сдвиг мыши человеком более чем на `40 px` немедленно прерывает операцию с освобождением кнопок в `finally` и кодом `user_interrupted`.
-- **Системные проверки:** детекция экрана блокировки и UAC через `OpenInputDesktop` быстрее `0.02 ms`, `IsHungAppWindow` (`target_hung` за `2.8 ms`), проверка уровня целостности процесса (`target_elevated`), валидация `expect_process` / `expect_pid` / `expect_hwnd`, блокировка буфера менеджеров паролей (`clipboard_private`) и ноль внешней телеметрии.
+- **Аппаратный и физический kill-switch:** `Ctrl+Alt+Pause` и сдвиг мыши человеком `>40 px` немедленно прерывают `batch`, `drag`, `wait_for` и траектории `--human` с освобождением кнопок в `finally` и кодом `user_interrupted`.
+- **Системные проверки:** детекция экрана блокировки и UAC через `OpenInputDesktop` быстрее `0.02 ms`, `IsHungAppWindow` (`target_hung` за `2.8 ms`), проверка уровня целостности (`target_elevated`), `strict_window_bounds`, `expect_process` / `expect_pid` / `expect_hwnd`, `redact_passwords`, `clipboard_private` и ноль внешней телеметрии.
 
 ## Графики бенчмарков
 
-![Сравнение win-ssh-gui 4.0.0 с Windows-MCP, DeskDive и computer-control-mcp](/sarychev-web/charts/win-ssh-gui-head-to-head.png)
+![Сравнение SkyDesk v5.0.0 с DeskDive v0.5.2 и Windows-MCP 0.9.1](/sarychev-web/charts/skydesk-v5-vs-competitors.png)
 
-![Бенчмарк локальных VLM на RTX 5060 Ti 16 GB: профили core/full и канарейка 8 приложений](/sarychev-web/charts/win-ssh-gui-local-vlm.png)
+![Задержки транспорта и память: v4.0.0 vs v5.0.0 по SSH и локально](/sarychev-web/charts/skydesk-v4-vs-v5-transport.png)
 
 ## Верификация и дистрибуция
 
-- Опубликован на **PyPI** (`win-ssh-gui` `v4.0.0`), в **Official MCP Registry** (`io.github.Apartman36/win-ssh-gui`), **Glama** и **TensorBlock MCP Index**.
-- Подтверждённый бейдж **OpenSSF Best Practices Passing** (проект 18632), **OpenSSF Scorecard 8.1/10** (12 проверок на 10/10, Branch-Protection 8/10), фаззинг **ClusterFuzzLite + Atheris** (Fuzzing 10/10), подпись релизов **Sigstore + SLSA v1.0** и **CodeQL 0 алертов**.
-- **183 unit-теста** и **63/63 живых E2E-проверки на Windows 11 (+ 4/4 SSH)** против собственного WinForms-оракула `PER_MONITOR_AWARE_V2` с проверкой кириллицы на раскладке `ru-RU`.
+- **Layer 2 Arena (3 модели x 3 задачи = 9 прогонов):** SkyDesk v5.0.0 набрал **`7/9 (77.8%)`** за `44` вызова (`1` ошибка, `362.5K` токенов, `207.0s`), обойдя `DeskDive v0.5.2` (`3/9`, `35` ошибок, `1,032.6K` tok, `350.0s`) и разделив счёт с `Windows-MCP 0.9.1` (`7/9`, `66` вызовов, `652.3K` tok, `286.3s`) при в `1.80x` меньшем расходе токенов и в `1.38x` меньшем времени.
+- **Расширенная арена из 13 моделей (78 живых прогонов):** `21/21 (100%)` у облачных моделей Gemini Antigravity и GPT-6 Codex (`gpt-6-luna` вырос с `2/3` до `3/3`), расход токенов Antigravity снизился на `-15.8%`, а время локальных VLM на RTX 5060 Ti 16 GB сократилось на `-11.6%`.
+- Подтверждённый бейдж **OpenSSF Best Practices Passing** (проект 18632), **OpenSSF Scorecard 8.1/10** (12 проверок на 10/10, Branch-Protection 8/10), фаззинг **ClusterFuzzLite + Atheris** (Fuzzing 10/10), подпись релизов **Sigstore + SLSA v1.0**, **CodeQL 0 алертов**, **203/203 unit и static C# тестов** и **7/7 живых проверок v5**.
 - Контекстный налог токенов, холодный старт, RSS RAM и Glama-гигиена схем воспроизводятся через [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) (`v0.1.0`, PyPI `uvx mcp-ctx`, 0 сторонних pip-зависимостей, OpenSSF Scorecard `8.0/10`).

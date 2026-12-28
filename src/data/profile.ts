@@ -150,12 +150,12 @@ export interface ProfileLocaleData {
 }
 
 export const verificationBadges: VerificationBadge[] = [
-  { label: "PyPI v4.0.0", href: links.pypi, tone: "accent" },
+  { label: "PyPI v5.0.0", href: links.pypi, tone: "accent" },
   { label: "Official MCP Registry", href: links.mcpRegistry, tone: "accent" },
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
   { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
   { label: "CodeQL 0 alerts", href: links.codeqlWinSshGui, tone: "success" },
-  { label: "183 unit + 63 E2E", href: links.winSshGuiRepo, tone: "default" },
+  { label: "203 unit + 7/7 live", href: links.winSshGuiRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -201,8 +201,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS flagship",
-          value: "85.5 KB / 0.59 ms",
-          detail: "win-ssh-gui v4.0.0 modular 6-file C# bridge, 0 pip deps",
+          value: "112.5 KB / 0.83 ms",
+          detail: "SkyDesk v5.0.0 (7-file C# bridge, 0 pip deps, 53.3 MB peak priv)",
           tone: "accent",
         },
         {
@@ -227,9 +227,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         tone: "success",
       },
       {
-        value: "0.59 ms",
+        value: "0.83 ms",
         label: "Local GUI bridge p50",
-        sublabel: "85.5 KB 6-file C# binary, 0 pip deps",
+        sublabel: "SkyDesk v5.0.0, 112.5 KB C# binary, 0 pip deps",
         tone: "accent",
       },
       {
@@ -241,43 +241,43 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source flagship",
-      version: "v4.0.0",
-      title: "win-ssh-gui",
+      version: "v5.0.0",
+      title: "SkyDesk (win-ssh-gui)",
       summary:
-        "Single 85.5 KB modular 6-file C# Windows Computer Use bridge and zero-pip-dependency MCP server for local Windows VMs and parallel multi-target SSH over NAT. Built with pure COM CUIAutomation8, UIA cache/diff, Set-of-Marks, physical user kill-switch, and zero external telemetry.",
+        "112.5 KB modular 7-file C# open-source Windows alternative to OpenAI Skydive for any LLM (local, OpenSSH Session 0, and parallel multi-host SSH fleets). Built with zero pip deps, CUIAutomation8 patterns, realtime/core MCP profiles, 4x BGR diff_bbox, password masking, opt-in biomechanical input, and physical kill-switch.",
       kpis: [
-        { value: "85.5 KB", label: "6-file C# .exe / 0 pip deps", tone: "accent" },
-        { value: "0.59 ms", label: "Local ping p50", tone: "success" },
-        { value: "~1,960 tok", label: "Core MCP tax (-73.6%)", tone: "success" },
-        { value: "183 / 63", label: "Unit + live E2E tests", tone: "default" },
+        { value: "112.5 KB", label: "7-file C# .exe / 0 pip deps", tone: "accent" },
+        { value: "0.83 ms", label: "Local ping p50", tone: "success" },
+        { value: "~1,756 tok", label: "Realtime MCP (core ~1,972)", tone: "success" },
+        { value: "87.2 / 53.3 MB", label: "Peak WS / Private RAM", tone: "default" },
       ],
-      comparisonTitle: "Win11 2560x1440 head-to-head p50",
+      comparisonTitle: "Win11 2560x1440 head-to-head (v5.0.0)",
       comparisonRows: [
         {
-          tool: "win-ssh-gui 4.0.0 (core)",
-          contextTax: "~1,960 tok",
-          shotLatency: "37.6 ms (127 KB)",
-          uiaLatency: "29.9 ms (1.3 ms cache)",
-          typingRu: "83.2 ms (100%)",
+          tool: "SkyDesk v5.0.0 (core / realtime)",
+          contextTax: "~1,972 / ~1,756 tok",
+          shotLatency: "138.6 ms (190 KB)",
+          uiaLatency: "21.0 ms (6.4 ms cache)",
+          typingRu: "605.4 ms (100% + emoji)",
           highlight: true,
         },
         {
-          tool: "Windows-MCP 0.9.1",
-          contextTax: "~7,428 tok",
-          shotLatency: "125.7 ms (567 KB)",
-          uiaLatency: "127.8 ms",
-          typingRu: "749.6 ms (100%)",
+          tool: "DeskDive v0.5.2 (Rust)",
+          contextTax: "~7,309 tok",
+          shotLatency: "248.2 ms (235 KB)",
+          uiaLatency: "52.3 ms (no cache)",
+          typingRu: "742.1 ms (100%)",
         },
         {
-          tool: "DeskDive 0.4.2 (Rust)",
-          contextTax: "~3,314 tok",
-          shotLatency: "91.1 ms (444 KB)",
-          uiaLatency: "Vision-only",
-          typingRu: "2,243.8 ms (100%)",
+          tool: "Windows-MCP 0.9.1",
+          contextTax: "~7,812 tok",
+          shotLatency: "354.3 ms (367 KB*)",
+          uiaLatency: "333.3 ms (no cache)",
+          typingRu: "733.1 ms (100%)",
         },
       ],
       vlmNote:
-        "RTX 5060 Ti 16 GB local VLM bench (8K ctx): Qwen3.5-4B scored 75% in --profile core with 0/8 context overflows (76.6 tok/s, 7.1 GiB VRAM), and compact SoM cut 8-app canary overflows -66.7% (0/8 on Gemma 4 12B).",
+        "Layer 2 Arena (3 models x 3 tasks): SkyDesk v5.0.0 scored 7/9 (44 calls, 1 err, 362.5K tok, 207s) vs Windows-MCP 7/9 (652.3K tok, 286s) and DeskDive 3/9 (1,032.6K tok, 350s). Extended 13-model Arena: 21/21 (100%) cloud PASS, Antigravity tokens -15.8%, local VLM wall -11.6%.",
     },
     selectedWork: {
       eyebrow: "Selected work",
@@ -414,10 +414,10 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Public systems and technical writing",
       ossItems: [
         {
-          name: "win-ssh-gui v4.0.0",
+          name: "SkyDesk v5.0.0 (win-ssh-gui)",
           href: links.winSshGuiRepo,
-          detail: "85.5 KB modular 6-file C# Windows Computer Use bridge + modular win_ssh_gui/mcp/ server with parallel multi-target --targets dispatch and opt-in UIA cache_ttl_ms/diff_only. PyPI v4.0.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 checks 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite fuzzing, 183 unit + 63 E2E tests.",
-          metric: "0.59 ms p50",
+          detail: "112.5 KB modular 7-file C# open-source Windows alternative to OpenAI Skydive (local, OpenSSH Session 0, parallel --targets fleets) with --profile realtime (~1,756 tok), UIA patterns/cache, 4x BGR diff_bbox, password masking, opt-in biomechanical input, and 87.2/53.3 MB peak WS/Private RAM. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 203 unit tests, 0 Defender threats.",
+          metric: "0.83 ms p50",
         },
         {
           name: "mcp-ctx v0.1.0",
@@ -612,8 +612,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS-флагман",
-          value: "85.5 KB / 0.59 ms",
-          detail: "win-ssh-gui v4.0.0 модульный C#-мост (6 файлов), 0 pip deps",
+          value: "112.5 KB / 0.83 ms",
+          detail: "SkyDesk v5.0.0 (7-файловый C#-мост, 0 pip deps, 53.3 MB peak priv)",
           tone: "accent",
         },
         {
@@ -638,9 +638,9 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         tone: "success",
       },
       {
-        value: "0.59 ms",
+        value: "0.83 ms",
         label: "Локальный GUI-мост p50",
-        sublabel: "85.5 KB 6-файловый C# .exe, 0 pip deps",
+        sublabel: "SkyDesk v5.0.0, 112.5 KB C# .exe, 0 pip deps",
         tone: "accent",
       },
       {
@@ -652,43 +652,43 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     ],
     flagship: {
       eyebrow: "Open-source флагман",
-      version: "v4.0.0",
-      title: "win-ssh-gui",
+      version: "v5.0.0",
+      title: "SkyDesk (win-ssh-gui)",
       summary:
-        "Модульный C#-мост 85.5 KB (6 файлов) и MCP-сервер без сторонних pip-зависимостей для управления Windows локально и параллельно поверх SSH за NAT. Чистый COM CUIAutomation8, UIA кэш/дифф, Set-of-Marks, физический kill-switch и 0 телеметрии.",
+        "112.5 KB модульный 7-файловый C#-мост и open-source альтернатива OpenAI Skydive для Windows под любую LLM: локально, поверх OpenSSH Session 0 и параллельно по флоту хостов. Ноль pip-зависимостей, CUIAutomation8 паттерны, профили realtime/core, 4x BGR diff_bbox, маскирование паролей, опциональный биомеханический ввод и физический kill-switch.",
       kpis: [
-        { value: "85.5 KB", label: "6-файловый .exe / 0 pip deps", tone: "accent" },
-        { value: "0.59 ms", label: "Локальный ping p50", tone: "success" },
-        { value: "~1,960 tok", label: "Схема core (-73.6%)", tone: "success" },
-        { value: "183 / 63", label: "Unit + live E2E тестов", tone: "default" },
+        { value: "112.5 KB", label: "7-файловый .exe / 0 pip deps", tone: "accent" },
+        { value: "0.83 ms", label: "Локальный ping p50", tone: "success" },
+        { value: "~1,756 tok", label: "Профиль realtime (core ~1,972)", tone: "success" },
+        { value: "87.2 / 53.3 MB", label: "Peak WS / Private RAM", tone: "default" },
       ],
-      comparisonTitle: "Сравнение на Win11 2560x1440 (p50)",
+      comparisonTitle: "Сравнение на Win11 2560x1440 (v5.0.0)",
       comparisonRows: [
         {
-          tool: "win-ssh-gui 4.0.0 (core)",
-          contextTax: "~1,960 tok",
-          shotLatency: "37.6 ms (127 KB)",
-          uiaLatency: "29.9 ms (1.3 ms кэш)",
-          typingRu: "83.2 ms (100%)",
+          tool: "SkyDesk v5.0.0 (core / realtime)",
+          contextTax: "~1,972 / ~1,756 tok",
+          shotLatency: "138.6 ms (190 KB)",
+          uiaLatency: "21.0 ms (6.4 ms кэш)",
+          typingRu: "605.4 ms (100% + эмодзи)",
           highlight: true,
         },
         {
-          tool: "Windows-MCP 0.9.1",
-          contextTax: "~7,428 tok",
-          shotLatency: "125.7 ms (567 KB)",
-          uiaLatency: "127.8 ms",
-          typingRu: "749.6 ms (100%)",
+          tool: "DeskDive v0.5.2 (Rust)",
+          contextTax: "~7,309 tok",
+          shotLatency: "248.2 ms (235 KB)",
+          uiaLatency: "52.3 ms (без кэша)",
+          typingRu: "742.1 ms (100%)",
         },
         {
-          tool: "DeskDive 0.4.2 (Rust)",
-          contextTax: "~3,314 tok",
-          shotLatency: "91.1 ms (444 KB)",
-          uiaLatency: "Только vision",
-          typingRu: "2,243.8 ms (100%)",
+          tool: "Windows-MCP 0.9.1",
+          contextTax: "~7,812 tok",
+          shotLatency: "354.3 ms (367 KB*)",
+          uiaLatency: "333.3 ms (без кэша)",
+          typingRu: "733.1 ms (100%)",
         },
       ],
       vlmNote:
-        "Бенчмарк локальных VLM на RTX 5060 Ti 16 GB (8K ctx): Qwen3.5-4B дала 75% в --profile core с 0/8 переполнений (76.6 tok/s, 7.1 GiB VRAM), а компактный SoM снизил переполнения на 8 приложениях на 66.7% (0/8 на Gemma 4 12B).",
+        "Layer 2 Arena (3 модели x 3 задачи): SkyDesk v5.0.0 набрал 7/9 (44 вызова, 1 ошибка, 362.5K tok, 207с) против Windows-MCP 7/9 (652.3K tok, 286с) и DeskDive 3/9 (1,032.6K tok, 350с). Расширенная арена из 13 моделей: 21/21 (100%) у облачных моделей, токены Antigravity -15.8%, время локальных VLM -11.6%.",
     },
     selectedWork: {
       eyebrow: "Избранные проекты",
@@ -825,10 +825,10 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Публичные инженерные артефакты",
       ossItems: [
         {
-          name: "win-ssh-gui v4.0.0",
+          name: "SkyDesk v5.0.0 (win-ssh-gui)",
           href: links.winSshGuiRepo,
-          detail: "Модульный C#-мост 85.5 KB (6 файлов) и пакет win_ssh_gui/mcp/ для Windows Computer Use с параллельным мульти-таргетом --targets и UIA cache_ttl_ms/diff_only. PyPI v4.0.0, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10 (12 проверок 10/10), Sigstore + SLSA v1.0, ClusterFuzzLite, 183 unit + 63 E2E теста.",
-          metric: "0.59 ms p50",
+          detail: "Модульный C#-мост 112.5 KB (7 файлов) и open-source альтернатива OpenAI Skydive (локально, OpenSSH Session 0, параллельный --targets флот) с профилем realtime (~1,756 tok), UIA паттернами/кэшем, 4x BGR diff_bbox, маскированием паролей, опциональным биомеханическим вводом и пиковой памятью 87.2/53.3 MB WS/Private. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 203 unit-теста, 0 угроз Defender.",
+          metric: "0.83 ms p50",
         },
         {
           name: "mcp-ctx v0.1.0",
