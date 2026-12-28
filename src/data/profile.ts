@@ -154,8 +154,8 @@ export const verificationBadges: VerificationBadge[] = [
   { label: "Official MCP Registry", href: links.mcpRegistry, tone: "accent" },
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
   { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
-  { label: "CodeQL 0 alerts", href: links.codeqlWinSshGui, tone: "success" },
-  { label: "203 unit + 7/7 live", href: links.winSshGuiRepo, tone: "default" },
+  { label: "CodeQL 0 alerts", href: links.codeqlSkyDesk, tone: "success" },
+  { label: "203 unit + 7/7 live", href: links.skydeskRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -242,7 +242,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     flagship: {
       eyebrow: "Open-source flagship",
       version: "v5.0.0",
-      title: "SkyDesk (win-ssh-gui)",
+      title: "SkyDesk",
       summary:
         "112.5 KB modular 7-file C# open-source Windows alternative to OpenAI Skydive for any LLM (local, OpenSSH Session 0, and parallel multi-host SSH fleets). Built with zero pip deps, CUIAutomation8 patterns, realtime/core MCP profiles, 4x BGR diff_bbox, password masking, opt-in biomechanical input, and physical kill-switch.",
       kpis: [
@@ -414,8 +414,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Public systems and technical writing",
       ossItems: [
         {
-          name: "SkyDesk v5.0.0 (win-ssh-gui)",
-          href: links.winSshGuiRepo,
+          name: "SkyDesk v5.0.0 (formerly win-ssh-gui)",
+          href: links.skydeskRepo,
           detail: "112.5 KB modular 7-file C# open-source Windows alternative to OpenAI Skydive (local, OpenSSH Session 0, parallel --targets fleets) with --profile realtime (~1,756 tok), UIA patterns/cache, 4x BGR diff_bbox, password masking, opt-in biomechanical input, and 87.2/53.3 MB peak WS/Private RAM. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 203 unit tests, 0 Defender threats.",
           metric: "0.83 ms p50",
         },
@@ -653,7 +653,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
     flagship: {
       eyebrow: "Open-source флагман",
       version: "v5.0.0",
-      title: "SkyDesk (win-ssh-gui)",
+      title: "SkyDesk",
       summary:
         "112.5 KB модульный 7-файловый C#-мост и open-source альтернатива OpenAI Skydive для Windows под любую LLM: локально, поверх OpenSSH Session 0 и параллельно по флоту хостов. Ноль pip-зависимостей, CUIAutomation8 паттерны, профили realtime/core, 4x BGR diff_bbox, маскирование паролей, опциональный биомеханический ввод и физический kill-switch.",
       kpis: [
@@ -825,8 +825,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       ossTitle: "Публичные инженерные артефакты",
       ossItems: [
         {
-          name: "SkyDesk v5.0.0 (win-ssh-gui)",
-          href: links.winSshGuiRepo,
+          name: "SkyDesk v5.0.0 (ранее win-ssh-gui)",
+          href: links.skydeskRepo,
           detail: "Модульный C#-мост 112.5 KB (7 файлов) и open-source альтернатива OpenAI Skydive (локально, OpenSSH Session 0, параллельный --targets флот) с профилем realtime (~1,756 tok), UIA паттернами/кэшем, 4x BGR diff_bbox, маскированием паролей, опциональным биомеханическим вводом и пиковой памятью 87.2/53.3 MB WS/Private. PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 203 unit-теста, 0 угроз Defender.",
           metric: "0.83 ms p50",
         },

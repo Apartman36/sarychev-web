@@ -15,7 +15,7 @@ interface Props {
 
 const { entry, locale } = Astro.props;
 const data = entry.data;
-const isWinSshGui = data.canonicalSlug === "win-ssh-gui";
+const isSkyDesk = data.canonicalSlug === "skydesk";
 const kpis = data.kpis ?? [];
 ---
 
@@ -36,7 +36,7 @@ const kpis = data.kpis ?? [];
       <h1>{data.title}</h1>
       <p class="summary">{data.summary}</p>
 
-      {isWinSshGui && (
+      {isSkyDesk && (
         <div class="verified-strip">
           {verificationBadges.map((item) => (
             <Badge label={item.label} tone={item.tone} href={item.href} />

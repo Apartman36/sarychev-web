@@ -12,7 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const data = profileData[locale].flagship;
-const caseHref = localePath(locale, "/work/win-ssh-gui/");
+const caseHref = localePath(locale, "/work/skydesk/");
 ---
 
 <section class="section-tight">
@@ -32,7 +32,7 @@ const caseHref = localePath(locale, "/work/win-ssh-gui/");
 
         <div class="cta-group">
           <Button href={caseHref} variant="primary">{t(locale, "caseStudy")}</Button>
-          <Button href={links.winSshGuiRepo} variant="secondary" external>{t(locale, "github")}</Button>
+          <Button href={links.skydeskRepo} variant="secondary" external>{t(locale, "github")}</Button>
           <Button href={links.pypi} variant="secondary" external>{t(locale, "pypi")}</Button>
         </div>
       </div>

@@ -35,7 +35,7 @@ npm run preview
 ## Content Structure
 
 - `src/data/profile.ts`: localized EN/RU career, telemetry, credentials, stack, and contact data
-- `src/data/benchmarks.ts`: reproducible Windows 11 Head-to-Head MCP and RTX 5060 Ti local VLM benchmarks for `win-ssh-gui`
+- `src/data/benchmarks.ts`: reproducible Windows 11 Head-to-Head MCP and RTX 5060 Ti local VLM benchmarks for `SkyDesk` (formerly `win-ssh-gui`)
 - `src/content/work/en` and `src/content/work/ru`: paired EN/RU MDX case studies with matching `canonicalSlug`
 
 ## Deployment

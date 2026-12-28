@@ -18,12 +18,12 @@ interface Props {
 
 const { entry, headings = [], lang } = Astro.props;
 const data = entry.data;
-const isWinSshGui = data.canonicalSlug === "win-ssh-gui";
+const isSkyDesk = data.canonicalSlug === "skydesk";
 const title = `${data.title} | Antonii Sarychev`;
 const path = `/${lang}/work/${data.canonicalSlug}/`;
 
 const tocItems = [
-  ...(isWinSshGui
+  ...(isSkyDesk
     ? [
         { slug: "quick-start", text: t(lang, "quickStart") },
         { slug: "benchmarks", text: t(lang, "benchmarks") },
@@ -95,8 +95,8 @@ const tocItems = [
       </aside>
 
       <div class="case-main">
-        {isWinSshGui && <InstallSnippet locale={lang} />}
-        {isWinSshGui && <BenchmarkPanel locale={lang} />}
+        {isSkyDesk && <InstallSnippet locale={lang} />}
+        {isSkyDesk && <BenchmarkPanel locale={lang} />}
         <article class="prose">
           <slot />
         </article>
