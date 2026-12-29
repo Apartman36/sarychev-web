@@ -1,6 +1,6 @@
 ---
 title: "SkyDesk"
-summary: "218 KB нативный C#-драйвер автоматизации Windows и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity и любых LLM: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные SSH-флоты. Python 3.11+, ноль pip-зависимостей, 2 чистых профиля MCP, компактные строки e1..eN, нативный win_gui_launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, 0 угроз Defender и 0 телеметрии."
+summary: "222 KB нативный C#-драйвер автоматизации Windows и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity и любых LLM: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные SSH-флоты. Python 3.11+, ноль pip-зависимостей, 2 чистых профиля MCP (default и full), компактные строки e1..eN, опциональный --allow-launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, 227 тестов, 0 угроз Defender и 0 телеметрии."
 category: "Open Source / MCP / Computer Use"
 filterGroup: "oss-mcp"
 tier: "flagship"
@@ -15,19 +15,19 @@ stack: ["C# / Win32", "Fluent 2 Glass", "Python 3.11+", "MCP", "CUIAutomation8",
 capabilities: ["MCP-инфраструктура", "Computer Use", "Системная инженерия", "Безопасность"]
 badges: ["PyPI v5.2.1", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
-  - value: "218 KB"
+  - value: "222 KB"
     label: "C# .exe 8 файлов + Fluent 2 GUI"
     tone: "accent"
   - value: "0.83 ms"
     label: "Локальный ping p50"
     tone: "success"
   - value: "2 профиля"
-    label: "frontier & local-sgr · -66% shot tok"
+    label: "default (7) и full (14) · -66% shot tok"
     tone: "success"
   - value: "0/3 -> 2/3"
     label: "Прорыв локальных VLM на Chrome-форме"
     tone: "success"
-  - value: "223+"
+  - value: "227"
     label: "Unit и static C# тестов"
     tone: "default"
   - value: "0"
@@ -38,12 +38,12 @@ lang: "ru"
 canonicalSlug: "skydesk"
 architecture:
   - label: "AI-агент / MCP-клиент"
-    detail: "stdio JSON-RPC, 2 чистых профиля: frontier и local-sgr"
+    detail: "stdio JSON-RPC, 2 чистых профиля: default (7) и full (14)"
   - label: "Модульный Python MCP · 0 pip deps"
     detail: "Python 3.11+, строки e1..eN, параллельный --targets, кэш UIA"
   - label: "Отказоустойчивый транспорт"
     detail: "127.0.0.1 HMAC за 0.83 ms или ssh -W с автовосстановлением ControlMaster"
-  - label: "Модульный C#-мост 218 KB + Tray"
+  - label: "Модульный C#-мост 222 KB + Tray"
     detail: "8 файлов windows/*.cs, Fluent 2 Glass GUI, Session 1+"
   - label: "Win32 + CUIAutomation8 + DWM"
     detail: "CreateProcessW launch, 4x BGR diff_bbox, UIA Patterns, Biomech Input"
@@ -51,7 +51,7 @@ architecture:
 
 ## Нативный Windows 11 Fluent 2 Glass Tray GUI
 
-**SkyDesk v5.2.1** включает нативную панель управления Windows 11 Fluent 2 Glass в системном трее, скомпилированную в тот же единый C# `.exe` размером **`218 KB`** с `0` сторонних pip-зависимостей, **`0.06-0.17%`** фоновой нагрузки CPU при открытой панели и **`0`** угроз Windows Defender.
+**SkyDesk v5.2.1** включает нативную панель управления Windows 11 Fluent 2 Glass в системном трее, скомпилированную в тот же единый C# `.exe` размером **`222 KB`** с `0` сторонних pip-зависимостей, **`0.06-0.17%`** фоновой нагрузки CPU при открытой панели и **`0`** угроз Windows Defender.
 
 ![SkyDesk v5.2.1 Windows 11 Fluent 2 Glass System Tray GUI](/sarychev-web/media/skydesk-v51-demo.gif)
 
@@ -70,8 +70,8 @@ architecture:
 
 **SkyDesk v5.2.1**, ранее `win-ssh-gui` со 100% обратной совместимостью CLI-команд, переменных окружения и инструментов `win_gui_*`, работает локально на Windows, WSL и VM через `--local --auto-init`, удалённо с Linux и macOS поверх отказоустойчивого SSH-туннеля с автоматическим сбросом зависших `ControlMaster` и параллельно по флоту хостов через `--targets`.
 
-- **Проверяемый бинарник 218 KB из 8 модульных C#-файлов:** собирается на целевой машине из `windows/*.cs`: `Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`, `HumanInput.cs` и `TrayUi.cs` встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` с `0` предупреждений, `0` зависимостей WPF/NuGet, `0` угроз Windows Defender, Python `3.11+` и `0` сторонних pip-зависимостей.
-- **2 чистых профиля MCP и компактные строки `e1..eN`:** `--profile frontier` рассчитан на Claude Code & Desktop, Codex, Cursor и Antigravity с минималистичными схемами без лишнего `outputSchema`, а `--profile local-sgr` ориентирован на локальные 4B-35B VLM в LM Studio, Ollama и `llama.cpp` с дефолтом `coord_space='shot'` и защитой от ввода в нетекстовые элементы. Компактные строки `e1..eN` сокращают токены элементов на скриншотах на `-66%`, а нативный `win_gui_launch` запускает приложения через `CreateProcessW` без обрезки `Win+R`.
+- **Проверяемый бинарник 222 KB из 8 модульных C#-файлов:** собирается на целевой машине из `windows/*.cs`: `Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`, `HumanInput.cs` и `TrayUi.cs` встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` с `0` предупреждений, `0` зависимостей WPF/NuGet, `0` угроз Windows Defender, Python `3.11+` и `0` сторонних pip-зависимостей.
+- **2 чистых профиля MCP (`default` и `full`) и компактные строки `e1..eN`:** единый профиль `default` (`7` компактных инструментов, `~1,249` tok, `-70.5%` к `full`) работает из коробки для облачных моделей и локальных 4B-35B VLM со строками `e1..eN` (`-66%` токенов элементов), дефолтом `coord_space='shot'`, универсальной защитой `non_editable_element` и без принудительного поля `reason`; `--profile full` (`14` инструментов, `~4,228` tok) добавляет `ping`, `uia`, `wait_for`, `click_uia`, отдельные `drag`/`scroll`, `clipboard` и `batch`. Модификаторы `--fast` и опциональный `--allow-launch` (нативный `CreateProcessW` с жёсткой блокировкой UNC-путей и 13 LOLBin) работают в обоих профилях, а старые флаги `core`/`frontier`/`local-sgr`/`realtime` сохранены как тихие алиасы.
 - **RAM-диета без LOH и нативный захват:** потоковый 64 KB буфер хеширования, 4x даунсемплинг 3-байтного BGR `diff_bbox` на `~0.66 MB` против `14.75 MB` LOH, немедленное освобождение `_winSurface` после `PrintWindow` и пропуск read-only ответов `>64 KB` в `_reqDedup` удерживают **`87.2 / 53.3 MB`** на пике WS/Private под нагрузкой 1440p при скорости `138.6 ms` на 1440p JPEG `190 KB` и `+0` утечек GDI.
 - **Паттерны `CUIAutomation8`, раскладка и биомеханический ввод:** прямой COM `Invoke`/`Toggle`/`ExpandCollapse`/`SelectionItem` с результатом `5/5` в Калькуляторе без фолбэков, глубокий обход `RootWebArea` в Chrome/Electron на `depth=14`, автопереключение на EN-US через `ensure_en_layout` для хоткеев на нелатинской раскладке, маскирование полей паролей `redact_passwords=true` и опциональный `--human subtle|natural|casual` на базе Sigma-Lognormal + Meyer + 8-12 Hz OU тремора.
 
@@ -89,8 +89,8 @@ architecture:
 
 ## Верификация и дистрибуция
 
-- **Прорыв локальных VLM на RTX 5060 Ti на Chrome-форме:** `--profile local-sgr` и компактные строки `e1..eN` подняли локальные квантизованные VLM с **`0/3`** (`0/6` в v4 и v5.0) до **`2/3`** на форме Chrome со списком `<select>` при **`0` ошибках MCP**: `Qwen3.5-4B` решила задачу за 7 ходов, `Qwen4-35B-A3B` за 6 вызовов, а `Qwen3.5-9B` выросла с `1/4` до `3/4` на полном стресс-тесте из 4 задач при `0` ошибках.
+- **Прорыв локальных VLM на RTX 5060 Ti на Chrome-форме:** единый профиль `default` со строками `e1..eN` и универсальной защитой `non_editable_element` поднял локальные квантизованные VLM с **`0/3`** до **`2/3`** на форме Chrome со списком `<select>` при **`0` ошибках MCP**: `Qwen3.5-4B` решила задачу за 7 ходов, `Qwen4-35B-A3B` за 6 вызовов, а `Qwen3.5-9B` выросла с `1/4` до `3/4` на полном стресс-тесте из 4 задач при `0` ошибках.
 - **Layer 2 Arena на 3 моделях и 3 задачах:** SkyDesk v5 набрал **`7/9`** или `77.8%` за `44` вызова, `1` ошибку, `362.5K` токенов и `207.0s`, обойдя `DeskDive v0.5.2` с `3/9`, `35` ошибками, `1,032.6K` tok и `350.0s` и разделив счёт с `Windows-MCP 0.9.1` с `7/9`, `66` вызовами, `652.3K` tok и `286.3s` при в `1.80x` меньшем расходе токенов и в `1.38x` меньшем времени.
 - **Расширенная арена из 13 моделей и 78 живых прогонов:** `21/21` у облачных моделей Gemini Antigravity и GPT-6 Codex с ростом `gpt-6-luna` с `2/3` до `3/3`, расход токенов Antigravity снизился на `-15.8%`, а время локальных VLM на RTX 5060 Ti 16 GB сократилось на `-11.6%`.
-- Подтверждённый бейдж **OpenSSF Best Practices Passing** по проекту 18632, **OpenSSF Scorecard 8.1/10** с 12 проверками на 10/10, фаззинг **ClusterFuzzLite + Atheris** на 10/10, подпись релизов **Sigstore + SLSA v1.0**, **CodeQL 0 алертов**, **`223+` unit и static C# тестов** и **`0` угроз Windows Defender**.
+- Подтверждённый бейдж **OpenSSF Best Practices Passing** по проекту 18632, **OpenSSF Scorecard 8.1/10** с 12 проверками на 10/10, фаззинг **ClusterFuzzLite + Atheris** на 10/10, подпись релизов **Sigstore + SLSA v1.0**, **CodeQL 0 алертов**, **`227` unit и static C# тестов** и **`0` угроз Windows Defender**.
 - Контекстный налог токенов, холодный старт, RSS RAM и Glama-гигиена схем воспроизводятся через [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) v0.1.0 на PyPI через `uvx mcp-ctx` с 0 сторонних pip-зависимостей и OpenSSF Scorecard `8.0/10`.

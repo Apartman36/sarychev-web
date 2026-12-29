@@ -155,7 +155,7 @@ export const verificationBadges: VerificationBadge[] = [
   { label: "OpenSSF Passing", href: links.openssfBestPractices, tone: "success" },
   { label: "Scorecard 8.1/10", href: links.openssfScorecard, tone: "success" },
   { label: "CodeQL 0 alerts", href: links.codeqlSkyDesk, tone: "success" },
-  { label: "223+ tests", href: links.skydeskRepo, tone: "default" },
+  { label: "227 tests", href: links.skydeskRepo, tone: "default" },
 ];
 
 export const profileData: Record<Locale, ProfileLocaleData> = {
@@ -201,8 +201,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS flagship",
-          value: "218 KB / 0.83 ms",
-          detail: "SkyDesk v5.2.1, Fluent 2 Glass GUI, 2 MCP profiles, 0 pip deps, 0 Defender threats",
+          value: "222 KB / 0.83 ms",
+          detail: "SkyDesk v5.2.1, Fluent 2 Glass GUI, 2 MCP profiles (default & full), 0 pip deps, 0 Defender threats",
           tone: "accent",
         },
         {
@@ -229,7 +229,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       {
         value: "0.83 ms",
         label: "Local GUI bridge p50",
-        sublabel: "SkyDesk v5.2.1, 218 KB C# binary + Fluent 2 Glass GUI, 0 pip deps",
+        sublabel: "SkyDesk v5.2.1, 222 KB C# binary + Fluent 2 Glass GUI, 0 pip deps",
         tone: "accent",
       },
       {
@@ -244,18 +244,18 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       version: "v5.2.1",
       title: "SkyDesk",
       summary:
-        "218 KB native Windows desktop automation driver and Windows 11 Fluent 2 Glass Tray GUI for Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity, or any LLM across local TCP, resilient OpenSSH Session 0 bypass, and parallel multi-host SSH fleets. 2 clean model-tier MCP profiles, compact e1..eN lines, native win_gui_launch, Control | Watch only | Stop safety switcher, 0/3 to 2/3 local VLM Chrome form breakthrough, 0.06-0.17% idle CPU, 223+ tests, and 0 Defender threats.",
+        "222 KB native Windows desktop automation driver and Windows 11 Fluent 2 Glass Tray GUI for Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity, or any LLM across local TCP, resilient OpenSSH Session 0 bypass, and parallel multi-host SSH fleets. 2 clean MCP profiles (default 7 tools & full 14 tools), compact e1..eN lines, opt-in --allow-launch, Control | Watch only | Stop safety switcher, 0/3 to 2/3 local VLM Chrome form breakthrough, 0.06-0.17% idle CPU, 227 tests, and 0 Defender threats.",
       kpis: [
-        { value: "218 KB", label: "8-file C# .exe + Fluent 2 GUI", tone: "accent" },
+        { value: "222 KB", label: "8-file C# .exe + Fluent 2 GUI", tone: "accent" },
         { value: "0.83 ms", label: "Local ping p50", tone: "success" },
         { value: "0/3 -> 2/3", label: "Local VLM Chrome form pass", tone: "success" },
-        { value: "2 profiles", label: "frontier & local-sgr · 0 pip deps", tone: "default" },
+        { value: "2 profiles", label: "default (7t) & full (14t) · 0 pip deps", tone: "default" },
       ],
-      comparisonTitle: "Win11 2560x1440 head-to-head · v5.2 engine",
+      comparisonTitle: "Win11 2560x1440 head-to-head · v5.2.1 engine",
       comparisonRows: [
         {
-          tool: "SkyDesk v5.2 · frontier / local-sgr",
-          contextTax: "~1.1K tok · 2 profiles",
+          tool: "SkyDesk v5.2.1 · default / full",
+          contextTax: "~1,249 tok (7t) / ~4,228 (14t)",
           shotLatency: "138.6 ms · 190 KB",
           uiaLatency: "21.0 ms · 6.4 ms cache",
           typingRu: "605.4 ms · 100% + emoji",
@@ -277,7 +277,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
       ],
       vlmNote:
-        "RTX 5060 Ti local VLM breakthrough: --profile local-sgr and e1..eN lines lifted Chrome form pass rate from 0/3 to 2/3 with 0 errors (Qwen3.5-4B in 7 turns, Qwen4-35B-A3B in 6 calls). Layer 2 Arena: 7/9 in 362.5K tok and 207s vs Windows-MCP 7/9 at 652.3K tok and DeskDive 3/9 at 1,032.6K tok. Extended 13-model Arena: 21/21 cloud PASS.",
+        "RTX 5060 Ti local VLM breakthrough: the unified default profile with e1..eN lines and universal non_editable_element guard lifted Chrome form pass rate from 0/3 to 2/3 with 0 errors (Qwen3.5-4B in 7 turns, Qwen4-35B-A3B in 6 calls). Layer 2 Arena: 7/9 in 362.5K tok and 207s vs Windows-MCP 7/9 at 652.3K tok and DeskDive 3/9 at 1,032.6K tok. Extended 13-model Arena: 21/21 cloud PASS.",
     },
     selectedWork: {
       eyebrow: "Selected work",
@@ -416,7 +416,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         {
           name: "SkyDesk v5.2.1",
           href: links.skydeskRepo,
-          detail: "218 KB modular 8-file C# Windows desktop automation driver and Windows 11 Fluent 2 Glass Tray GUI for Claude Code & Desktop, Codex, Cursor, LM Studio, and Antigravity across local TCP, resilient OpenSSH Session 0 bypass, and parallel --targets SSH fleets. 2 clean profiles frontier & local-sgr, compact e1..eN lines, native win_gui_launch, 0/3 to 2/3 local VLM Chrome form breakthrough, Python 3.11+, 0 pip deps, 0.06-0.17% idle CPU, PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 223+ tests, and 0 Defender threats.",
+          detail: "222 KB modular 8-file C# Windows desktop automation driver and Windows 11 Fluent 2 Glass Tray GUI for Claude Code & Desktop, Codex, Cursor, LM Studio, and Antigravity across local TCP, resilient OpenSSH Session 0 bypass, and parallel --targets SSH fleets. 2 clean profiles default (7 lean tools, ~1,249 tok) & full (14 tools, ~4,228 tok), compact e1..eN lines, opt-in --allow-launch, 0/3 to 2/3 local VLM Chrome form breakthrough, Python 3.11+, 0 pip deps, 0.06-0.17% idle CPU, PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 227 tests, and 0 Defender threats.",
           metric: "0.83 ms p50",
         },
         {
@@ -612,8 +612,8 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
         {
           key: "OSS-флагман",
-          value: "218 KB / 0.83 ms",
-          detail: "SkyDesk v5.2.1, Fluent 2 Glass GUI, 2 профиля MCP, 0 pip deps, 0 угроз Defender",
+          value: "222 KB / 0.83 ms",
+          detail: "SkyDesk v5.2.1, Fluent 2 Glass GUI, 2 профиля MCP (default и full), 0 pip deps, 0 угроз Defender",
           tone: "accent",
         },
         {
@@ -640,7 +640,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       {
         value: "0.83 ms",
         label: "Локальный GUI-мост p50",
-        sublabel: "SkyDesk v5.2.1, 218 KB C# .exe + Fluent 2 Glass GUI, 0 pip deps",
+        sublabel: "SkyDesk v5.2.1, 222 KB C# .exe + Fluent 2 Glass GUI, 0 pip deps",
         tone: "accent",
       },
       {
@@ -655,18 +655,18 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
       version: "v5.2.1",
       title: "SkyDesk",
       summary:
-        "218 KB нативный C#-драйвер автоматизации Windows и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity и любых LLM: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные SSH-флоты. 2 чистых профиля MCP frontier и local-sgr, строки e1..eN, нативный win_gui_launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, 0.06-0.17% idle CPU, 223+ тестов и 0 угроз Defender.",
+        "222 KB нативный C#-драйвер автоматизации Windows и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity и любых LLM: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные SSH-флоты. 2 чистых профиля MCP default (7 инструментов) и full (14 инструментов), строки e1..eN, опциональный --allow-launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, 0.06-0.17% idle CPU, 227 тестов и 0 угроз Defender.",
       kpis: [
-        { value: "218 KB", label: "8-файловый .exe + Fluent 2 GUI", tone: "accent" },
+        { value: "222 KB", label: "8-файловый .exe + Fluent 2 GUI", tone: "accent" },
         { value: "0.83 ms", label: "Локальный ping p50", tone: "success" },
         { value: "0/3 -> 2/3", label: "Прорыв локальных VLM на Chrome-форме", tone: "success" },
-        { value: "2 профиля", label: "frontier & local-sgr · 0 pip deps", tone: "default" },
+        { value: "2 профиля", label: "default (7) и full (14) · 0 pip deps", tone: "default" },
       ],
-      comparisonTitle: "Сравнение на Win11 2560x1440 · движок v5.2",
+      comparisonTitle: "Сравнение на Win11 2560x1440 · движок v5.2.1",
       comparisonRows: [
         {
-          tool: "SkyDesk v5.2 · frontier / local-sgr",
-          contextTax: "~1.1K tok · 2 профиля",
+          tool: "SkyDesk v5.2.1 · default / full",
+          contextTax: "~1,249 tok (7) / ~4,228 (14)",
           shotLatency: "138.6 ms · 190 KB",
           uiaLatency: "21.0 ms · 6.4 ms кэш",
           typingRu: "605.4 ms · 100% + эмодзи",
@@ -688,7 +688,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         },
       ],
       vlmNote:
-        "Прорыв локальных VLM на RTX 5060 Ti: --profile local-sgr и строки e1..eN подняли прохождение Chrome-формы с 0/3 до 2/3 при 0 ошибках (Qwen3.5-4B за 7 ходов, Qwen4-35B-A3B за 6 вызовов). Layer 2 Arena: 7/9 при 362.5K tok и 207с против Windows-MCP 7/9 на 652.3K tok и DeskDive 3/9 на 1,032.6K tok. Арена из 13 моделей: 21/21 у облачных.",
+        "Прорыв локальных VLM на RTX 5060 Ti: единый профиль default со строками e1..eN и защитой non_editable_element поднял прохождение Chrome-формы с 0/3 до 2/3 при 0 ошибках (Qwen3.5-4B за 7 ходов, Qwen4-35B-A3B за 6 вызовов). Layer 2 Arena: 7/9 при 362.5K tok и 207с против Windows-MCP 7/9 на 652.3K tok и DeskDive 3/9 на 1,032.6K tok. Арена из 13 моделей: 21/21 у облачных.",
     },
     selectedWork: {
       eyebrow: "Избранные проекты",
@@ -827,7 +827,7 @@ export const profileData: Record<Locale, ProfileLocaleData> = {
         {
           name: "SkyDesk v5.2.1",
           href: links.skydeskRepo,
-          detail: "Модульный C#-драйвер 218 KB из 8 файлов и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio и Antigravity: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные --targets SSH-флоты. 2 чистых профиля frontier и local-sgr, строки e1..eN, нативный win_gui_launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, Python 3.11+, 0 pip deps, 0.06-0.17% idle CPU, PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 223+ тестов и 0 угроз Defender.",
+          detail: "Модульный C#-драйвер 222 KB из 8 файлов и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio и Antigravity: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные --targets SSH-флоты. 2 чистых профиля default (7 инструментов, ~1,249 tok) и full (14 инструментов, ~4,228 tok), строки e1..eN, опциональный --allow-launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, Python 3.11+, 0 pip deps, 0.06-0.17% idle CPU, PyPI, Official MCP Registry, OpenSSF Passing, Scorecard 8.1/10, Sigstore + SLSA v1.0, ClusterFuzzLite, 227 тестов и 0 угроз Defender.",
           metric: "0.83 ms p50",
         },
         {

@@ -72,8 +72,8 @@ export const benchmarkData: Record<Locale, BenchmarkLocaleData> = {
         title: "MCP Context Tax (tools + instructions)",
         unitNote: "Estimated tokens per turn",
         entries: [
-          { name: "SkyDesk v5.2.1 (--profile frontier)", displayValue: "~1.1K tok", pct: 14.1, note: "Minimalist cloud profile, e1..eN lines, -86% vs Windows-MCP", status: "win" },
-          { name: "SkyDesk v5.2.1 (--profile local-sgr)", displayValue: "~1.1K tok", pct: 14.5, note: "Local 4B-35B VLM profile, shot coords & fail-closed guards", status: "win" },
+          { name: "SkyDesk v5.2.1 (default, 7 tools)", displayValue: "~1,249 tok", pct: 16.0, note: "Unified cloud + local VLM profile, e1..eN lines, -84% vs Windows-MCP", status: "win" },
+          { name: "SkyDesk v5.2.1 (--profile full, 14 tools)", displayValue: "~4,228 tok", pct: 54.1, note: "Full 14-tool surface incl. uia, wait_for, clipboard, batch (-46% vs Windows-MCP)", status: "win" },
           { name: "DeskDive v0.5.2 (Rust)", displayValue: "~7,309 tok", pct: 93.6, note: "6 tools (29.2 KB nested schema)", status: "warn" },
           { name: "Windows-MCP 0.9.1", displayValue: "~7,812 tok", pct: 100, note: "21 tools (31.2 KB schema)", status: "warn" },
         ],
@@ -83,7 +83,7 @@ export const benchmarkData: Record<Locale, BenchmarkLocaleData> = {
         title: "Peak Private Memory under 1440p + UIA Load",
         unitNote: "MB private bytes commit (lower is better)",
         entries: [
-          { name: "SkyDesk v5.2.1 (218 KB C# + Fluent 2 GUI)", displayValue: "53.3 MB", pct: 8.0, note: "87.2 MB WS (-58.3% priv vs DeskDive), 0.06-0.17% idle CPU", status: "win" },
+          { name: "SkyDesk v5.2.1 (222 KB C# + Fluent 2 GUI)", displayValue: "53.3 MB", pct: 8.0, note: "87.2 MB WS (-58.3% priv vs DeskDive), 0.06-0.17% idle CPU", status: "win" },
           { name: "DeskDive v0.5.2 (Rust)", displayValue: "127.9 MB", pct: 19.3, note: "124.1 MB WS (idle 16.1 / 5.1 MB)", status: "neutral" },
           { name: "Windows-MCP 0.9.1", displayValue: "663.6 MB", pct: 100, note: "210.9 MB WS, 83 pkgs, Py >=3.14", status: "warn" },
         ],
@@ -123,12 +123,12 @@ export const benchmarkData: Record<Locale, BenchmarkLocaleData> = {
     tradeoffs: [
       "DeskDive v0.5.2 beats SkyDesk on local Windows cold start (39.6 ms vs 52.6 ms) and idle RAM (16.1 / 5.1 MB vs 23.7 / 19.1 MB headless) because native Rust has no .NET CLR baseline, though SkyDesk uses -29.7% less Peak WS and -58.3% less Peak Private under active 1440p load and stays at 0.06-0.17% idle CPU with the Fluent 2 Glass GUI open.",
       "Windows-MCP 0.9.1 tied SkyDesk at 7/9 in the Layer 2 Arena and finished the Chrome form task faster on gpt-6.1-terra (21.4s / 8 calls vs 24.8s / 14 calls) via numbered DOM labels, at the cost of Python >=3.14, 158 MB venv (83 pkgs), ~7,812-token schema, 663.6 MB peak private RAM, and PostHog telemetry on by default.",
-      "SkyDesk v5.2.1 is the only server passing pure OpenSSH Session 0 natively, shipping a 218 KB C# + Fluent 2 Glass binary (0 pip deps, 0 Defender threats), 2 clean profiles cutting MCP schemas ~7x, 0/3 -> 2/3 local VLM Chrome form breakthrough, 362.5K Layer 2 tokens, and 21/21 cloud PASS in the 13-model Arena.",
+      "SkyDesk v5.2.1 is the only server passing pure OpenSSH Session 0 natively, shipping a 222 KB C# + Fluent 2 Glass binary (0 pip deps, 0 Defender threats, 227 tests), 2 clean profiles (default ~1,249 tok / full ~4,228 tok) cutting MCP schemas ~6x, 0/3 -> 2/3 local VLM Chrome form breakthrough, 362.5K Layer 2 tokens, and 21/21 cloud PASS in the 13-model Arena.",
     ],
     vlmMeta:
-      "Hardware: NVIDIA GeForce RTX 5060 Ti 16 GB, CUDA 12 llama-server.exe (-c 8192, temperature=0). Verified across both 4 WinForms Oracle tasks and the v5.2 T4 Chrome multi-field form benchmark.",
+      "Hardware: NVIDIA GeForce RTX 5060 Ti 16 GB, CUDA 12 llama-server.exe (-c 8192, temperature=0). Verified across both 4 WinForms Oracle tasks and the v5.2.1 T4 Chrome multi-field form benchmark.",
     vlmSummaryKpis: [
-      { value: "0/3 -> 2/3", label: "Local VLM T4 Chrome form pass with --profile local-sgr (0 errors)", tone: "success" },
+      { value: "0/3 -> 2/3", label: "Local VLM T4 Chrome form pass with default profile (0 errors)", tone: "success" },
       { value: "-66%", label: "Annotated shot element tokens via compact e1..eN lines", tone: "accent" },
       { value: "0 / 8", label: "8K context overflows on WinForms Oracle (vs 3/8 full)", tone: "success" },
       { value: "76.6 tok/s", label: "Qwen3.5-4B speed at 7.1 GiB VRAM (7 turns to solve Chrome form)", tone: "default" },
@@ -161,37 +161,37 @@ export const benchmarkData: Record<Locale, BenchmarkLocaleData> = {
     ],
     vlmTakeawaysTitle: "Local VLM engineering findings (v5.2.1)",
     vlmTakeaways: [
-      "On the hard T4 Chrome form benchmark (name input, native <select> dropdown, checkbox, submit), --profile local-sgr with compact e1..eN lines lifted RTX 5060 Ti local VLMs from 0/3 (0/6 in v4/v5.0) to 2/3 with 0 MCP tool errors: Qwen3.5-4B solved in 7 turns and Qwen4-35B-A3B solved in 6 calls / 7 turns.",
-      "Across the 4-task desktop stress suite (Calculator, Notepad Cyrillic+emoji, Chrome form, MS Paint), --profile local-sgr lifted Qwen3.5-9B from 1/4 (25%) to 3/4 (75%) with 0 errors and cut aggregate tool errors by -81.3% (16 -> 3).",
+      "On the hard T4 Chrome form benchmark (name input, native <select> dropdown, checkbox, submit), the unified default profile with compact e1..eN lines and universal non_editable_element guard lifted RTX 5060 Ti local VLMs from 0/3 to 2/3 with 0 MCP tool errors: Qwen3.5-4B solved in 7 turns and Qwen4-35B-A3B solved in 6 calls / 7 turns.",
+      "Across the 4-task desktop stress suite (Calculator, Notepad Cyrillic+emoji, Chrome form, MS Paint), compact e1..eN lines + non_editable_element lifted Qwen3.5-9B from 1/4 (25%) to 3/4 (75%) with 0 errors and cut aggregate tool errors by -81.3% (16 -> 3), while removing forced reason lifted Qwen3.5-4B from 2/4 to 3/4.",
       "Replacing JSON element arrays with compact e1..eN lines reduced Chrome form tokens across every tested model without exception (-16.8% to -43.2%) while eliminating 8K context overflows (3/8 -> 0/8) on the WinForms Oracle suite.",
-      "Native win_gui_launch via CreateProcessW eliminated launch schema guessing, and MCP bridge overhead stayed at ~5-7% of wall time while local LLM inference accounted for ~85-90%.",
+      "Opt-in win_gui_launch (--allow-launch) via CreateProcessW provides direct executable launching with hard-blocked UNC paths and 13 LOLBins, while MCP bridge overhead stays at ~5-7% of wall time vs ~85-90% for local LLM inference.",
     ],
     installEyebrow: "Quick start",
     installTitle: "1-command Windows MCP setup",
     installSubtitle:
-      "Auto-compiles the 218 KB modular 8-file C# driver and Windows 11 Fluent 2 Glass Tray GUI on first call via built-in .NET 4.x csc.exe. Zero third-party pip dependencies on Python 3.11+, 2 clean profiles frontier and local-sgr, zero SSH required for local Windows or VMs, and 100% win-ssh-gui alias compatibility.",
+      "Auto-compiles the 222 KB modular 8-file C# driver and Windows 11 Fluent 2 Glass Tray GUI on first call via built-in .NET 4.x csc.exe. Zero third-party pip dependencies on Python 3.11+, 2 clean profiles (default 7 tools & full 14 tools), zero SSH required for local Windows or VMs, and 100% win-ssh-gui alias compatibility.",
     installTabs: [
       {
         id: "claude-code",
         label: "Claude Code & Desktop",
-        note: "Add directly via Claude CLI with --profile frontier (minimalist cloud profile + compact e1..eN lines).",
-        code: "claude mcp add --scope user skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init --profile frontier",
+        note: "Add directly via Claude CLI with the unified default profile (7 lean tools, ~1,249 tok, compact e1..eN lines).",
+        code: "claude mcp add --scope user skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init",
       },
       {
         id: "codex",
         label: "Codex",
-        note: "Register as a local stdio MCP server in OpenAI Codex with --profile frontier.",
-        code: "codex mcp add skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init --profile frontier",
+        note: "Register as a local stdio MCP server in OpenAI Codex CLI 0.180.0+ with the default profile.",
+        code: "codex mcp add skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init",
       },
       {
         id: "cursor-antigravity",
         label: "Cursor / Antigravity",
-        note: "Works in .cursor/mcp.json, Antigravity mcp_config.json, and Claude Desktop.",
+        note: "Works in .cursor/mcp.json, Antigravity mcp_config.json, and Claude Desktop (add --profile full for all 14 tools).",
         code: `{
   "mcpServers": {
     "skydesk": {
       "command": "uvx",
-      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init", "--profile", "frontier"]
+      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init"]
     }
   }
 }`,
@@ -199,12 +199,12 @@ export const benchmarkData: Record<Locale, BenchmarkLocaleData> = {
       {
         id: "lm-studio",
         label: "LM Studio (Local VLM)",
-        note: "Drop into ~/.lmstudio/mcp.json with --profile local-sgr for 4B-35B local VLMs.",
+        note: "Drop into ~/.lmstudio/mcp.json: the unified default profile works out of the box for 4B-35B local VLMs.",
         code: `{
   "mcpServers": {
     "skydesk": {
       "command": "uvx",
-      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init", "--profile", "local-sgr"]
+      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init"]
     }
   }
 }`,
@@ -234,8 +234,8 @@ skydesk doctor --local`,
         title: "Контекстный налог MCP (схема инструментов + инструкции)",
         unitNote: "Оценка токенов на каждый ход",
         entries: [
-          { name: "SkyDesk v5.2.1 (--profile frontier)", displayValue: "~1.1K tok", pct: 14.1, note: "Минималистичный облачный профиль, строки e1..eN, -86% к Windows-MCP", status: "win" },
-          { name: "SkyDesk v5.2.1 (--profile local-sgr)", displayValue: "~1.1K tok", pct: 14.5, note: "Профиль для 4B-35B локальных VLM, shot-координаты и fail-closed защиты", status: "win" },
+          { name: "SkyDesk v5.2.1 (default, 7 инструментов)", displayValue: "~1,249 tok", pct: 16.0, note: "Единый профиль для облачных и локальных VLM, строки e1..eN, -84% к Windows-MCP", status: "win" },
+          { name: "SkyDesk v5.2.1 (--profile full, 14 инструментов)", displayValue: "~4,228 tok", pct: 54.1, note: "Полный набор 14 инструментов: uia, wait_for, clipboard, batch (-46% к Windows-MCP)", status: "win" },
           { name: "DeskDive v0.5.2 (Rust)", displayValue: "~7,309 tok", pct: 93.6, note: "6 инструментов (вложенная схема 29.2 KB)", status: "warn" },
           { name: "Windows-MCP 0.9.1", displayValue: "~7,812 tok", pct: 100, note: "21 инструмент (схема 31.2 KB)", status: "warn" },
         ],
@@ -245,7 +245,7 @@ skydesk doctor --local`,
         title: "Пиковая приватная память под 1440p + UIA нагрузкой",
         unitNote: "MB Private Bytes commit (меньше = лучше)",
         entries: [
-          { name: "SkyDesk v5.2.1 (218 KB C# + Fluent 2 GUI)", displayValue: "53.3 MB", pct: 8.0, note: "87.2 MB WS (-58.3% priv к DeskDive), 0.06-0.17% idle CPU", status: "win" },
+          { name: "SkyDesk v5.2.1 (222 KB C# + Fluent 2 GUI)", displayValue: "53.3 MB", pct: 8.0, note: "87.2 MB WS (-58.3% priv к DeskDive), 0.06-0.17% idle CPU", status: "win" },
           { name: "DeskDive v0.5.2 (Rust)", displayValue: "127.9 MB", pct: 19.3, note: "124.1 MB WS (простой 16.1 / 5.1 MB)", status: "neutral" },
           { name: "Windows-MCP 0.9.1", displayValue: "663.6 MB", pct: 100, note: "210.9 MB WS, 83 пакета, Python >=3.14", status: "warn" },
         ],
@@ -285,12 +285,12 @@ skydesk doctor --local`,
     tradeoffs: [
       "DeskDive v0.5.2 быстрее стартует локально на Windows (39.6 ms против 52.6 ms) и держит меньше idle RAM (16.1 / 5.1 MB против 23.7 / 19.1 MB без трея) за счёт нативного Rust без .NET CLR, но под нагрузкой 1440p SkyDesk потребляет на 29.7% меньше Peak WS и на 58.3% меньше Peak Private при 0.06-0.17% CPU с открытым Fluent 2 Glass GUI.",
       "Windows-MCP 0.9.1 разделил со SkyDesk 7/9 в Layer 2 Arena и быстрее прошёл Chrome-форму на gpt-6.1-terra (21.4с / 8 вызовов против 24.8с / 14) за счёт нумерованных DOM-меток, но требует Python >=3.14, 158 MB venv (83 пакета), ~7,812 токенов схемы, 663.6 MB пиковой памяти и PostHog-телеметрию по умолчанию.",
-      "SkyDesk v5.2.1 остаётся единственным сервером, нативно проходящим чистый OpenSSH Session 0, с бинарником 218 KB + Fluent 2 Glass GUI (0 pip deps, 0 угроз Defender), 2 чистыми профилями MCP (~7x компактнее), прорывом 0/3 -> 2/3 локальных VLM на Chrome-форме, 362.5K токенов в Layer 2 Arena и 21/21 у облачных моделей.",
+      "SkyDesk v5.2.1 остаётся единственным сервером, нативно проходящим чистый OpenSSH Session 0, с бинарником 222 KB + Fluent 2 Glass GUI (0 pip deps, 0 угроз Defender, 227 тестов), 2 чистыми профилями MCP (default ~1,249 tok / full ~4,228 tok, ~6x компактнее), прорывом 0/3 -> 2/3 локальных VLM на Chrome-форме, 362.5K токенов в Layer 2 Arena и 21/21 у облачных моделей.",
     ],
     vlmMeta:
-      "Железо: NVIDIA GeForce RTX 5060 Ti 16 GB, CUDA 12 llama-server.exe (-c 8192, temperature=0). Проверка на 4 задачах WinForms Oracle и стресс-тесте Chrome-формы T4 в v5.2.",
+      "Железо: NVIDIA GeForce RTX 5060 Ti 16 GB, CUDA 12 llama-server.exe (-c 8192, temperature=0). Проверка на 4 задачах WinForms Oracle и стресс-тесте Chrome-формы T4 в v5.2.1.",
     vlmSummaryKpis: [
-      { value: "0/3 -> 2/3", label: "Прохождение Chrome-формы T4 локальными VLM с --profile local-sgr (0 ошибок)", tone: "success" },
+      { value: "0/3 -> 2/3", label: "Прохождение Chrome-формы T4 локальными VLM в профиле default (0 ошибок)", tone: "success" },
       { value: "-66%", label: "Снижение токенов элементов скриншота за счёт строк e1..eN", tone: "accent" },
       { value: "0 / 8", label: "Переполнений 8K-контекста на WinForms Oracle (против 3/8 в full)", tone: "success" },
       { value: "76.6 tok/s", label: "Скорость Qwen3.5-4B на 7.1 GiB VRAM (7 ходов на Chrome-форму)", tone: "default" },
@@ -323,37 +323,37 @@ skydesk doctor --local`,
     ],
     vlmTakeawaysTitle: "Инженерные выводы по локальным VLM (v5.2.1)",
     vlmTakeaways: [
-      "На сложной Chrome-форме T4 (поле имени, нативный <select>, чекбокс, отправка) профиль --profile local-sgr со строками e1..eN поднял локальные VLM на RTX 5060 Ti с 0/3 (0/6 в v4/v5.0) до 2/3 при 0 ошибках MCP: Qwen3.5-4B решила за 7 ходов, а Qwen4-35B-A3B за 6 вызовов и 7 ходов.",
-      "На полном стресс-тесте из 4 задач (Калькулятор, Блокнот с кириллицей и эмодзи, Chrome-форма, Paint) --profile local-sgr поднял Qwen3.5-9B с 1/4 (25%) до 3/4 (75%) при 0 ошибках и сократил общее число ошибок инструментов на -81.3% (16 -> 3).",
+      "На сложной Chrome-форме T4 (поле имени, нативный <select>, чекбокс, отправка) единый профиль default со строками e1..eN и защитой non_editable_element поднял локальные VLM на RTX 5060 Ti с 0/3 до 2/3 при 0 ошибках MCP: Qwen3.5-4B решила за 7 ходов, а Qwen4-35B-A3B за 6 вызовов и 7 ходов.",
+      "На полном стресс-тесте из 4 задач (Калькулятор, Блокнот с кириллицей и эмодзи, Chrome-форма, Paint) строки e1..eN и non_editable_element подняли Qwen3.5-9B с 1/4 (25%) до 3/4 (75%) при 0 ошибках и сократили общее число ошибок инструментов на -81.3% (16 -> 3), а удаление обязательного reason подняло Qwen3.5-4B с 2/4 до 3/4.",
       "Замена JSON-массивов элементов на компактные строки e1..eN снизила расход токенов на Chrome-форме на каждой протестированной модели (-16.8%..-43.2%) и полностью убрала переполнения 8K-контекста (3/8 -> 0/8) на WinForms Oracle.",
-      "Нативный win_gui_launch через CreateProcessW убрал ошибки запуска приложений, а накладные расходы самого MCP-моста остались на уровне ~5-7% общего времени против ~85-90% на инференс VLM.",
+      "Опциональный win_gui_launch (--allow-launch) через CreateProcessW запускает приложения напрямую с жёсткой блокировкой UNC-путей и 13 LOLBin, а накладные расходы самого MCP-моста остаются на уровне ~5-7% общего времени против ~85-90% на инференс VLM.",
     ],
     installEyebrow: "Быстрый старт",
     installTitle: "Подключение MCP за одну команду",
     installSubtitle:
-      "При первом вызове сервер сам компилирует модульный 8-файловый C#-драйвер 218 KB и Windows 11 Fluent 2 Glass Tray GUI встроенным .NET 4.x csc.exe. Ноль сторонних pip-зависимостей на Python 3.11+, 2 чистых профиля frontier и local-sgr, без SSH для локальной Windows или VM и со 100% совместимостью алиасов win-ssh-gui.",
+      "При первом вызове сервер сам компилирует модульный 8-файловый C#-драйвер 222 KB и Windows 11 Fluent 2 Glass Tray GUI встроенным .NET 4.x csc.exe. Ноль сторонних pip-зависимостей на Python 3.11+, 2 чистых профиля (default 7 инструментов и full 14 инструментов), без SSH для локальной Windows или VM и со 100% совместимостью алиасов win-ssh-gui.",
     installTabs: [
       {
         id: "claude-code",
         label: "Claude Code & Desktop",
-        note: "Подключение одной командой с профилем --profile frontier (облачные модели + строки e1..eN).",
-        code: "claude mcp add --scope user skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init --profile frontier",
+        note: "Подключение одной командой с единым профилем default (7 инструментов, ~1,249 tok, строки e1..eN).",
+        code: "claude mcp add --scope user skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init",
       },
       {
         id: "codex",
         label: "Codex",
-        note: "Регистрация локального stdio MCP-сервера в OpenAI Codex с --profile frontier.",
-        code: "codex mcp add skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init --profile frontier",
+        note: "Регистрация локального stdio MCP-сервера в OpenAI Codex CLI 0.180.0+ с профилем default.",
+        code: "codex mcp add skydesk -- uvx --from skydesk skydesk-mcp --local --auto-init",
       },
       {
         id: "cursor-antigravity",
         label: "Cursor / Antigravity",
-        note: "Подходит для .cursor/mcp.json, Antigravity mcp_config.json и Claude Desktop.",
+        note: "Подходит для .cursor/mcp.json, Antigravity mcp_config.json и Claude Desktop (добавьте --profile full для всех 14 инструментов).",
         code: `{
   "mcpServers": {
     "skydesk": {
       "command": "uvx",
-      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init", "--profile", "frontier"]
+      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init"]
     }
   }
 }`,
@@ -361,12 +361,12 @@ skydesk doctor --local`,
       {
         id: "lm-studio",
         label: "LM Studio (Local VLM)",
-        note: "Конфиг для ~/.lmstudio/mcp.json с --profile local-sgr для локальных 4B-35B VLM.",
+        note: "Конфиг для ~/.lmstudio/mcp.json: единый профиль default работает из коробки для локальных 4B-35B VLM.",
         code: `{
   "mcpServers": {
     "skydesk": {
       "command": "uvx",
-      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init", "--profile", "local-sgr"]
+      "args": ["--from", "skydesk", "skydesk-mcp", "--local", "--auto-init"]
     }
   }
 }`,
