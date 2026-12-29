@@ -1,6 +1,6 @@
 ---
 title: "SkyDesk"
-summary: "180.0 KB нативный C#-мост автоматизации рабочего стола Windows и Windows 11 Fluent 2 Acrylic Tray GUI для любой LLM: локальный TCP, обход OpenSSH Session 0 и параллельные SSH-флоты. Ноль pip-зависимостей, 25.1 MB idle Private RAM, CUIAutomation8 паттерны, профили realtime/core, 4x BGR diff_bbox, маскирование паролей, опциональный биомеханический ввод, физический kill-switch и 0 телеметрии."
+summary: "218 KB нативный C#-драйвер автоматизации Windows и Windows 11 Fluent 2 Glass Tray GUI для Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity и любых LLM: локальный TCP, отказоустойчивый обход OpenSSH Session 0 и параллельные SSH-флоты. Python 3.11+, ноль pip-зависимостей, 2 чистых профиля MCP, компактные строки e1..eN, нативный win_gui_launch, прорыв локальных VLM 0/3 -> 2/3 на Chrome-форме, 0 угроз Defender и 0 телеметрии."
 category: "Open Source / MCP / Computer Use"
 filterGroup: "oss-mcp"
 tier: "flagship"
@@ -11,75 +11,75 @@ repoUrl: "https://github.com/Apartman36/skydesk"
 pypiUrl: "https://pypi.org/project/skydesk/"
 registryId: "io.github.Apartman36/skydesk"
 articleUrl: "https://dev.to/apartman36"
-stack: ["C# / Win32", "Fluent 2 Acrylic", "Python", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
+stack: ["C# / Win32", "Fluent 2 Glass", "Python 3.11+", "MCP", "CUIAutomation8", "OpenSSH", "HMAC-SHA256"]
 capabilities: ["MCP-инфраструктура", "Computer Use", "Системная инженерия", "Безопасность"]
-badges: ["PyPI v5.1.0", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
+badges: ["PyPI v5.2.1", "OpenSSF Passing", "Scorecard 8.1/10", "Sigstore + SLSA v1.0"]
 kpis:
-  - value: "180.0 KB"
-    label: "C# .exe 8 файлов + Win11 Tray GUI"
+  - value: "218 KB"
+    label: "C# .exe 8 файлов + Fluent 2 GUI"
     tone: "accent"
   - value: "0.83 ms"
     label: "Локальный ping p50"
     tone: "success"
-  - value: "~1,756 tok"
-    label: "Профиль realtime · core ~1,972"
+  - value: "2 профиля"
+    label: "frontier & local-sgr · -66% shot tok"
     tone: "success"
-  - value: "25.1 / 53.3 MB"
-    label: "Idle / Peak Private RAM"
+  - value: "0/3 -> 2/3"
+    label: "Прорыв локальных VLM на Chrome-форме"
     tone: "success"
-  - value: "212 / 212"
+  - value: "223+"
     label: "Unit и static C# тестов"
     tone: "default"
   - value: "0"
-    label: "Угроз Defender и телеметрии"
+    label: "Pip deps, угроз Defender и телеметрии"
     tone: "default"
 order: 0
 lang: "ru"
 canonicalSlug: "skydesk"
 architecture:
   - label: "AI-агент / MCP-клиент"
-    detail: "stdio JSON-RPC, realtime 6 / core 7 / full 14"
+    detail: "stdio JSON-RPC, 2 чистых профиля: frontier и local-sgr"
   - label: "Модульный Python MCP · 0 pip deps"
-    detail: "win_ssh_gui/mcp/, параллельный --targets, UIA cache/diff"
-  - label: "Постоянный транспорт"
-    detail: "127.0.0.1 HMAC за 0.83 ms или ssh -W за 41.1 ms"
-  - label: "Модульный C#-мост 180.0 KB + Tray"
-    detail: "8 файлов windows/*.cs, Fluent 2 Acrylic GUI, Session 1+"
+    detail: "Python 3.11+, строки e1..eN, параллельный --targets, кэш UIA"
+  - label: "Отказоустойчивый транспорт"
+    detail: "127.0.0.1 HMAC за 0.83 ms или ssh -W с автовосстановлением ControlMaster"
+  - label: "Модульный C#-мост 218 KB + Tray"
+    detail: "8 файлов windows/*.cs, Fluent 2 Glass GUI, Session 1+"
   - label: "Win32 + CUIAutomation8 + DWM"
-    detail: "32bpp DIB, 4x BGR diff_bbox, UIA Patterns, Biomech Input"
+    detail: "CreateProcessW launch, 4x BGR diff_bbox, UIA Patterns, Biomech Input"
 ---
 
-## Нативный Windows 11 Fluent 2 Acrylic Tray GUI
+## Нативный Windows 11 Fluent 2 Glass Tray GUI
 
-**SkyDesk v5.1.0** включает нативную панель управления Windows 11 Fluent 2 Acrylic в системном трее, скомпилированную в тот же единый C# `.exe` размером **`180.0 KB`** с `0` сторонних зависимостей, **`25.1 MB`** idle Private RAM и **`0`** угроз Windows Defender.
+**SkyDesk v5.2.1** включает нативную панель управления Windows 11 Fluent 2 Glass в системном трее, скомпилированную в тот же единый C# `.exe` размером **`218 KB`** с `0` сторонних pip-зависимостей, **`0.06-0.17%`** фоновой нагрузки CPU при открытой панели и **`0`** угроз Windows Defender.
 
-![SkyDesk v5.1.0 Windows 11 Fluent 2 Acrylic System Tray GUI](/sarychev-web/media/skydesk-v51-demo.gif)
+![SkyDesk v5.2.1 Windows 11 Fluent 2 Glass System Tray GUI](/sarychev-web/media/skydesk-v51-demo.gif)
 
-- **Нативный Acrylic-флайаут с темами Dark / Light:** безрамочное скруглённое DWM-окно с автоопределением темы Windows, переключением Dark / Light в 1 клик, корректным позиционированием на нескольких мониторах с высоким DPI и флагом `WDA_EXCLUDEFROMCAPTURE`, благодаря которому панель невидима для скриншотов агента по умолчанию.
-- **Единый переключатель режимов безопасности `Control | Watch only | Stop`:** честный индикатор состояния `Ready`, `Working`, `Watch only` и `Paused`, fail-closed блокировка мутирующих вызовов на лету в `Watch only`, мгновенная пауза средним кликом по иконке в трее и горячие клавиши.
+- **Нативный Fluent 2 Glass флайаут и оверлей Settings:** безрамочное скруглённое DWM-окно с синхронизацией тем `Auto | Dark | Light`, корректным позиционированием на нескольких мониторах с высоким DPI, скрытием от скриншотов агента `WDA_EXCLUDEFROMCAPTURE` с сессионным тумблером `Visible for recording`, режимом `Pin on top` и защитой `Mouse takeover latch`.
+- **Единый переключатель режимов безопасности `Control | Watch only | Stop`:** честный индикатор состояния `Ready`, `Working`, `Watch only` и `Paused`, fail-closed блокировка мутирующих вызовов на лету в `Watch only`, мгновенная пауза средним кликом по иконке в трее и аппаратные kill-switch `Ctrl+Alt+Backspace` и `Ctrl+Alt+Pause`.
 - **Живой Latency Sparkline и история запусков:** телеметрия действий, просмотров и блокировок в реальном времени, график задержки на вкладке `Overview` и читаемая `Run History` с копированием и очисткой в один клик.
-- **Подключение MCP в 1 клик и интерактивное превью движения GDI+:** пошаговая генерация конфигов для Claude Code, Codex CLI, Claude Desktop, Cursor, Windsurf и Antigravity с профилями `--profile` и биомеханикой `--human`, а также интерактивное процедурное GDI+ превью траектории курсора и скорости набора в оверлее `?` без фоновой нагрузки на CPU.
+- **Сетка подключения 2x3 и интерактивное превью GDI+:** настройка в 1 клик для Claude Code & Desktop, Codex, Cursor, LM Studio, Antigravity и общих JSON-клиентов с профилями `--profile` и биомеханикой `--human`, а также интерактивное процедурное GDI+ превью траектории курсора и скорости набора в оверлее `?`.
 
 ## Проблема
 
 Большинство Windows Computer Use MCP-серверов тянут тяжёлые стеки на Python или Node из 75-83 пакетов, 158-325 MB на диске и 142-664 MB RAM, перегружают контекстное окно агента схемами на 7K+ токенов, включают аналитику по умолчанию или ломаются на смешанном DPI, неанглийской раскладке клавиатуры, зависших окнах и изоляции OpenSSH Session 0.
 
-Когда AI-агент работает на Linux или macOS и управляет Windows за NAT через SSH, процессы OpenSSH попадают в Session 0 без доступа к интерактивному рабочему столу. И `DeskDive` с `os error 5`, и `Windows-MCP` с пустым `WinDisc` падают в чистом OpenSSH Session 0, а обходные схемы через PowerShell, `schtasks` и `scp` занимают 10-12 секунд на каждый шаг.
+Когда AI-агент работает на Linux, macOS или WSL и управляет Windows за NAT через SSH, процессы OpenSSH попадают в Session 0 без доступа к интерактивному рабочему столу. И `DeskDive` с `os error 5`, и `Windows-MCP` с пустым `WinDisc` падают в чистом OpenSSH Session 0, а обходные схемы через PowerShell, `schtasks` и `scp` занимают 10-12 секунд на каждый шаг.
 
 ## Инженерная архитектура
 
-**SkyDesk v5.1.0**, ранее `win-ssh-gui` со 100% обратной совместимостью CLI-команд, переменных окружения и инструментов `win_gui_*`, работает локально на Windows и VM через `--local --auto-init`, удалённо с Linux и macOS поверх обратного SSH-туннеля и параллельно по флоту хостов через `--targets`.
+**SkyDesk v5.2.1**, ранее `win-ssh-gui` со 100% обратной совместимостью CLI-команд, переменных окружения и инструментов `win_gui_*`, работает локально на Windows, WSL и VM через `--local --auto-init`, удалённо с Linux и macOS поверх отказоустойчивого SSH-туннеля с автоматическим сбросом зависших `ControlMaster` и параллельно по флоту хостов через `--targets`.
 
-- **Проверяемый бинарник 180.0 KB из 8 модульных C#-файлов:** собирается на целевой машине из `windows/*.cs`: `Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`, `HumanInput.cs` и `TrayUi.cs` встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` с `0` предупреждений, `0` зависимостей WPF/NuGet, `0` угроз Windows Defender и `0` сторонних pip-зависимостей.
-- **RAM-диета без LOH и нативный захват:** потоковый 64 KB буфер хеширования, 4x даунсемплинг 3-байтного BGR `diff_bbox` на `~0.66 MB` против `14.75 MB` LOH, немедленное освобождение `_winSurface` после `PrintWindow` и пропуск read-only ответов `>64 KB` в `_reqDedup` удерживают **`25.1 MB`** idle Private RAM с активным Tray GUI и **`87.2 / 53.3 MB`** на пике WS/Private под нагрузкой 1440p при скорости `138.6 ms` на 1440p JPEG `190 KB` и `+0` утечек GDI.
-- **Три компактных профиля MCP:** `--profile realtime` отдаёт 6 быстрых инструментов в `~1,756` токенов на `7,024` симв. с `wait_ms=0`, `960px` JPEG, `diff_bbox` и sticky ROI; `--profile core` отдаёт 7 инструментов в `~1,972` токенов на `-74.8%` меньше `Windows-MCP`; `--profile full` отдаёт 14 инструментов в `~3,829` токенов.
+- **Проверяемый бинарник 218 KB из 8 модульных C#-файлов:** собирается на целевой машине из `windows/*.cs`: `Program.cs`, `ProtocolAuth.cs`, `WindowManager.cs`, `CaptureAndSoM.cs`, `InputSend.cs`, `UiaTree.cs`, `HumanInput.cs` и `TrayUi.cs` встроенным компилятором `.NET Framework 4.x csc.exe /warn:4 /warnaserror /optimize` с `0` предупреждений, `0` зависимостей WPF/NuGet, `0` угроз Windows Defender, Python `3.11+` и `0` сторонних pip-зависимостей.
+- **2 чистых профиля MCP и компактные строки `e1..eN`:** `--profile frontier` рассчитан на Claude Code & Desktop, Codex, Cursor и Antigravity с минималистичными схемами без лишнего `outputSchema`, а `--profile local-sgr` ориентирован на локальные 4B-35B VLM в LM Studio, Ollama и `llama.cpp` с дефолтом `coord_space='shot'` и защитой от ввода в нетекстовые элементы. Компактные строки `e1..eN` сокращают токены элементов на скриншотах на `-66%`, а нативный `win_gui_launch` запускает приложения через `CreateProcessW` без обрезки `Win+R`.
+- **RAM-диета без LOH и нативный захват:** потоковый 64 KB буфер хеширования, 4x даунсемплинг 3-байтного BGR `diff_bbox` на `~0.66 MB` против `14.75 MB` LOH, немедленное освобождение `_winSurface` после `PrintWindow` и пропуск read-only ответов `>64 KB` в `_reqDedup` удерживают **`87.2 / 53.3 MB`** на пике WS/Private под нагрузкой 1440p при скорости `138.6 ms` на 1440p JPEG `190 KB` и `+0` утечек GDI.
 - **Паттерны `CUIAutomation8`, раскладка и биомеханический ввод:** прямой COM `Invoke`/`Toggle`/`ExpandCollapse`/`SelectionItem` с результатом `5/5` в Калькуляторе без фолбэков, глубокий обход `RootWebArea` в Chrome/Electron на `depth=14`, автопереключение на EN-US через `ensure_en_layout` для хоткеев на нелатинской раскладке, маскирование полей паролей `redact_passwords=true` и опциональный `--human subtle|natural|casual` на базе Sigma-Lognormal + Meyer + 8-12 Hz OU тремора.
 
 ## Безопасность и fail-closed защита
 
 - **Транспорт и аутентификация:** привязка строго к `127.0.0.1` с `ExclusiveAddressUse`, обязательная взаимная HMAC-SHA256 авторизация v2, 192-битный токен под ACL `owner+SYSTEM` и дедупликация повторов по UUID4 `req_id`.
-- **Аппаратный, трей- и физический kill-switch:** `Ctrl+Alt+Pause`, режимы `Stop` / `Watch only` в трее и сдвиг мыши человеком `>40 px` немедленно прерывают `batch`, `drag`, `wait_for` и траектории `--human` с освобождением кнопок в `finally` и кодом `user_interrupted`.
-- **Системные проверки:** детекция экрана блокировки и UAC через `OpenInputDesktop` быстрее `0.02 ms`, `IsHungAppWindow` с кодом `target_hung` за `2.8 ms`, проверка уровня целостности `target_elevated`, `strict_window_bounds`, `expect_process` / `expect_pid` / `expect_hwnd`, `redact_passwords`, `clipboard_private` и ноль внешней телеметрии.
+- **Аппаратный, трей- и физический kill-switch:** `Ctrl+Alt+Backspace`, `Ctrl+Alt+Pause`, режимы `Stop` / `Watch only` в трее, `Mouse takeover latch` и сдвиг мыши человеком `>40 px` немедленно прерывают `batch`, `drag`, `wait_for` и траектории `--human` с освобождением кнопок в `finally` и кодом `user_interrupted`.
+- **Системные проверки:** детекция экрана блокировки и UAC через `OpenInputDesktop` быстрее `0.02 ms`, `IsHungAppWindow` с кодом `target_hung` за `2.8 ms`, проверка уровня целостности `target_elevated`, защита от подделки `WM_ENDSESSION`, `strict_window_bounds`, `expect_process` / `expect_pid` / `expect_hwnd`, `redact_passwords`, `clipboard_private` и ноль внешней телеметрии.
 
 ## Графики бенчмарков
 
@@ -89,7 +89,8 @@ architecture:
 
 ## Верификация и дистрибуция
 
+- **Прорыв локальных VLM на RTX 5060 Ti на Chrome-форме:** `--profile local-sgr` и компактные строки `e1..eN` подняли локальные квантизованные VLM с **`0/3`** (`0/6` в v4 и v5.0) до **`2/3`** на форме Chrome со списком `<select>` при **`0` ошибках MCP**: `Qwen3.5-4B` решила задачу за 7 ходов, `Qwen4-35B-A3B` за 6 вызовов, а `Qwen3.5-9B` выросла с `1/4` до `3/4` на полном стресс-тесте из 4 задач при `0` ошибках.
 - **Layer 2 Arena на 3 моделях и 3 задачах:** SkyDesk v5 набрал **`7/9`** или `77.8%` за `44` вызова, `1` ошибку, `362.5K` токенов и `207.0s`, обойдя `DeskDive v0.5.2` с `3/9`, `35` ошибками, `1,032.6K` tok и `350.0s` и разделив счёт с `Windows-MCP 0.9.1` с `7/9`, `66` вызовами, `652.3K` tok и `286.3s` при в `1.80x` меньшем расходе токенов и в `1.38x` меньшем времени.
 - **Расширенная арена из 13 моделей и 78 живых прогонов:** `21/21` у облачных моделей Gemini Antigravity и GPT-6 Codex с ростом `gpt-6-luna` с `2/3` до `3/3`, расход токенов Antigravity снизился на `-15.8%`, а время локальных VLM на RTX 5060 Ti 16 GB сократилось на `-11.6%`.
-- Подтверждённый бейдж **OpenSSF Best Practices Passing** по проекту 18632, **OpenSSF Scorecard 8.1/10** с 12 проверками на 10/10, фаззинг **ClusterFuzzLite + Atheris** на 10/10, подпись релизов **Sigstore + SLSA v1.0**, **CodeQL 0 алертов**, **`212/212` unit и static C# тестов** и **`0` угроз Windows Defender**.
+- Подтверждённый бейдж **OpenSSF Best Practices Passing** по проекту 18632, **OpenSSF Scorecard 8.1/10** с 12 проверками на 10/10, фаззинг **ClusterFuzzLite + Atheris** на 10/10, подпись релизов **Sigstore + SLSA v1.0**, **CodeQL 0 алертов**, **`223+` unit и static C# тестов** и **`0` угроз Windows Defender**.
 - Контекстный налог токенов, холодный старт, RSS RAM и Glama-гигиена схем воспроизводятся через [`mcp-ctx`](https://github.com/Apartman36/mcp-ctx) v0.1.0 на PyPI через `uvx mcp-ctx` с 0 сторонних pip-зависимостей и OpenSSF Scorecard `8.0/10`.
